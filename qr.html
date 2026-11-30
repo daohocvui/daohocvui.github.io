@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mã QR cho iPad</title>
+<style>
+:root{--ink:#2b3150;--muted:#6b7194;--good:#22c55e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;color:var(--ink);
+  background:linear-gradient(180deg,#bfe6ff,#fff6d6);display:flex;align-items:center;justify-content:center;padding:16px}
+.card{background:#fff;border-radius:32px;box-shadow:0 8px 0 rgba(43,49,80,.1),0 14px 30px rgba(43,49,80,.12);padding:28px;width:min(920px,100%);
+  display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}
+h1{font-size:34px;font-weight:900;margin-bottom:6px}
+.sub{font-size:18px;color:var(--muted);font-weight:700;margin-bottom:18px}
+#qr{width:340px;height:340px;display:flex;align-items:center;justify-content:center;border:6px solid #eef2f8;border-radius:24px;padding:10px;background:#fff}
+#qr svg{width:100%;height:100%}
+.url{margin-top:12px;text-align:center;font-size:22px;font-weight:900;word-break:break-all}
+ol{font-size:20px;line-height:1.5;padding-left:26px;font-weight:600}
+ol li{margin-bottom:10px}
+.tip{margin-top:16px;font-size:16px;color:var(--muted);line-height:1.5;background:#f6f8fc;border-radius:16px;padding:12px 16px}
+.err{color:#ef4444;font-weight:800;font-size:18px;text-align:center}
+.others{margin-top:10px;font-size:15px;color:var(--muted);text-align:center}
+.others button{font:inherit;border:0;background:#eef1f8;border-radius:10px;padding:6px 10px;margin:4px;cursor:pointer;color:var(--ink)}
+@media (max-width:760px){.card{grid-template-columns:1fr}#qr{width:min(340px,100%);height:auto;aspect-ratio:1;margin:0 auto}}
+@media print{body{background:#fff}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="card">
+  <div>
+    <div id="qr"><span class="sub">Đang tạo mã…</span></div>
+    <div class="url" id="url"></div>
+    <div class="others" id="others"></div>
+  </div>
+  <div>
+    <h1>📱 Chơi Đảo Học Vui trên iPad</h1>
+    <p class="sub local-only">Máy tính phải đang chạy <b>start.bat</b>, và iPad phải dùng <b>cùng mạng Wi-Fi</b> với máy tính.</p>
+    <p class="sub web-only" hidden>Quét mã một lần, thêm vào màn hình chính là chơi được mọi lúc, kể cả khi không có mạng.</p>
+    <ol>
+      <li>Mở ứng dụng <b>Camera</b> trên iPad.</li>
+      <li>Hướng camera vào mã QR bên cạnh.</li>
+      <li>Chạm vào đường link màu vàng hiện ra để mở trong Safari.</li>
+      <li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên) → <b>Thêm vào MH chính</b> để lần sau mở như app.</li>
+    </ol>
+    <p class="tip web-only" hidden>💡 Sau khi thêm vào màn hình chính, mở app một lần khi có mạng để iPad lưu sẵn. Lần sau tắt Wi-Fi vẫn chơi được.</p>
+    <p class="tip local-only">💡 Nếu iPad báo “không kết nối được”: kiểm tra iPad và máy tính chung một Wi-Fi, và lần đầu chạy start.bat hãy bấm <b>Allow / Cho phép</b> khi Windows hỏi tường lửa (chọn mạng <b>Private</b>).</p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+function draw(url){
+  document.getElementById('url').textContent=url;
+  const box=document.getElementById('qr');
+  if(typeof qrcode!=='function'){
+    box.innerHTML='<p class="err">Không tải được thư viện tạo mã QR (máy tính cần có Internet).<br><br>Hãy gõ địa chỉ bên dưới vào Safari trên iPad.</p>';
+    return;
+  }
+  const q=qrcode(0,'M');q.addData(url);q.make();
+  box.innerHTML=q.createSvgTag({cellSize:8,margin:2,scalable:true});
+}
+// Trên web: mã QR trỏ tới chính trang web của app.
+function webMode(){
+  document.querySelectorAll('.local-only').forEach(e=>e.hidden=true);
+  document.querySelectorAll('.web-only').forEach(e=>e.hidden=false);
+  draw(new URL('./',location.href).href);
+}
+const isLocal=/^(localhost|127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname);
+if(!isLocal) webMode();
+else fetch('/lan',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(info=>{
+  // Chạy ở nhà bằng start.bat: mã QR trỏ tới địa chỉ Wi-Fi của máy tính
+  const urls=info.addresses.map(a=>`http://${a.address}:${info.port}`);
+  if(!urls.length){
+    document.getElementById('qr').innerHTML='<p class="err">Máy tính chưa kết nối mạng Wi-Fi/LAN nào.</p>';
+    return;
+  }
+  draw(urls[0]);
+  if(urls.length>1){
+    const o=document.getElementById('others');
+    o.innerHTML='Không quét được? Thử địa chỉ khác:<br>'+urls.map(u=>`<button>${u}</button>`).join('');
+    o.querySelectorAll('button').forEach(b=>b.onclick=()=>draw(b.textContent));
+  }
+}).catch(webMode);
+</script>
+</body>
+</html>

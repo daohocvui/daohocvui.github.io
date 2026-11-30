@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Đảo Học Vui – Học mà chơi cho bé 3–8 tuổi</title>
+<meta name="description" content="Trò chơi học Toán, Tiếng Anh, Tiếng Việt cho bé 3–8 tuổi. Chơi trên iPad, không quảng cáo, không cần tài khoản, chơi được khi không có mạng.">
+<meta property="og:title" content="Đảo Học Vui – Học mà chơi cho bé 3–8 tuổi">
+<meta property="og:description" content="Toán, Tiếng Anh, Tiếng Việt qua 9 trò chơi. Không quảng cáo, chơi được khi không có mạng.">
+<meta property="og:image" content="icon-512.png">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+  :root{
+    --ink:#2b3150;--muted:#6b7394;--sky1:#bfe6ff;--sky2:#fff7d6;
+    --math:#ff7a59;--math2:#ffb36b;--eng:#7a6cff;--eng2:#5ab0ff;--viet:#20b86a;--viet2:#8fdc6a;
+    --gold:#ffc83d;--card:#fff;--radius:28px;--shadow:0 10px 30px rgba(43,49,80,.12)
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;color:var(--ink);
+    background:linear-gradient(180deg,var(--sky1),var(--sky2) 60%,#fff);line-height:1.5;overflow-x:hidden}
+  .wrap{width:min(1080px,100%);margin:0 auto;padding:0 16px}
+  a{color:inherit}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:900;font-size:20px;border-radius:999px;
+    padding:15px 28px;background:#fff;box-shadow:0 6px 0 rgba(43,49,80,.14);transition:transform .1s}
+  .btn:active{transform:translateY(3px)}
+  .btn.primary{background:linear-gradient(160deg,#3ddc84,#20b86a);color:#fff}
+
+  /* Đầu trang */
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:22px;text-decoration:none}
+  .logo img{width:40px;height:40px;border-radius:10px}
+  nav .btn{font-size:16px;padding:10px 18px}
+
+  .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding:30px 0 60px}
+  .hero h1{font-size:clamp(36px,6vw,60px);line-height:1.1;font-weight:900}
+  .hero h1 span{color:var(--viet)}
+  .hero p.lead{font-size:clamp(18px,2.2vw,22px);color:var(--muted);margin:18px 0 26px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .badges span{background:rgba(255,255,255,.8);border-radius:999px;padding:6px 14px;font-weight:800;font-size:15px}
+
+  /* Khung iPad minh hoạ */
+  .tablet{background:#2b3150;border-radius:36px;padding:16px;box-shadow:var(--shadow);transform:rotate(2deg)}
+  .screen{background:linear-gradient(180deg,var(--sky1),var(--sky2));border-radius:22px;padding:18px;aspect-ratio:4/3;display:flex;flex-direction:column;gap:12px}
+  .scr-head{display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:clamp(14px,2vw,20px)}
+  .scr-head .star{background:#fff;border-radius:999px;padding:2px 12px;font-size:.85em}
+  .scr-islands{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .scr-islands div{border-radius:18px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    font-weight:900;font-size:clamp(11px,1.5vw,16px);gap:4px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+  .scr-islands div b{font-size:clamp(28px,5vw,52px);line-height:1}
+  .m{background:linear-gradient(160deg,var(--math2),var(--math))}
+  .e{background:linear-gradient(160deg,var(--eng2),var(--eng))}
+  .v{background:linear-gradient(160deg,var(--viet2),var(--viet))}
+  .scr-levels{display:flex;gap:6px;justify-content:center}
+  .scr-levels span{background:#fff;border-radius:999px;padding:2px 10px;font-size:clamp(10px,1.3vw,13px);font-weight:800}
+
+  section{padding:56px 0}
+  h2{font-size:clamp(28px,4vw,40px);font-weight:900;text-align:center;margin-bottom:10px}
+  .sub{text-align:center;color:var(--muted);font-size:19px;max-width:640px;margin:0 auto 34px}
+
+  .islands{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .isl{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .isl-top{color:#fff;padding:22px;display:flex;align-items:center;gap:14px}
+  .isl-top b{font-size:46px;line-height:1}
+  .isl-top h3{font-size:24px}
+  .isl ul{list-style:none;padding:16px 22px 22px}
+  .isl li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #f1f3f8}
+  .isl li:last-child{border:0}
+  .isl li i{font-style:normal;font-size:30px;line-height:1.2}
+  .isl li strong{display:block;font-size:18px}
+  .isl li small{color:var(--muted);font-size:15px}
+
+  .levels{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .lv{background:#fff;border-radius:22px;padding:20px;text-align:center;box-shadow:var(--shadow)}
+  .lv b{font-size:44px;display:block}
+  .lv strong{font-size:20px;display:block}
+  .lv small{color:var(--muted);font-size:15px}
+
+  .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .f{background:#fff;border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+  .f b{font-size:38px}
+  .f h3{font-size:20px;margin:6px 0}
+  .f p{color:var(--muted);font-size:16px}
+
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+  .step{background:#fff;border-radius:22px;padding:22px 22px 22px 76px;position:relative;box-shadow:var(--shadow);font-size:17px}
+  .step::before{counter-increment:s;content:counter(s);position:absolute;left:20px;top:20px;width:42px;height:42px;border-radius:50%;
+    background:var(--gold);font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center}
+  .step strong{display:block;font-size:19px}
+
+  .final{background:#fff;border-radius:36px;box-shadow:var(--shadow);padding:40px 24px;text-align:center}
+  .final .cta{justify-content:center;margin-top:20px}
+  footer{text-align:center;color:var(--muted);font-size:15px;padding:30px 0 40px}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;padding-top:10px}
+    .tablet{transform:none}
+    .islands,.feat,.steps{grid-template-columns:1fr}
+    .levels{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:480px){
+    nav .btn{display:none}
+    .btn{font-size:18px;padding:13px 22px}
+    section{padding:40px 0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#"><img src="icon-192.png" alt="">Đảo Học Vui</a>
+    <a class="btn primary" href="./">▶ Chơi ngay</a>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>Học mà chơi,<br><span>chơi mà học</span> 🏝️</h1>
+      <p class="lead">Bé 3–8 tuổi phiêu lưu qua 3 hòn đảo <b>Toán, Tiếng Anh, Tiếng Việt</b>
+        với 9 trò chơi có giọng đọc, khen thưởng sao và nhân vật để trang trí.</p>
+      <div class="cta">
+        <a class="btn primary" href="./">▶ Chơi thử miễn phí</a>
+        <a class="btn" href="#cai-dat">📲 Cài lên iPad</a>
+      </div>
+      <div class="badges"><span>🚫 Không quảng cáo</span><span>👤 Không cần tài khoản</span><span>✈️ Chơi khi không có mạng</span></div>
+    </div>
+    <div class="tablet" aria-hidden="true">
+      <div class="screen">
+        <div class="scr-head"><span>🏝️ Đảo Học Vui</span><span class="star">⭐ 24</span></div>
+        <div class="scr-islands">
+          <div class="m"><b>🔢</b>Đảo Toán</div>
+          <div class="e"><b>🔤</b>Tiếng Anh</div>
+          <div class="v"><b>📖</b>Tiếng Việt</div>
+        </div>
+        <div class="scr-levels"><span>🐤 Bé</span><span>🐣 Dễ</span><span>🐥 Vừa</span><span>🦉 Khó</span></div>
+      </div>
+    </div>
+  </header>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>3 hòn đảo, 9 trò chơi</h2>
+    <p class="sub">Mỗi trò đều có giọng cô đọc câu hỏi, gợi ý khi bé chọn sai và lời khen khi bé làm đúng.</p>
+    <div class="islands">
+      <div class="isl">
+        <div class="isl-top m"><b>🔢</b><h3>Đảo Toán</h3></div>
+        <ul>
+          <li><i>🎈</i><div><strong>Bắn bong bóng</strong><small>Đếm số, cộng trừ, nhân chia</small></div></li>
+          <li><i>⚖️</i><div><strong>Nhiều hay ít</strong><small>So sánh nhóm đồ vật, dấu &gt; &lt; =</small></div></li>
+          <li><i>🏪</i><div><strong>Cửa hàng tí hon</strong><small>Trả tiền đúng giá bằng xu và tiền Việt</small></div></li>
+        </ul>
+      </div>
+      <div class="isl">
+        <div class="isl-top e"><b>🔤</b><h3>Đảo Tiếng Anh</h3></div>
+        <ul>
+          <li><i>👂</i><div><strong>Nghe và chọn</strong><small>Nghe từ tiếng Anh, chọn hình đúng</small></div></li>
+          <li><i>🃏</i><div><strong>Lật thẻ</strong><small>Tìm cặp hình hoặc ghép hình với chữ</small></div></li>
+          <li><i>🎤</i><div><strong>Nói theo</strong><small>Bé nói, app nghe và chấm phát âm</small></div></li>
+        </ul>
+      </div>
+      <div class="isl">
+        <div class="isl-top v"><b>📖</b><h3>Đảo Tiếng Việt</h3></div>
+        <ul>
+          <li><i>🧩</i><div><strong>Ghép vần</strong><small>Ghép chữ thành từ có nghĩa</small></div></li>
+          <li><i>✏️</i><div><strong>Tập tô chữ</strong><small>Tô chữ cái, chữ số bằng ngón tay</small></div></li>
+          <li><i>🎵</i><div><strong>Đặt dấu thanh</strong><small>Nghe và chọn đúng dấu sắc, huyền, hỏi, ngã, nặng</small></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Lớn đến đâu, học đến đó</h2>
+    <p class="sub">4 mức độ, đổi bất cứ lúc nào. Mỗi bé trong nhà có mức độ riêng.</p>
+    <div class="levels">
+      <div class="lv"><b>🐤</b><strong>Bé</strong><small>3 tuổi · đếm đến 5, nghe và chọn hình</small></div>
+      <div class="lv"><b>🐣</b><strong>Dễ</strong><small>4–5 tuổi · số đến 10, chữ cái</small></div>
+      <div class="lv"><b>🐥</b><strong>Vừa</strong><small>6–7 tuổi · cộng trừ, ghép vần</small></div>
+      <div class="lv"><b>🦉</b><strong>Khó</strong><small>8+ tuổi · nhân chia, từ khó</small></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Dành cho bố mẹ</h2>
+    <p class="sub">Bé vui vì được sao và quà. Bố mẹ yên tâm vì biết con học gì, trong bao lâu.</p>
+    <div class="feat">
+      <div class="f"><b>📊</b><h3>Theo dõi tiến độ</h3><p>Thời gian học 7 ngày, tỉ lệ đúng từng trò và danh sách câu bé hay sai.</p></div>
+      <div class="f"><b>⏰</b><h3>Giới hạn giờ chơi</h3><p>Đặt 15–90 phút mỗi ngày. Hết giờ, app nhẹ nhàng nhắc bé nghỉ.</p></div>
+      <div class="f"><b>👧👦</b><h3>Nhiều hồ sơ bé</h3><p>Anh chị em dùng chung một iPad, mỗi bé có sao, đồ và thống kê riêng.</p></div>
+      <div class="f"><b>🛍️</b><h3>Cửa hàng đổi sao</h3><p>Bé dùng sao kiếm được để mua mũ, thú cưng, hình nền cho nhân vật.</p></div>
+      <div class="f"><b>🔒</b><h3>Khoá bố mẹ</h3><p>Cài đặt và thống kê được khoá bằng một phép nhân bé chưa tự làm được.</p></div>
+      <div class="f"><b>🛡️</b><h3>Riêng tư tuyệt đối</h3><p>Không tài khoản, không quảng cáo. Dữ liệu của bé chỉ nằm trên iPad nhà bạn.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="cai-dat">
+  <div class="wrap">
+    <h2>Cài lên iPad trong 1 phút</h2>
+    <p class="sub">Không cần App Store. App có biểu tượng riêng trên màn hình chính như app thật.</p>
+    <div class="steps">
+      <div class="step"><strong>Mở bằng Safari</strong>Mở trang này trên iPad bằng Safari, bấm <b>Chơi ngay</b>.</div>
+      <div class="step"><strong>Thêm vào MH chính</strong>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên), chọn <b>Thêm vào MH chính</b>.</div>
+      <div class="step"><strong>Mở một lần khi có mạng</strong>Từ lần sau, bé chơi được cả khi tắt Wi-Fi.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="final">
+      <h2>Cho bé thử ngay hôm nay</h2>
+      <p class="sub" style="margin-bottom:0">Miễn phí chơi thử. Bố mẹ có góp ý gì, mình rất muốn được nghe.</p>
+      <div class="cta">
+        <a class="btn primary" href="./">▶ Chơi thử miễn phí</a>
+        <a class="btn" id="fbLink" href="#" target="_blank" rel="noopener" hidden>💬 Gửi góp ý</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>🏝️ Đảo Học Vui · Làm với tình yêu dành cho các bé</footer>
+
+<script>
+  // Link góp ý: dán link Google Form vào đây (giống feedbackUrl trong index.html). Để '' thì ẩn nút.
+  const FEEDBACK_URL = '';
+  if (FEEDBACK_URL) { const a = document.getElementById('fbLink'); a.href = FEEDBACK_URL; a.hidden = false; }
+</script>
+</body>
+</html>
