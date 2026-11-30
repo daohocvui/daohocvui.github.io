@@ -1,6 +1,6 @@
 // Service worker: lưu sẵn app trên iPad để chơi được cả khi không có mạng.
 // Mỗi lần đóng gói (build-web.ps1), VERSION được thay bằng mã mới để iPad tự cập nhật.
-const VERSION = '20261130-2255-69a4810c1d';
+const VERSION = '20261130-2323-45c8457129';
 const CACHE = 'dao-hoc-vui-' + VERSION;
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 

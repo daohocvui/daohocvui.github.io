@@ -361,7 +361,10 @@ body.theme-bg_space::before{content:'';position:fixed;inset:0;pointer-events:non
 .unlock-hero{font-size:52px;text-align:center;letter-spacing:6px}
 .unlock-card h3{text-align:center;font-size:28px}
 .unlock-list{list-style:none;font-size:19px;line-height:1.9;margin:6px 0 10px}
-.unlock-price{font-size:24px;font-weight:900;color:#d97f00;margin:6px 0 12px}
+.unlock-price{font-size:30px;font-weight:900;color:#d97f00;margin:6px 0 12px}
+.unlock-price .old{color:var(--muted);font-size:22px;font-weight:700;margin-right:6px}
+.unlock-price .sale-tag{display:inline-block;vertical-align:middle;background:#ff5f7e;color:#fff;font-size:15px;border-radius:999px;padding:3px 12px;margin-left:6px}
+.unlock-price small{display:block;font-size:16px;color:var(--muted);font-weight:700;margin-top:2px}
 .unlock-form{display:flex;gap:10px;flex-wrap:wrap}
 #unlockCode{font:inherit;font-size:22px;padding:12px 14px;border-radius:14px;border:3px solid #dfe3ee;flex:1;min-width:220px;
   text-transform:uppercase;letter-spacing:1px;color:var(--ink)}
@@ -628,14 +631,18 @@ body.theme-bg_space::before{content:'';position:fixed;inset:0;pointer-events:non
 /* ================= CÀI ĐẶT CHO BẢN THỬ NGHIỆM (bố mẹ / chủ app sửa ở đây) =================
    lock        : true = khoá bớt trò, cần mã để mở; false = mở hết cho mọi người
    freeGames   : các trò chơi miễn phí khi đang khoá
-   priceText   : dòng giá hiển thị ở màn hình mở khoá (chưa thu tiền thật)
+   price       : giá gốc hiển thị ở màn hình mở khoá (chưa thu tiền thật)
+   salePrice   : giá ra mắt (giảm giá). Để '' thì không giảm
+   saleUntil   : ngày cuối cùng của giá ra mắt (năm-tháng-ngày). Qua ngày này app tự hiện giá gốc
    contactUrl  : link để phụ huynh liên hệ xin mã (Zalo, Facebook, Messenger...). Để '' thì ẩn nút
    feedbackUrl : link Google Form góp ý. Để '' thì ẩn nút góp ý
    Mã mở khoá tạo bằng file tao-ma.html (file này KHÔNG đưa lên web). */
 const APP_CONFIG={
   lock:true,
   freeGames:['math.bubble','math.compare','eng.listen','viet.spell'],
-  priceText:'49.000đ · mua một lần, dùng mãi',
+  price:'49.000đ',
+  salePrice:'29.000đ',
+  saleUntil:'2026-12-31',
   contactUrl:'',
   feedbackUrl:''
 };
@@ -2001,7 +2008,12 @@ function lockedTap(){
 let unlockBack=()=>show('home');
 function openUnlock(back){
   if(back) unlockBack=back;
-  $('.unlock-price').textContent=APP_CONFIG.priceText||'';
+  const P=APP_CONFIG,onSale=P.salePrice&&P.saleUntil&&today()<=P.saleUntil;
+  const until=onSale?P.saleUntil.split('-').reverse().join('/'):'';
+  $('.unlock-price').innerHTML=onSale
+    ?`<s class="old">${esc(P.price)}</s> ${esc(P.salePrice)} <span class="sale-tag">Giá ra mắt</span>
+      <small>Ưu đãi đến hết ${until} · mua một lần, dùng mãi</small>`
+    :`${esc(P.price)} <small>Mua một lần, dùng mãi</small>`;
   const c=$('#unlockContact');
   c.hidden=!APP_CONFIG.contactUrl;if(APP_CONFIG.contactUrl)c.href=APP_CONFIG.contactUrl;
   $('#unlockCode').value='';$('#unlockMsg').textContent='';
