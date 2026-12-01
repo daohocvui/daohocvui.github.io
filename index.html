@@ -557,6 +557,7 @@ svg.art{width:1.15em;height:1.15em;display:block;overflow:visible}
   border-radius:999px;padding:10px 18px;font-size:18px;font-weight:800;border:3px solid #e6ebf5}
 .contact-list .zalo{background:#e8f1ff;border-color:#b9d3ff}
 .contact-list .fb{background:#eef0ff;border-color:#c9cff8}
+.contact-list .mail{background:linear-gradient(160deg,#ffb36b,#ff8a3d);border-color:#ff8a3d;color:#fff}
 .contact-note{font-size:16px;color:var(--muted);white-space:pre-line;margin-bottom:10px}
 /* Khoá trò: đổi sao hoặc bản đầy đủ */
 .lock-sheet{width:min(520px,100%);text-align:center}
@@ -759,9 +760,9 @@ svg.art{width:1.15em;height:1.15em;display:block;overflow:visible}
       <p class="unlock-price"></p>
       <h4 class="unlock-h">Cách nhận mã</h4>
       <ol class="unlock-steps">
-        <li>Liên hệ qua một trong các cách bên dưới</li>
-        <li>Thanh toán theo hướng dẫn được gửi lại</li>
-        <li>Nhận mã dạng <b>DHV-XXXX-XXXX</b> và nhập vào ô bên dưới</li>
+        <li>Bấm nút email bên dưới để gửi yêu cầu (đã soạn sẵn nội dung)</li>
+        <li>Đảo Học Vui trả lời kèm thông tin chuyển khoản, thường trong vòng 24 giờ</li>
+        <li>Chuyển khoản xong, bạn nhận mã <b>DHV-XXXX-XXXX</b> qua email và nhập vào ô bên dưới</li>
       </ol>
       <div class="contact-list"></div>
       <p class="contact-note"></p>
@@ -887,8 +888,9 @@ const APP_CONFIG={
   price:'49.000đ',
   salePrice:'29.000đ',
   saleUntil:'2026-12-31',
-  contact:{zalo:'',facebook:'',email:'',note:''},
-  feedbackUrl:''
+  contact:{zalo:'',facebook:'',email:'daohocvui@gmail.com',
+    note:'Nội dung chuyển khoản: DHV kèm email của bạn (ví dụ: DHV tenban@gmail.com).\nMỗi mã dùng cho một iPad. Mua cho nhiều iPad, bố mẹ ghi số máy trong email nhé.'},
+  feedbackUrl:'mailto:daohocvui@gmail.com?subject='+encodeURIComponent('Góp ý Đảo Học Vui')
 };
 const UNLOCK_SALT='dao-hoc-vui-2026'; // phải giống trong tao-ma.html
 
@@ -3196,13 +3198,18 @@ function kidLimitTap(back){
   openUnlock(back);
 }
 let unlockBack=()=>show('home');
+// Email mua mã: soạn sẵn tiêu đề và nội dung để bố mẹ chỉ cần bấm Gửi
+function buyMailto(email){
+  const body='Xin chào Đảo Học Vui,\n\nMình muốn mua Bản đầy đủ.\nSố iPad cần mã: 1\n\nCảm ơn bạn!';
+  return `mailto:${email}?subject=${encodeURIComponent('Mua Bản đầy đủ Đảo Học Vui')}&body=${encodeURIComponent(body)}`;
+}
 // Các nút liên hệ lấy mã (Zalo / Facebook / email) theo APP_CONFIG.contact
 function contactHTML(){
   const c=APP_CONFIG.contact||{},out=[];
   if(c.zalo){const phone=String(c.zalo).replace(/[^0-9+]/g,'');
     out.push(`<a class="zalo" href="https://zalo.me/${esc(phone)}" target="_blank" rel="noopener">💬 Zalo ${esc(c.zalo)}</a>`)}
   if(c.facebook) out.push(`<a class="fb" href="${esc(c.facebook)}" target="_blank" rel="noopener">📘 Facebook / Messenger</a>`);
-  if(c.email) out.push(`<a href="mailto:${esc(c.email)}?subject=${encodeURIComponent('Mã mở khoá Đảo Học Vui')}">✉️ ${esc(c.email)}</a>`);
+  if(c.email) out.push(`<a class="mail" href="${esc(buyMailto(c.email))}">✉️ Gửi email: ${esc(c.email)}</a>`);
   return out.length?out.join(''):'<span>📨 Liên hệ người đã giới thiệu app cho bạn để nhận mã</span>';
 }
 function openUnlock(back){

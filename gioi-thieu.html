@@ -265,6 +265,7 @@
           <li>✅ Nhận các trò mới miễn phí khi cập nhật</li>
         </ul>
         <a class="btn primary" id="buyLink" href="./" target="_blank" rel="noopener">🔓 Nhận mã mở khoá</a>
+        <p class="pnote" style="margin-top:10px">Gửi email tới <b>daohocvui@gmail.com</b>, nhận hướng dẫn chuyển khoản (thường trong 24 giờ), rồi nhận mã qua email.</p>
       </div>
     </div>
   </div>
@@ -287,11 +288,13 @@
 
 <script>
   // Link góp ý: dán link Google Form vào đây (giống feedbackUrl trong index.html). Để '' thì ẩn nút.
-  const FEEDBACK_URL = '';
+  const FEEDBACK_URL = 'mailto:daohocvui@gmail.com?subject=' + encodeURIComponent('Góp ý Đảo Học Vui');
   if (FEEDBACK_URL) { const a = document.getElementById('fbLink'); a.href = FEEDBACK_URL; a.hidden = false; }
 
   // Giá: nên giống APP_CONFIG trong index.html. CONTACT_URL = link Zalo/Facebook để phụ huynh xin mã ('' = mở app).
-  const PRICE = '49.000đ', SALE_PRICE = '29.000đ', SALE_UNTIL = '2026-12-31', CONTACT_URL = '';
+  const PRICE = '49.000đ', SALE_PRICE = '29.000đ', SALE_UNTIL = '2026-12-31',
+    CONTACT_URL = 'mailto:daohocvui@gmail.com?subject=' + encodeURIComponent('Mua Bản đầy đủ Đảo Học Vui') +
+      '&body=' + encodeURIComponent('Xin chào Đảo Học Vui,\n\nMình muốn mua Bản đầy đủ.\nSố iPad cần mã: 1\n\nCảm ơn bạn!');
   const d = new Date(), todayStr = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const onSale = SALE_PRICE && SALE_UNTIL && todayStr <= SALE_UNTIL;
   const $id = id => document.getElementById(id);
@@ -300,7 +303,7 @@
     $id('oldPrice').textContent = PRICE; $id('oldPrice').hidden = false; $id('saleTag').hidden = false;
     $id('saleNote').textContent = 'Ưu đãi đến hết ' + SALE_UNTIL.split('-').reverse().join('/') + ' · mua một lần, dùng mãi';
   }
-  if (CONTACT_URL) $id('buyLink').href = CONTACT_URL;
+  if (CONTACT_URL) { $id('buyLink').href = CONTACT_URL; $id('buyLink').removeAttribute('target'); }
 </script>
 </body>
 </html>
