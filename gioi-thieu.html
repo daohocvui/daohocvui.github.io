@@ -117,6 +117,7 @@
     .btn{font-size:18px;padding:13px 22px}
     section{padding:40px 0}
   }
+.mail-alt a{color:#2563eb;font-weight:800}
 .pro{display:inline-block;background:#fff3c4;color:#a16207;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:800;margin-left:4px;vertical-align:middle;white-space:nowrap}
 </style>
 </head>
@@ -266,6 +267,7 @@
         </ul>
         <a class="btn primary" id="buyLink" href="./" target="_blank" rel="noopener">🔓 Nhận mã mở khoá</a>
         <p class="pnote" style="margin-top:10px">Gửi email tới <b>daohocvui@gmail.com</b>, nhận hướng dẫn chuyển khoản (thường trong 24 giờ), rồi nhận mã qua email.</p>
+        <p class="pnote mail-alt">Bấm không mở được thư? <a id="gmailLink" href="#" target="_blank" rel="noopener">Mở bằng Gmail</a> · <a id="copyMail" href="#">Chép địa chỉ email</a></p>
       </div>
     </div>
   </div>
@@ -304,6 +306,18 @@
     $id('saleNote').textContent = 'Ưu đãi đến hết ' + SALE_UNTIL.split('-').reverse().join('/') + ' · mua một lần, dùng mãi';
   }
   if (CONTACT_URL) { $id('buyLink').href = CONTACT_URL; $id('buyLink').removeAttribute('target'); }
+  // Máy chưa cài ứng dụng thư thì link mailto: không chạy → mở Gmail trên web hoặc chép địa chỉ
+  const MAIL = 'daohocvui@gmail.com';
+  $id('gmailLink').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(MAIL) +
+    '&su=' + encodeURIComponent('Mua Bản đầy đủ Đảo Học Vui') +
+    '&body=' + encodeURIComponent('Xin chào Đảo Học Vui,\n\nMình muốn mua Bản đầy đủ.\nSố iPad cần mã: 1\n\nCảm ơn bạn!');
+  $id('copyMail').onclick = e => {
+    e.preventDefault();
+    const ok = () => { e.target.textContent = 'Đã chép ✓'; setTimeout(() => e.target.textContent = 'Chép địa chỉ email', 2000); };
+    const old = () => { const a = document.createElement('textarea'); a.value = MAIL; a.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(a); a.select(); try { document.execCommand('copy'); ok(); } catch (_) { prompt('Địa chỉ email:', MAIL); } a.remove(); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(MAIL).then(ok, old); else old();
+  };
 </script>
 </body>
 </html>

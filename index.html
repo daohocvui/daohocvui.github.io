@@ -760,7 +760,7 @@ svg.art{width:1.15em;height:1.15em;display:block;overflow:visible}
       <p class="unlock-price"></p>
       <h4 class="unlock-h">Cách nhận mã</h4>
       <ol class="unlock-steps">
-        <li>Bấm nút email bên dưới để gửi yêu cầu (đã soạn sẵn nội dung)</li>
+        <li>Gửi email bằng nút bên dưới (đã soạn sẵn nội dung). Nút "Gửi email" không mở được thì bấm "Mở bằng Gmail" hoặc chép địa chỉ</li>
         <li>Đảo Học Vui trả lời kèm thông tin chuyển khoản, thường trong vòng 24 giờ</li>
         <li>Chuyển khoản xong, bạn nhận mã <b>DHV-XXXX-XXXX</b> qua email và nhập vào ô bên dưới</li>
       </ol>
@@ -3199,9 +3199,16 @@ function kidLimitTap(back){
 }
 let unlockBack=()=>show('home');
 // Email mua mã: soạn sẵn tiêu đề và nội dung để bố mẹ chỉ cần bấm Gửi
-function buyMailto(email){
-  const body='Xin chào Đảo Học Vui,\n\nMình muốn mua Bản đầy đủ.\nSố iPad cần mã: 1\n\nCảm ơn bạn!';
-  return `mailto:${email}?subject=${encodeURIComponent('Mua Bản đầy đủ Đảo Học Vui')}&body=${encodeURIComponent(body)}`;
+const BUY_SUBJECT='Mua Bản đầy đủ Đảo Học Vui';
+const BUY_BODY='Xin chào Đảo Học Vui,\n\nMình muốn mua Bản đầy đủ.\nSố iPad cần mã: 1\n\nCảm ơn bạn!';
+function buyMailto(email){return `mailto:${email}?subject=${encodeURIComponent(BUY_SUBJECT)}&body=${encodeURIComponent(BUY_BODY)}`}
+// Máy tính chưa cài ứng dụng thư thì bấm mailto: sẽ không có gì xảy ra → có thêm nút mở Gmail trên web và nút chép địa chỉ
+function buyGmail(email){return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent(BUY_SUBJECT)}&body=${encodeURIComponent(BUY_BODY)}`}
+function copyText(t){
+  const done=()=>praiseBox('Đã chép: '+t);
+  const old=()=>{const a=el('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();
+    try{document.execCommand('copy');done()}catch(e){praiseBox(t)}a.remove()};
+  if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(done,old); else old();
 }
 // Các nút liên hệ lấy mã (Zalo / Facebook / email) theo APP_CONFIG.contact
 function contactHTML(){
@@ -3209,7 +3216,9 @@ function contactHTML(){
   if(c.zalo){const phone=String(c.zalo).replace(/[^0-9+]/g,'');
     out.push(`<a class="zalo" href="https://zalo.me/${esc(phone)}" target="_blank" rel="noopener">💬 Zalo ${esc(c.zalo)}</a>`)}
   if(c.facebook) out.push(`<a class="fb" href="${esc(c.facebook)}" target="_blank" rel="noopener">📘 Facebook / Messenger</a>`);
-  if(c.email) out.push(`<a class="mail" href="${esc(buyMailto(c.email))}">✉️ Gửi email: ${esc(c.email)}</a>`);
+  if(c.email) out.push(`<a class="mail" href="${esc(buyMailto(c.email))}">✉️ Gửi email: ${esc(c.email)}</a>`,
+    `<a href="${esc(buyGmail(c.email))}" target="_blank" rel="noopener">📧 Mở bằng Gmail</a>`,
+    `<a href="#" class="copy-mail" data-mail="${esc(c.email)}">📋 Chép địa chỉ email</a>`);
   return out.length?out.join(''):'<span>📨 Liên hệ người đã giới thiệu app cho bạn để nhận mã</span>';
 }
 function openUnlock(back){
@@ -3222,6 +3231,7 @@ function openUnlock(back){
     :`${esc(P.price)} <small>Mua một lần, dùng mãi</small>`;
   $('.free-kids').textContent=P.freeKids||2;
   $('.contact-list').innerHTML=contactHTML();
+  $('.contact-list').querySelectorAll('.copy-mail').forEach(a=>a.onclick=e=>{e.preventDefault();copyText(a.dataset.mail)});
   $('.contact-note').textContent=(P.contact&&P.contact.note)||'';
   $('#unlockCode').value='';$('#unlockMsg').textContent='';
   show('unlock');
