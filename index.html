@@ -81,6 +81,43 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .qtext{font-size:clamp(44px,7vw,72px);font-weight:900;letter-spacing:1px}
 .qhint{font-size:clamp(24px,3.4vw,36px);line-height:1.25;margin-top:4px;word-break:break-all}
 .qtext.small{font-size:clamp(30px,4.6vw,46px)}
+.qtext.long{font-size:clamp(34px,5.4vw,60px);letter-spacing:0;white-space:nowrap}
+/* ---------- Bản đầy đủ: tàu tính nhẩm, đồng hồ, ghép chữ, điền chữ ---------- */
+.pg-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3vh,28px);min-height:0}
+.ans-row{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;width:min(820px,100%)}
+.ans{min-width:130px;height:110px;padding:0 22px;border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);
+  font-size:clamp(40px,5.6vw,58px);font-weight:900;transition:transform .12s,background .2s}
+.ans:active{transform:scale(.95)}
+.ans.right{background:#dcfce7;outline:6px solid var(--good)}
+.ans.dim{opacity:.35}
+.train{display:flex;align-items:flex-end;gap:6px;justify-content:center;padding:0 10px 6px;max-width:100%;
+  border-bottom:8px solid #a07a52;border-radius:4px;cursor:pointer}
+.train .loco{font-size:clamp(64px,10vw,110px);line-height:1;transform:scaleX(-1);margin-bottom:4px}
+.wagon{position:relative;min-width:clamp(72px,10vw,100px);min-height:86px;padding:6px 8px;border-radius:16px 16px 10px 10px;background:var(--wc,#ffe08a);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:clamp(30px,4.4vw,48px);font-weight:900;white-space:nowrap;
+  box-shadow:inset 0 -8px 0 rgba(0,0,0,.08);margin-bottom:16px;flex:none}
+.wagon i{font-style:normal;font-size:26px;line-height:1.1;max-width:150px}
+.wagon::before,.wagon::after{content:'';position:absolute;bottom:-18px;width:24px;height:24px;border-radius:50%;background:#4b5368;border:4px solid #fff}
+.wagon::before{left:12px}.wagon::after{right:12px}
+.wagon .sub{position:absolute;top:-34px;font-size:22px;color:var(--math);background:#fff;border-radius:10px;padding:0 8px;opacity:0;transition:opacity .3s}
+.wagon.hint .sub{opacity:1}
+.wagon.q{background:#fff;border:4px dashed var(--gold);color:var(--math)}
+.wagon.q.done{border-style:solid;border-color:var(--good);color:var(--good)}
+.clock-face{width:min(40vh,330px);height:min(40vh,330px);cursor:pointer;filter:drop-shadow(0 8px 18px rgba(43,49,80,.15))}
+.clock-face .hand{transition:transform .5s}
+.viet-wrap.spell-wrap .speaker{width:96px;height:96px;font-size:46px;background:linear-gradient(160deg,var(--eng2),var(--eng))}
+.spell-wrap .syl{flex-wrap:wrap;justify-content:center;gap:5px}
+.spell-wrap .slot{min-width:64px;height:78px;padding:0 6px;font-size:44px;position:relative}
+.spell-wrap .slot .ghost{opacity:.22}
+.spell-wrap .slot.filled{border-color:var(--eng);color:var(--eng)}
+.spell-wrap .tile{min-width:78px;height:78px;font-size:42px}
+.fill-word{display:flex;gap:30px;flex-wrap:wrap;justify-content:center;cursor:pointer}
+.fill-syl{font-size:clamp(60px,10vw,96px);font-weight:900;display:flex;align-items:center;gap:4px;line-height:1.2}
+.fill-gap{display:inline-flex;min-width:1.1em;height:1.15em;padding:0 8px;border:5px dashed var(--gold);border-radius:18px;background:#fffbea;
+  align-items:center;justify-content:center;color:var(--viet)}
+.fill-gap.done{border-style:solid;border-color:var(--viet);background:#fff}
+.fill-wrap .speaker{background:linear-gradient(160deg,var(--viet2),var(--viet));width:96px;height:96px;font-size:46px}
+.fill-wrap .ans{font-size:clamp(40px,5.6vw,56px)}
 .qhint.count{
   font-size:clamp(56px,8.5vw,88px);word-break:normal;cursor:pointer;
   margin-top:14px;padding:10px 18px;border-radius:22px;
@@ -175,9 +212,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 
 /* ---------- Màn hình chọn trò ---------- */
 .island-title{flex:1;text-align:center;font-size:clamp(26px,4vw,40px);font-weight:900}
-.game-list{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;align-content:center;width:min(900px,100%);margin:0 auto}
-.game-card{min-height:260px}
-.game-card b{font-size:34px}
+.game-list{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;align-content:center;width:min(1000px,100%);margin:0 auto;overflow-y:auto;padding:16px 4px}
+.game-card{min-height:clamp(170px,27vh,250px)}
+.game-card b{font-size:clamp(24px,3.2vw,32px)}
 
 /* ---------- Nhiều hay ít ---------- */
 .cmp-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
@@ -190,6 +227,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .cmp-items{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;font-size:clamp(36px,5.2vw,56px);line-height:1.1;max-width:340px}
 .cmp-num{font-size:44px;font-weight:900;color:var(--math)}
 .cmp-big{font-size:clamp(44px,7vw,76px);font-weight:900;white-space:nowrap}
+.cmp-big.long{font-size:clamp(28px,3.9vw,46px)}
+.mem-grid.dense{gap:12px}
+.mem-grid.dense .mem-card{max-height:17vh}
 .cmp-mid{align-self:center;flex:none;width:96px;height:96px;border-radius:50%;background:#fff;box-shadow:var(--shadow);
   display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:900;color:var(--muted);border:4px dashed #cfd6e4}
 .cmp-mid.done{color:var(--good);border:4px solid var(--good)}
@@ -247,6 +287,8 @@ input{-webkit-user-select:text;user-select:text}
 body.theme-bg_sunset{--sky1:#ffd1a8;--sky2:#ffb8d0}
 body.theme-bg_forest{--sky1:#c4efc0;--sky2:#fdf7d2}
 body.theme-bg_candy{--sky1:#ffd6ec;--sky2:#e3d9ff}
+body.theme-bg_ocean{--sky1:#7fd6f5;--sky2:#d2f6ff}
+body.theme-bg_rainbow{--sky1:#ffd6d6;--sky2:#d8f7ff;background:linear-gradient(180deg,#ffd0d0,#ffe7b8 25%,#fff7b0 45%,#d4f7cf 65%,#cfe8ff 85%,#e6d6ff)!important}
 body.theme-bg_space{--sky1:#1d2152;--sky2:#4b3b8f;--title:#fff;--sub:#d9dcff}
 body.theme-bg_space::before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.9;
   background-image:radial-gradient(2px 2px at 12% 18%,#fff,transparent),radial-gradient(2px 2px at 78% 12%,#fff,transparent),
@@ -356,11 +398,33 @@ body.theme-bg_space::before{content:'';position:fixed;inset:0;pointer-events:non
 .game-card .lock{position:absolute;top:14px;right:16px;font-size:38px;background:#fff;border-radius:50%;width:62px;height:62px;
   display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 rgba(0,0,0,.12)}
 .game-card.locked{filter:saturate(.55) brightness(.97)}
+.game-card .star-lock{width:auto;min-width:62px;padding:0 12px;border-radius:999px;font-size:28px;gap:2px}
+.game-card .star-lock small{font-size:20px;font-weight:900;color:#b06d00}
 .unlock-body{flex:1;display:flex;align-items:center;justify-content:center;overflow-y:auto;padding:16px 0}
 .unlock-card{width:min(620px,100%)}
 .unlock-hero{font-size:52px;text-align:center;letter-spacing:6px}
 .unlock-card h3{text-align:center;font-size:28px}
-.unlock-list{list-style:none;font-size:19px;line-height:1.9;margin:6px 0 10px}
+.unlock-list{list-style:none;font-size:18px;line-height:1.85;margin:6px 0 10px}
+.unlock-h{font-size:20px;font-weight:900;margin:14px 0 4px}
+.unlock-steps{font-size:17px;line-height:1.7;padding-left:24px;margin-bottom:10px}
+.contact-list{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:6px}
+.contact-list a,.contact-list span{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);background:#f6f8fc;
+  border-radius:999px;padding:10px 18px;font-size:18px;font-weight:800;border:3px solid #e6ebf5}
+.contact-list .zalo{background:#e8f1ff;border-color:#b9d3ff}
+.contact-list .fb{background:#eef0ff;border-color:#c9cff8}
+.contact-note{font-size:16px;color:var(--muted);white-space:pre-line;margin-bottom:10px}
+/* Khoá trò: đổi sao hoặc bản đầy đủ */
+.lock-sheet{width:min(520px,100%);text-align:center}
+.lock-sheet .lk-icon{font-size:84px;line-height:1.1}
+.lock-sheet h2{margin:6px 0}
+.lock-sheet p{font-size:18px;color:var(--muted);margin-bottom:14px}
+.lock-sheet .r-actions{flex-direction:column;align-items:stretch}
+.lock-sheet .btn{justify-content:center}
+.btn.star{background:linear-gradient(160deg,#ffe27a,#ffb020);color:#5a3a00}
+.btn.star[disabled]{opacity:.55}
+.item .ip.vip{color:#a855f7}
+.vip-badge{position:absolute;top:6px;left:8px;font-size:20px}
+.item{position:relative}
 .unlock-price{font-size:30px;font-weight:900;color:#d97f00;margin:6px 0 12px}
 .unlock-price .old{color:var(--muted);font-size:22px;font-weight:700;margin-right:6px}
 .unlock-price .sale-tag{display:inline-block;vertical-align:middle;background:#ff5f7e;color:#fff;font-size:15px;border-radius:999px;padding:3px 12px;margin-left:6px}
@@ -488,6 +552,7 @@ body.theme-bg_space::before{content:'';position:fixed;inset:0;pointer-events:non
         <button data-tab="hat" class="on">🎩 Mũ</button>
         <button data-tab="pet">🐶 Thú cưng</button>
         <button data-tab="bg">🏞️ Hình nền</button>
+        <button data-tab="game">🎮 Trò chơi</button>
       </div>
       <div class="shop-grid"></div>
     </div>
@@ -532,25 +597,46 @@ body.theme-bg_space::before{content:'';position:fixed;inset:0;pointer-events:non
     <div class="pcard unlock-card">
       <div class="unlock-hero">🏝️🔢🔤📖</div>
       <h3>Đảo Học Vui · Bản đầy đủ</h3>
+      <p class="empty" style="text-align:center;margin-bottom:8px">Bản miễn phí đã có 9 trò chơi, đủ 4 mức độ. Bản đầy đủ có thêm:</p>
       <ul class="unlock-list">
-        <li>✅ Mở cả <b>9 trò chơi</b> trên 3 đảo, đủ 4 mức độ</li>
-        <li>✅ Dùng cho <b>mọi bé</b> trong nhà trên iPad này</li>
-        <li>✅ Không quảng cáo, chơi được khi không có mạng</li>
-        <li>✅ Nhận các trò mới khi có bản cập nhật</li>
+        <li>🚂 <b>Tàu tính nhẩm</b>: cộng trừ liên tiếp 3–4 số</li>
+        <li>🕒 <b>Xem đồng hồ</b> · 🔡 <b>Ghép chữ tiếng Anh</b> · ✍️ <b>Điền chữ thiếu</b></li>
+        <li>👨‍👩‍👧‍👦 <b>Không giới hạn hồ sơ bé</b> (bản miễn phí: <span class="free-kids"></span> bé)</li>
+        <li>👑 <b>Đồ VIP</b> trong cửa hàng: mũ, thú cưng, hình nền đặc biệt</li>
+        <li>📊 <b>Báo cáo chi tiết</b>: kết quả từng trò, câu bé hay sai</li>
+        <li>🎁 Nhận mọi trò mới khi có bản cập nhật</li>
       </ul>
       <p class="unlock-price"></p>
+      <h4 class="unlock-h">Cách nhận mã</h4>
+      <ol class="unlock-steps">
+        <li>Liên hệ qua một trong các cách bên dưới</li>
+        <li>Thanh toán theo hướng dẫn được gửi lại</li>
+        <li>Nhận mã dạng <b>DHV-XXXX-XXXX</b> và nhập vào ô bên dưới</li>
+      </ol>
+      <div class="contact-list"></div>
+      <p class="contact-note"></p>
       <div class="unlock-form">
         <input id="unlockCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Nhập mã, ví dụ DHV-ABCD-EFGH">
         <button class="btn primary" id="unlockOk">Mở khoá</button>
       </div>
       <p class="vnote" id="unlockMsg"></p>
-      <div class="r-actions" style="justify-content:flex-start">
-        <a class="btn" id="unlockContact" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">💬 Liên hệ để nhận mã</a>
-      </div>
-      <p class="empty" style="margin-top:12px">Đây là bản thử nghiệm. Mã mở khoá chỉ lưu trên thiết bị này.</p>
+      <p class="empty" style="margin-top:12px">Mã dùng cho một thiết bị, lưu ngay trên máy. Bé cũng có thể đổi ⭐ sao để mở một số trò trong Cửa hàng.</p>
     </div>
   </div>
 </section>
+
+<div id="lockSheet" class="modal" hidden>
+  <div class="sheet lock-sheet">
+    <div class="lk-icon"></div>
+    <h2 class="lk-title"></h2>
+    <p class="lk-sub"></p>
+    <div class="r-actions">
+      <button class="btn star" id="lkStars"></button>
+      <button class="btn primary" id="lkFull">👨‍👩‍👧 Bố mẹ mở Bản đầy đủ</button>
+      <button class="btn" id="lkClose">Để sau</button>
+    </div>
+  </div>
+</div>
 
 <div id="gate" class="modal" hidden>
   <div class="sheet gate-sheet">
@@ -629,21 +715,29 @@ body.theme-bg_space::before{content:'';position:fixed;inset:0;pointer-events:non
 
 <script>
 /* ================= CÀI ĐẶT CHO BẢN THỬ NGHIỆM (bố mẹ / chủ app sửa ở đây) =================
-   lock        : true = khoá bớt trò, cần mã để mở; false = mở hết cho mọi người
-   freeGames   : các trò chơi miễn phí khi đang khoá
-   price       : giá gốc hiển thị ở màn hình mở khoá (chưa thu tiền thật)
-   salePrice   : giá ra mắt (giảm giá). Để '' thì không giảm
-   saleUntil   : ngày cuối cùng của giá ra mắt (năm-tháng-ngày). Qua ngày này app tự hiện giá gốc
-   contactUrl  : link để phụ huynh liên hệ xin mã (Zalo, Facebook, Messenger...). Để '' thì ẩn nút
-   feedbackUrl : link Google Form góp ý. Để '' thì ẩn nút góp ý
+   lock         : true = có Bản đầy đủ (cần mã); false = mở hết mọi thứ cho mọi người
+   premiumGames : các trò chỉ có trong Bản đầy đủ (các trò khác đều miễn phí)
+   starGames    : các trò bé được đổi bằng ⭐ sao (không cần trả phí), kèm số sao cần
+   freeKids     : số hồ sơ bé tối đa ở bản miễn phí
+   price        : giá gốc hiển thị ở màn hình mở khoá
+   salePrice    : giá ra mắt (giảm giá). Để '' thì không giảm
+   saleUntil    : ngày cuối cùng của giá ra mắt (năm-tháng-ngày). Qua ngày này app tự hiện giá gốc
+   contact      : cách liên hệ để lấy mã. Để '' mục nào thì ẩn mục đó
+     zalo       : số điện thoại Zalo, ví dụ '0901234567'
+     facebook   : link trang / tài khoản Facebook hoặc Messenger (m.me/...)
+     email      : địa chỉ email
+     note       : dòng hướng dẫn thêm, ví dụ cách chuyển khoản
+   feedbackUrl  : link Google Form góp ý. Để '' thì ẩn nút góp ý
    Mã mở khoá tạo bằng file tao-ma.html (file này KHÔNG đưa lên web). */
 const APP_CONFIG={
   lock:true,
-  freeGames:['math.bubble','math.compare','eng.listen','viet.spell'],
+  premiumGames:['math.train','math.clock','eng.spell','viet.fill'],
+  starGames:{'math.clock':60,'eng.spell':80,'viet.fill':80},
+  freeKids:2,
   price:'49.000đ',
   salePrice:'29.000đ',
   saleUntil:'2026-12-31',
-  contactUrl:'',
+  contact:{zalo:'',facebook:'',email:'',note:''},
   feedbackUrl:''
 };
 const UNLOCK_SALT='dao-hoc-vui-2026'; // phải giống trong tao-ma.html
@@ -719,7 +813,7 @@ const KEY='daohocvui.v2', OLD_KEY='daohocvui.v1';
 const AVATARS=['🐣','🐼','🦊','🐯','🐸','🐵','🐨','🦁','🐰','🐻','🐷','🐹','👧','👦','🧒','👶'];
 const today=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 function fixKid(k){
-  const def={name:'Bé',avatar:'🐣',level:'easy',stars:0,total:0,owned:[],wear:{},stats:{},days:{},wrongs:[],limit:0,bonus:{}};
+  const def={name:'Bé',avatar:'🐣',level:'easy',stars:0,total:0,owned:[],wear:{},stats:{},days:{},wrongs:[],limit:0,bonus:{},games:[]};
   for(const [key,v] of Object.entries(def)) if(k[key]==null) k[key]=JSON.parse(JSON.stringify(v));
   k.wear={hat:'',pet:'',bg:'bg_sky',...k.wear};
   return k;
@@ -749,7 +843,8 @@ function addStars(n){S.stars+=n;S.total+=n;save();updateStars()}
 const GAME_NAMES={
   'math.bubble':'Toán · Bắn bong bóng','math.compare':'Toán · Nhiều hay ít','math.shop':'Toán · Cửa hàng tí hon',
   'eng.listen':'Anh · Nghe và chọn','eng.memory':'Anh · Lật thẻ','eng.speak':'Anh · Nói theo',
-  'viet.spell':'Việt · Ghép vần','viet.trace':'Việt · Tập tô chữ','viet.tone':'Việt · Đặt dấu thanh'
+  'viet.spell':'Việt · Ghép vần','viet.trace':'Việt · Tập tô chữ','viet.tone':'Việt · Đặt dấu thanh',
+  'math.train':'Toán · Tàu tính nhẩm','math.clock':'Toán · Xem đồng hồ','eng.spell':'Anh · Ghép chữ','viet.fill':'Việt · Điền chữ thiếu'
 };
 function gstat(name,kid=S){return kid.stats[name]||(kid.stats[name]={plays:0,q:0,right:0,wrong:0,time:0,last:0})}
 function usedToday(kid=S){return kid.days[today()]||0}
@@ -894,10 +989,14 @@ function resolveGame(key){
     case 'math.shop': return ShopGame;
     case 'eng.speak': return SpeakGame;
     case 'viet.tone': return ToneGame;
+    case 'math.train': return TrainGame;
+    case 'math.clock': return ClockGame;
+    case 'eng.spell': return SpellGame;
+    case 'viet.fill': return FillGame;
   }
 }
 function startGame(name){
-  if(gameLocked(name)) return lockedTap();
+  if(gameLocked(name)) return lockedTap(name);
   if(limitLeft()<=0) return showTimeUp();
   R={name,i:0,mistakes:0,earned:0,qMiss:0,locked:false};
   curIsland=name.split('.')[0];
@@ -965,7 +1064,7 @@ function finish(){
 }
 
 /* ================= Game 1: Toán – Bắn bong bóng ================= */
-const OPWORD={'+':'cộng','−':'trừ','×':'nhân'};
+const OPWORD={'+':'cộng','−':'trừ','×':'nhân','÷':'chia'};
 const BCOLORS=['#9ad8ff','#ffb3c7','#b9f3a6','#ffe08a','#d3c2ff','#ffc59e'];
 const MathGame={
   init(stage){
@@ -984,35 +1083,40 @@ const MathGame={
       const [emoji,name]=pick(COUNT_THINGS), n=rnd(1,5);
       return {count:true,emoji,name,ans:n};
     }
+    const r=Math.random();
     if(L==='easy'){a=rnd(1,5);b=rnd(1,5);op='+'}
     else if(L==='mid'){
-      if(Math.random()<.5){a=rnd(2,15);b=rnd(1,20-a);op='+'}
+      if(r<.25){const c=chainQ(3,20);return {chain:true,text:c.text,ans:c.ans}}   // cộng trừ 3 số
+      if(r<.6){a=rnd(2,15);b=rnd(1,20-a);op='+'}
       else{a=rnd(5,20);b=rnd(1,a);op='−'}
     }else{
-      const r=Math.random();
-      if(r<.35){a=rnd(2,9);b=rnd(2,9);op='×'}
-      else if(r<.7){a=rnd(10,80);b=rnd(5,99-a);op='+'}
-      else{a=rnd(20,99);b=rnd(5,a-1);op='−'}
+      // Mức Khó: chuỗi 3–4 số, nhân, chia, cộng trừ có nhớ trong phạm vi 100
+      if(r<.25){const c=chainQ(Math.random()<.5?3:4,100,5,50);return {chain:true,text:c.text,ans:c.ans}}
+      if(r<.45){if(Math.random()<.7){a=rnd(3,9);b=rnd(3,9)}else{a=rnd(11,19);b=rnd(2,5)};op='×'}
+      else if(r<.6){b=rnd(2,9);const k=rnd(2,10);a=b*k;op='÷'}
+      else if(r<.8){a=rnd(15,79);b=rnd(Math.max(6,11-a%10),99-a);op='+'}
+      else{a=rnd(30,99);b=rnd(6,a-5);op='−'}
     }
-    const ans= op==='+'?a+b : op==='−'?a-b : a*b;
-    return {a,b,op,ans};
+    const ans= op==='+'?a+b : op==='−'?a-b : op==='÷'?a/b : a*b;
+    return {a,b,op,ans,text:`${a} ${op} ${b}`};
   },
-  describe(){const q=this.q;return q.count?`Đếm ${q.emoji} (đáp án ${q.ans})`:`${q.a} ${q.op} ${q.b} = ${q.ans}`},
+  describe(){const q=this.q;return q.count?`Đếm ${q.emoji} (đáp án ${q.ans})`:`${q.text} = ${q.ans}`},
   say(){
     const q=this.q;
     if(q.count) speak(`Có mấy ${q.name}?`);
-    else speak(`${q.a} ${OPWORD[q.op]} ${q.b} bằng mấy?`);
+    else speak(`${spokenExpr(q.text)} bằng mấy?`);
   },
   question(){
     const q=this.q=this.make();
     this.qhint.classList.toggle('count',!!q.count);
     this.qtext.classList.toggle('small',!!q.count);
+    this.qtext.classList.toggle('long',!!q.chain);
     if(q.count){
       this.qtext.textContent=`Có mấy ${q.name}?`; // chỉ chữ, không có hình để bé khỏi đếm nhầm
       this.qhint.innerHTML=Array.from({length:q.ans},()=>`<span>${q.emoji}</span>`).join('');
       this.qhint.onclick=()=>this.countAloud();
     }else{
-      this.qtext.textContent=`${q.a} ${q.op} ${q.b} = ?`;
+      this.qtext.textContent=`${q.text} = ?`;
       this.qhint.onclick=null;
       if(S.level==='easy'){const f=pick(FRUITS);this.qhint.textContent=f.repeat(q.a)+' ➕ '+f.repeat(q.b)}
       else this.qhint.textContent='';
@@ -1060,7 +1164,7 @@ const MathGame={
     if(o.val===this.q.ans){
       o.dead=true;o.el.classList.add('pop');sfx.pop();
       const q=this.q;
-      win(1200, w=>[{text:q.count?`${w} ${NUM_WORDS[q.ans]} ${q.name}`:`${w} ${q.ans}`,lang:'vi'}]);
+      win(1200, w=>[{text:q.count?`${w} ${NUM_WORDS[q.ans]} ${q.name}`:q.chain?`${w} ${spokenExpr(q.text)} bằng ${q.ans}`:`${w} ${q.ans}`,lang:'vi'}]);
     }else{
       const m=miss(o.el);
       if(m>=hintAt()){const c=this.bubbles.find(b=>b.val===this.q.ans);c&&c.el.classList.add('glow')}
@@ -1099,7 +1203,7 @@ const EngGame={
   },
   lang:'en',
   describe(){const t=this.t;return this.lang==='en'?`${t[1]} ${t[0]} (${t[2]})`:`${t[1]} ${t[0]}`},
-  list(){return isBaby()?EN_BABY : S.level==='easy'?EN_EASY : [...EN_EASY,...EN_MORE]},
+  list(){return isBaby()?EN_BABY : S.level==='easy'?EN_EASY : S.level==='hard'?[...EN_MORE,...EN_EASY.slice(12)] : [...EN_EASY,...EN_MORE]},
   say(){
     speak(this.t[0],this.lang);
     this.spk.classList.remove('talk');void this.spk.offsetWidth;this.spk.classList.add('talk');
@@ -1178,7 +1282,7 @@ const VietGame={
       syl.forEach(()=>{const s=el('div','slot');g.appendChild(s);this.slots.push(s)});
       this.slotsEl.appendChild(g);
     });
-    const extra={easy:2,mid:4,hard:4}[S.level];
+    const extra={easy:2,mid:4,hard:6}[S.level];
     const need=new Set(this.parts);
     const pool=[];
     const on=shuffle(ONSETS.filter(x=>!need.has(x))),rh=shuffle(RHYMES.filter(x=>!need.has(x)));
@@ -1216,7 +1320,7 @@ const VietGame={
 
 /* ================= Game 4: Toán – Nhiều hay ít ================= */
 const OPNAME={'>':'lớn hơn','<':'bé hơn','=':'bằng'};
-const spokenExpr=s=>String(s).replace(/×/g,' nhân ').replace(/\+/g,' cộng ').replace(/−/g,' trừ ');
+const spokenExpr=s=>String(s).replace(/×/g,' nhân ').replace(/÷/g,' chia ').replace(/\+/g,' cộng ').replace(/−/g,' trừ ');
 const CompareGame={
   init(stage){
     stage.innerHTML=`<div class="cmp-wrap">
@@ -1231,9 +1335,16 @@ const CompareGame={
   },
   expr(){
     const r=Math.random();
-    if(r<.33){const a=rnd(2,9),b=rnd(2,9);return {t:`${a} × ${b}`,v:a*b}}
-    if(r<.66){const a=rnd(5,50),b=rnd(5,49);return {t:`${a} + ${b}`,v:a+b}}
-    const a=rnd(20,99),b=rnd(5,a);return {t:`${a} − ${b}`,v:a-b};
+    if(r<.25){const a=rnd(2,9),b=rnd(2,9);return {t:`${a} × ${b}`,v:a*b}}
+    if(r<.45){const a=rnd(5,50),b=rnd(5,49);return {t:`${a} + ${b}`,v:a+b}}
+    if(r<.65){const a=rnd(20,99),b=rnd(5,a);return {t:`${a} − ${b}`,v:a-b}}
+    if(r<.8){const b=rnd(2,9),k=rnd(2,10);return {t:`${b*k} ÷ ${b}`,v:k}}
+    const c=chainQ(3,100,5,40);return {t:c.text,v:c.ans};
+  },
+  // Mức Khó: thường chọn hai vế có giá trị gần nhau để bé phải tính thật
+  closeExpr(A){
+    for(let i=0;i<60;i++){const B=this.expr();if(B.t!==A.t&&Math.abs(B.v-A.v)<=3)return B}
+    return this.expr();
   },
   question(){
     const L=S.level;
@@ -1257,11 +1368,12 @@ const CompareGame={
       this.mode='op';
       let A,B;
       if(L==='mid'){const a=rnd(0,100),b=Math.random()<.2?a:rnd(0,100);A={t:String(a),v:a};B={t:String(b),v:b}}
-      else{A=this.expr();B=Math.random()<.25?{t:String(A.v),v:A.v}:this.expr();if(Math.random()<.5)[A,B]=[B,A]}
+      else{const r=Math.random();A=this.expr();B=r<.2?{t:String(A.v),v:A.v}:r<.75?this.closeExpr(A):this.expr();if(Math.random()<.5)[A,B]=[B,A]}
       this.v={A,B};
       this.ans=A.v>B.v?'>':A.v<B.v?'<':'=';
       this.qEl.textContent='Chọn dấu đúng nhé!';
-      this.sL.innerHTML=`<div class="cmp-big">${A.t}</div>`;this.sR.innerHTML=`<div class="cmp-big">${B.t}</div>`;
+      const big=t=>`<div class="cmp-big${t.length>8?' long':''}">${t}</div>`;
+      this.sL.innerHTML=big(A.t);this.sR.innerHTML=big(B.t);
       this.mid.style.display='';this.ops.innerHTML='';
       ['>','<','='].forEach(op=>{
         const b=el('button','cmp-op',`<b>${op}</b><small>${OPNAME[op]}</small>`);b.dataset.op=op;
@@ -1309,7 +1421,8 @@ const MemoryGame={
     this.deck=makeDeck(()=>isBaby()?EN_BABY:S.level==='easy'?EN_EASY:[...EN_EASY,...EN_MORE]);
   },
   question(){
-    const pairs={baby:2,easy:3,mid:4,hard:6}[S.level];
+    const pairs={baby:2,easy:3,mid:4,hard:8}[S.level];
+    this.grid.classList.toggle('dense',pairs>6);
     const wordMode=S.level==='mid'||S.level==='hard'; // mức Vừa/Khó: ghép hình với chữ
     const chosen=[],seen=new Set();
     while(chosen.length<pairs){const w=this.deck();if(!seen.has(w[0])){seen.add(w[0]);chosen.push(w)}}
@@ -1545,12 +1658,12 @@ const ToneGame={
 /* ================= Game 8: Toán – Cửa hàng tí hon ================= */
 const SHOP_GOODS=[['🍎','quả táo'],['🍦','cây kem'],['🧸','gấu bông'],['🎈','bóng bay'],['🍌','nải chuối'],['🍭','kẹo mút'],
   ['🚗','ô tô đồ chơi'],['⚽','quả bóng'],['🍩','bánh rán'],['🧃','hộp sữa'],['🪁','cái diều'],['🖍️','bút màu'],['🦆','vịt đồ chơi'],['📕','quyển sách']];
-const NOTE_COLORS={1:'#8fbf6a',2:'#a77ac9',5:'#5aa7d6',10:'#d98b4a',20:'#3b8fd9',50:'#d65a8a'};
+const NOTE_COLORS={1:'#8fbf6a',2:'#a77ac9',5:'#5aa7d6',10:'#d98b4a',20:'#3b8fd9',50:'#d65a8a',100:'#2fa37a'};
 const ShopGame={
   rounds(){return isBaby()?5:8},
   cfg(){
     return {baby:{money:[1],min:1,max:5,k:false},easy:{money:[1,2,5],min:2,max:10,k:false},
-            mid:{money:[1,2,5,10,20],min:11,max:50,k:false},hard:{money:[1,2,5,10,20,50],min:12,max:99,k:true}}[S.level];
+            mid:{money:[1,2,5,10,20],min:11,max:50,k:false},hard:{money:[1,2,5,10,20,50,100],min:25,max:199,k:true}}[S.level];
   },
   fmt(v){return this.c.k?`${v}.000đ`:`${v} xu`},
   spoken(v){return this.c.k?`${v} nghìn đồng`:`${v} xu`},
@@ -1708,6 +1821,247 @@ const SpeakGame={
   }
 };
 
+/* ================= Dùng chung cho các trò chọn đáp án ================= */
+// Tạo n đáp án khác nhau quanh đáp án đúng (không âm, giữ trong [lo,hi] nếu có)
+function numChoices(ans,n,spread,lo=0,hi=Infinity,extra=[]){
+  const set=new Set([ans]);
+  for(const e of shuffle(extra)) if(set.size<n&&e>=lo&&e<=hi) set.add(e);
+  let guard=0;
+  while(set.size<n&&guard++<300){const d=ans+rnd(-spread,spread);if(d>=lo&&d<=hi)set.add(d)}
+  for(let d=lo;set.size<n&&d<=Math.min(hi,lo+300);d++) set.add(d);
+  return shuffle([...set]);
+}
+function ansButtons(box,vals,label,onPick){
+  box.innerHTML='';
+  vals.forEach(v=>{const b=el('button','ans',label?label(v):String(v));b.dataset.v=v;b.onclick=()=>onPick(b,v);box.appendChild(b)});
+}
+function ansRight(box,b){box.querySelectorAll('.ans').forEach(x=>x.classList.add(x===b?'right':'dim'))}
+function ansGlow(box,v){const c=box.querySelector(`.ans[data-v="${CSS.escape(String(v))}"]`);c&&c.classList.add('glow')}
+
+// Chuỗi cộng trừ nhiều số: mọi kết quả trung gian nằm trong 0..max
+function chainQ(terms,max,lo=1,hi=max){
+  let cur=rnd(Math.max(lo,Math.ceil(max*.2)),Math.max(lo,Math.floor(max*.8)));
+  const items=[{op:'',v:cur}],run=[cur];
+  for(let i=1;i<terms;i++){
+    let op=Math.random()<.5?'+':'−';
+    if(i===terms-1&&items.every(x=>x.op!=='−'))op='−';            // luôn có cả cộng lẫn trừ
+    if(op==='+'&&max-cur<lo)op='−';
+    if(op==='−'&&cur<lo)op='+';
+    const room=op==='+'?max-cur:cur;
+    const v=rnd(lo,Math.max(lo,Math.min(room,hi)));
+    cur=op==='+'?cur+v:cur-v;
+    items.push({op,v});run.push(cur);
+  }
+  const text=items.map((x,i)=>i?`${x.op} ${x.v}`:String(x.v)).join(' ');
+  return {items,run,ans:cur,text};
+}
+
+/* ================= Bản đầy đủ 1: Toán – Tàu tính nhẩm ================= */
+const WAGON_COLORS=['#ffe08a','#9ad8ff','#ffb3c7','#b9f3a6','#d3c2ff'];
+const TrainGame={
+  rounds(){return isBaby()?5:8},
+  cfg(){return {baby:{terms:2,max:5,n:3,spread:2},easy:{terms:3,max:10,n:4,spread:3},
+                mid:{terms:3,max:20,n:4,spread:4},hard:{terms:4,max:100,lo:5,hi:60,n:4,spread:10}}[S.level]},
+  init(stage){
+    stage.innerHTML=`<div class="pg-wrap train-wrap"><div class="train"></div><div class="ans-row"></div></div>`;
+    this.trainEl=stage.querySelector('.train');this.box=stage.querySelector('.ans-row');
+    this.trainEl.onclick=()=>this.say();
+  },
+  question(){
+    const c=this.c=this.cfg();
+    let q;
+    if(isBaby()){const a=rnd(1,4),b=rnd(1,5-a);q={items:[{op:'',v:a},{op:'+',v:b}],run:[a,a+b],ans:a+b,text:`${a} + ${b}`}}
+    else q=chainQ(c.terms,c.max,c.lo||1,c.hi||c.max);
+    this.q=q;this.emoji=pick(FRUITS);
+    this.trainEl.innerHTML='<span class="loco">🚂</span>';
+    q.items.forEach((x,i)=>{
+      const w=el('div','wagon',`<span>${x.op?x.op+' ':''}${x.v}</span>${isBaby()?`<i>${this.emoji.repeat(x.v)}</i>`:''}<span class="sub">= ${q.run[i]}</span>`);
+      w.style.setProperty('--wc',WAGON_COLORS[i%WAGON_COLORS.length]);
+      this.trainEl.appendChild(w);
+    });
+    this.qWagon=el('div','wagon q','?');this.trainEl.appendChild(this.qWagon);
+    const extra=S.level==='hard'?[q.ans+10,q.ans-10]:[q.ans+1,q.ans-1];
+    ansButtons(this.box,numChoices(q.ans,c.n,c.spread,0,c.max,extra),null,(b,v)=>this.pick(b,v));
+    this.say();
+  },
+  spoken(){return spokenExpr(this.q.text)},
+  say(){speak(`${this.spoken()} bằng mấy?`)},
+  describe(){return `${this.q.text} = ${this.q.ans}`},
+  pick(b,v){
+    if(R.locked) return;
+    if(v===this.q.ans){
+      ansRight(this.box,b);this.qWagon.textContent=v;this.qWagon.classList.add('done');
+      this.trainEl.querySelectorAll('.wagon').forEach(w=>w.classList.add('hint'));
+      const s=this.spoken(),a=this.q.ans;
+      win(1500,w=>[{text:`${w} ${s} bằng ${a}`,lang:'vi'}]);
+    }else{
+      const m=miss(b);
+      if(m>=hintAt()){this.trainEl.querySelectorAll('.wagon').forEach(w=>w.classList.add('hint'));ansGlow(this.box,this.q.ans)}
+      else this.trainEl.querySelector('.wagon:not(.q)')?.classList.add('hint'); // gợi ý: hiện kết quả từng toa
+    }
+  }
+};
+
+/* ================= Bản đầy đủ 2: Toán – Xem đồng hồ ================= */
+const ClockGame={
+  rounds(){return isBaby()?5:8},
+  init(stage){
+    let marks='',nums='';
+    for(let i=0;i<60;i++){const a=i*6*Math.PI/180,r1=i%5?86:80;
+      marks+=`<line x1="${100+r1*Math.sin(a)}" y1="${100-r1*Math.cos(a)}" x2="${100+91*Math.sin(a)}" y2="${100-91*Math.cos(a)}" stroke="#9aa6bd" stroke-width="${i%5?1.2:3}" stroke-linecap="round"/>`}
+    for(let h=1;h<=12;h++){const a=h*30*Math.PI/180;
+      nums+=`<text x="${100+68*Math.sin(a)}" y="${100-68*Math.cos(a)+7}" text-anchor="middle" font-size="20" font-weight="900" fill="#2b3150">${h}</text>`}
+    stage.innerHTML=`<div class="pg-wrap clock-wrap">
+      <svg class="clock-face" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#fff" stroke="#ff8a5c" stroke-width="6"/>
+        ${marks}${nums}
+        <line class="hand hh" x1="100" y1="108" x2="100" y2="52" stroke="#2b3150" stroke-width="8" stroke-linecap="round"/>
+        <line class="hand mh" x1="100" y1="110" x2="100" y2="24" stroke="#ff8a5c" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="100" cy="100" r="7" fill="#2b3150"/></svg>
+      <div class="ans-row"></div></div>`;
+    this.svg=stage.querySelector('svg');this.hh=stage.querySelector('.hh');this.mh=stage.querySelector('.mh');
+    this.box=stage.querySelector('.ans-row');this.svg.onclick=()=>this.say();
+  },
+  key(h,m){return `${h}:${String(m).padStart(2,'0')}`},
+  spokenT(h,m){return m===0?`${h} giờ`:m===30&&S.level!=='hard'?`${h} giờ rưỡi`:`${h} giờ ${m} phút`},
+  question(){
+    const L=S.level,mins=L==='mid'?[0,30]:L==='hard'?[...Array(12).keys()].map(i=>i*5):[0];
+    let h,m;do{h=rnd(1,12);m=pick(mins)}while(this.t&&this.t[0]===h&&this.t[1]===m);
+    this.t=[h,m];
+    this.hh.setAttribute('transform',`rotate(${(h%12+m/60)*30} 100 100)`);
+    this.mh.setAttribute('transform',`rotate(${m*6} 100 100)`);
+    const wrap=x=>((x-1+12)%12)+1,n={baby:2,easy:3,mid:4,hard:4}[L];
+    const cand=[[wrap(h+1),m],[wrap(h-1),m]];
+    if(L==='mid')cand.push([h,m?0:30],[wrap(h+1),m?0:30]);
+    if(L==='hard')cand.push([h,(m+5)%60],[h,(m+55)%60],[wrap(m/5||12),(h%12)*5],[wrap(h+1),m]);
+    const keys=[this.key(h,m)];
+    for(const [a,b] of shuffle(cand)){const k=this.key(a,b);if(keys.length<n&&!keys.includes(k))keys.push(k)}
+    while(keys.length<n){const k=this.key(rnd(1,12),pick(mins));if(!keys.includes(k))keys.push(k)}
+    this.ans=keys[0];
+    ansButtons(this.box,shuffle(keys),null,(b,v)=>this.pick(b,v));
+    this.say();
+  },
+  say(){speak('Đồng hồ chỉ mấy giờ?')},
+  describe(){return `Đồng hồ chỉ ${this.ans}`},
+  pick(b,v){
+    if(R.locked) return;
+    if(v===this.ans){
+      ansRight(this.box,b);
+      const s=this.spokenT(...this.t);
+      win(1400,w=>[{text:`${w} Bây giờ là ${s}`,lang:'vi'}]);
+    }else{
+      const m=miss(b);
+      if(m===1&&!isBaby()) speak(this.t[1]===0?'Kim ngắn chỉ giờ, kim dài chỉ số mười hai nhé':'Kim ngắn chỉ giờ, kim dài chỉ phút nhé');
+      if(m>=hintAt()) ansGlow(this.box,this.ans);
+    }
+  }
+};
+
+/* ================= Bản đầy đủ 3: Tiếng Anh – Ghép chữ ================= */
+const SpellGame={
+  rounds(){return isBaby()?5:8},
+  list(){
+    const one=a=>a.filter(w=>!w[0].includes(' '));
+    return {baby:one(EN_EASY).filter(w=>w[0].length===3),easy:one(EN_EASY).filter(w=>w[0].length<=4),
+            mid:one(EN_EASY),hard:one(EN_MORE)}[S.level];
+  },
+  init(stage){
+    stage.innerHTML=`<div class="viet-wrap spell-wrap">
+      <div class="pic-row"><div class="pic"></div><button class="speaker" aria-label="Nghe lại">🔊</button></div>
+      <div class="slots"><div class="syl"></div></div><div class="tiles"></div></div>`;
+    this.pic=stage.querySelector('.pic');this.row=stage.querySelector('.syl');this.tilesEl=stage.querySelector('.tiles');
+    stage.querySelector('.speaker').onclick=()=>this.say();
+    this.pic.onclick=()=>this.say();
+    this.deck=makeDeck(()=>this.list());
+  },
+  question(){
+    const w=this.w=this.deck();this.letters=[...w[0]];this.pos=0;
+    this.pic.textContent=w[1];
+    const ghost=i=>isBaby()||(S.level==='easy'&&i===0);
+    this.row.innerHTML='';this.slots=this.letters.map((l,i)=>{const s=el('div','slot',ghost(i)?`<span class="ghost">${l}</span>`:'');this.row.appendChild(s);return s});
+    const decoy=S.level==='hard'?3:S.level==='mid'?1:0;
+    const pool=shuffle('abcdefghiklmnoprstuwy'.split('').filter(x=>!this.letters.includes(x))).slice(0,decoy);
+    this.tilesEl.innerHTML='';
+    shuffle([...this.letters,...pool]).forEach(t=>{const b=el('button','tile',t);b.onclick=()=>this.tap(b,t);this.tilesEl.appendChild(b)});
+    this.mark();
+    if(S.level!=='hard') setTimeout(()=>{if(G===SpellGame)this.say()},250); // mức Khó: bé tự nhớ cách viết
+  },
+  mark(){this.slots.forEach((s,i)=>s.classList.toggle('next',i===this.pos))},
+  say(){speakSeq([{text:this.w[0],lang:'en',rate:.7},{text:this.w[2],lang:'vi'}])},
+  describe(){return `${this.w[1]} ${this.w[0]}`},
+  tap(b,t){
+    if(R.locked) return;
+    if(t===this.letters[this.pos]){
+      sfx.tap();speak(t.toUpperCase(),'en',.9);
+      const s=this.slots[this.pos];s.textContent=t;s.classList.add('filled');b.classList.add('used');
+      this.tilesEl.querySelectorAll('.glow').forEach(x=>x.classList.remove('glow'));
+      this.pos++;this.mark();
+      if(this.pos===this.letters.length){const w=this.w;win(1500,p=>[{text:w[0],lang:'en',rate:.75},{text:w[2],lang:'vi'},{text:p,lang:'vi'}])}
+    }else{
+      const m=miss(b);
+      if(m>=hintAt()){
+        const want=this.letters[this.pos];
+        const c=[...this.tilesEl.querySelectorAll('.tile:not(.used)')].find(x=>x.textContent===want);
+        c&&c.classList.add('glow');
+      }
+    }
+  }
+};
+
+/* ================= Bản đầy đủ 4: Tiếng Việt – Điền chữ thiếu ================= */
+const stripTone=s=>s.normalize('NFD').replace(/[̣̀́̃̉]/g,'').normalize('NFC');
+// Các vần cùng gốc nhưng khác dấu thanh (á → à, ả, ạ…), để mức Khó luyện phân biệt dấu
+function toneVariants(rh){
+  const base=stripTone(rh),stop=/(c|ch|p|t)$/.test(base);
+  return TONES.map(t=>t[0]).filter(t=>!stop||t==='sắc'||t==='nặng').map(t=>addTone(base,t)).filter(x=>x!==rh);
+}
+const FillGame={
+  rounds(){return isBaby()?5:8},
+  init(stage){
+    stage.innerHTML=`<div class="pg-wrap fill-wrap">
+      <div class="pic-row"><div class="pic"></div><button class="speaker" aria-label="Nghe lại">🔊</button></div>
+      <div class="fill-word"></div><div class="ans-row"></div></div>`;
+    this.pic=stage.querySelector('.pic');this.wordEl=stage.querySelector('.fill-word');this.box=stage.querySelector('.ans-row');
+    stage.querySelector('.speaker').onclick=()=>this.say();this.wordEl.onclick=()=>this.say();
+    this.deck=makeDeck(()=>S.level==='hard'?VI_TWO:VI_ONE);
+  },
+  text(){return this.w[1].map(s=>s.join('')).join(' ')},
+  question(){
+    const L=S.level,w=this.w=this.deck();
+    const si=rnd(0,w[1].length-1);
+    const part=L==='baby'?0:L==='easy'?rnd(0,1):L==='mid'?(Math.random()<.7?1:0):1; // 0 = âm đầu, 1 = vần
+    this.si=si;this.part=part;this.ans=w[1][si][part];
+    const n={baby:2,easy:3,mid:4,hard:4}[L];
+    let pool=part?RHYMES:ONSETS,opts=[this.ans];
+    if(L==='hard') opts.push(...shuffle(toneVariants(this.ans)).slice(0,2));
+    for(const x of shuffle(pool)) if(opts.length<n&&!opts.includes(x)) opts.push(x);
+    this.pic.textContent=w[0];
+    this.wordEl.innerHTML='';
+    w[1].forEach((syl,i)=>{
+      const d=el('div','fill-syl');
+      syl.forEach((p,j)=>{
+        if(i===si&&j===part){this.gap=el('span','fill-gap','?');d.appendChild(this.gap)}
+        else d.appendChild(el('span','',p));
+      });
+      this.wordEl.appendChild(d);
+    });
+    ansButtons(this.box,shuffle(opts),null,(b,v)=>this.pick(b,v));
+    if(L!=='hard') setTimeout(()=>{if(G===FillGame)this.say()},250); // mức Khó: bé tự đọc theo hình
+  },
+  say(){speak(this.text(),'vi',.75)},
+  describe(){return `${this.w[0]} ${this.text()} (thiếu "${this.ans}")`},
+  pick(b,v){
+    if(R.locked) return;
+    if(v===this.ans){
+      ansRight(this.box,b);this.gap.textContent=v;this.gap.classList.add('done');
+      const txt=this.text();
+      win(1400,w=>[{text:txt,lang:'vi',rate:.75},{text:w,lang:'vi'}]);
+    }else{
+      const m=miss(b);
+      if(m>=hintAt()){ansGlow(this.box,this.ans);this.say()}
+    }
+  }
+};
+
 /* ================= Wiring ================= */
 function renderLevels(){
   document.querySelectorAll('.levels .lv').forEach(b=>b.classList.toggle('on',b.dataset.level===S.level));
@@ -1719,16 +2073,21 @@ const ISLANDS={
   math:{title:'🔢 Đảo Toán',games:[
     {id:'bubble',icon:'🎈',name:()=>isBaby()?'Đếm số':'Bắn bong bóng'},
     {id:'compare',icon:'⚖️',name:()=>'Nhiều hay ít'},
-    {id:'shop',icon:'🏪',name:()=>'Cửa hàng tí hon'}]},
+    {id:'shop',icon:'🏪',name:()=>'Cửa hàng tí hon'},
+    {id:'train',icon:'🚂',name:()=>'Tàu tính nhẩm'},
+    {id:'clock',icon:'🕒',name:()=>'Xem đồng hồ'}]},
   eng:{title:'🔤 Đảo Tiếng Anh',games:[
     {id:'listen',icon:'👂',name:()=>'Nghe và chọn'},
     {id:'memory',icon:'🃏',name:()=>'Lật thẻ'},
-    {id:'speak',icon:'🎤',name:()=>'Nói theo'}]},
+    {id:'speak',icon:'🎤',name:()=>'Nói theo'},
+    {id:'spell',icon:'🔡',name:()=>'Ghép chữ'}]},
   viet:{title:'📖 Đảo Tiếng Việt',games:[
     {id:'spell',icon:'🧩',name:()=>isBaby()?'Nghe và chọn':'Ghép vần'},
     {id:'trace',icon:'✏️',name:()=>'Tập tô chữ'},
-    {id:'tone',icon:'🎵',name:()=>'Đặt dấu thanh'}]}
+    {id:'tone',icon:'🎵',name:()=>'Đặt dấu thanh'},
+    {id:'fill',icon:'✍️',name:()=>'Điền chữ thiếu'}]}
 };
+document.querySelectorAll('.island[data-island]').forEach(b=>{const s=b.querySelector('small');if(s)s.textContent=ISLANDS[b.dataset.island].games.length+' trò chơi'});
 let curIsland='math';
 function openIsland(id){
   curIsland=id;
@@ -1736,8 +2095,9 @@ function openIsland(id){
   $('.island-title').textContent=isl.title;
   list.innerHTML='';
   isl.games.forEach(g=>{
-    const key=id+'.'+g.id,locked=gameLocked(key);
-    const b=el('button','island game-card '+id+(locked?' locked':''),`<span class="big">${g.icon}</span><b>${g.name()}</b>`+(locked?'<span class="lock">🔒</span>':''));
+    const key=id+'.'+g.id,locked=gameLocked(key),price=starPrice(key);
+    const badge=!locked?'':price?`<span class="lock star-lock">⭐<small>${price}</small></span>`:'<span class="lock">🔒</span>';
+    const b=el('button','island game-card '+id+(locked?' locked':''),`<span class="big">${g.icon}</span><b>${g.name()}</b>`+badge);
     b.onclick=()=>{unlockAudio();startGame(key)};
     list.appendChild(b);
   });
@@ -1779,13 +2139,17 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const LEVELS=[['baby','🐤 Bé · 3 tuổi'],['easy','🐣 Dễ · 4–5'],['mid','🐥 Vừa · 6–7'],['hard','🦉 Khó · 8+']];
 const SHOP={
   hat:[{id:'h_bow',e:'🎀',p:5,n:'Nơ xinh'},{id:'h_cap',e:'🧢',p:8,n:'Mũ lưỡi trai'},{id:'h_straw',e:'👒',p:12,n:'Mũ cói'},
-       {id:'h_top',e:'🎩',p:15,n:'Mũ ảo thuật'},{id:'h_grad',e:'🎓',p:25,n:'Mũ tốt nghiệp'},{id:'h_crown',e:'👑',p:40,n:'Vương miện'}],
+       {id:'h_top',e:'🎩',p:15,n:'Mũ ảo thuật'},{id:'h_grad',e:'🎓',p:25,n:'Mũ tốt nghiệp'},{id:'h_crown',e:'👑',p:40,n:'Vương miện'},
+       {id:'h_rescue',e:'⛑️',p:30,n:'Mũ cứu hộ',vip:1},{id:'h_star',e:'🌟',p:35,n:'Ngôi sao vàng',vip:1},{id:'h_rainbow',e:'🌈',p:45,n:'Cầu vồng',vip:1}],
   pet:[{id:'p_chick',e:'🐥',p:10,n:'Gà con'},{id:'p_dog',e:'🐶',p:15,n:'Cún con'},{id:'p_cat',e:'🐱',p:15,n:'Mèo con'},
-       {id:'p_turtle',e:'🐢',p:20,n:'Rùa con'},{id:'p_peng',e:'🐧',p:25,n:'Chim cánh cụt'},{id:'p_uni',e:'🦄',p:50,n:'Kỳ lân'},{id:'p_dragon',e:'🐉',p:70,n:'Rồng con'}],
+       {id:'p_turtle',e:'🐢',p:20,n:'Rùa con'},{id:'p_peng',e:'🐧',p:25,n:'Chim cánh cụt'},{id:'p_uni',e:'🦄',p:50,n:'Kỳ lân'},{id:'p_dragon',e:'🐉',p:70,n:'Rồng con'},
+       {id:'p_butterfly',e:'🦋',p:35,n:'Bướm xinh',vip:1},{id:'p_dolphin',e:'🐬',p:45,n:'Cá heo',vip:1},{id:'p_dino',e:'🦖',p:60,n:'Khủng long',vip:1}],
   bg:[{id:'bg_sky',e:'🏝️',p:0,n:'Đảo xanh'},{id:'bg_forest',e:'🌳',p:20,n:'Rừng xanh'},{id:'bg_sunset',e:'🌅',p:20,n:'Hoàng hôn'},
-      {id:'bg_candy',e:'🍭',p:30,n:'Kẹo ngọt'},{id:'bg_space',e:'🚀',p:45,n:'Vũ trụ'}]
+      {id:'bg_candy',e:'🍭',p:30,n:'Kẹo ngọt'},{id:'bg_space',e:'🚀',p:45,n:'Vũ trụ'},
+      {id:'bg_ocean',e:'🌊',p:40,n:'Đại dương',vip:1},{id:'bg_rainbow',e:'🌈',p:50,n:'Cầu vồng',vip:1}]
 };
 const ITEM=Object.fromEntries(Object.values(SHOP).flat().map(i=>[i.id,i]));
+const vipLocked=it=>it.vip&&!isUnlocked();
 
 function charHTML(kid,size){
   const hat=kid.wear.hat&&ITEM[kid.wear.hat], pet=kid.wear.pet&&ITEM[kid.wear.pet];
@@ -1813,7 +2177,7 @@ function openKids(){
     list.appendChild(b);
   });
   const add=el('button','kid-card add','<span style="font-size:64px">➕</span><span>Thêm bé</span><small>(bố mẹ)</small>');
-  add.onclick=()=>parentGate(()=>openKidForm(null,()=>show('home')));
+  add.onclick=()=>parentGate(()=>canAddKid()?openKidForm(null,()=>show('home')):kidLimitTap(()=>openKids()));
   list.appendChild(add);
   show('kids');
 }
@@ -1880,21 +2244,29 @@ function renderShop(){
   $('.shop-name').textContent=S.name;
   document.querySelectorAll('.shop-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===shopTab));
   const grid=$('.shop-grid');grid.innerHTML='';
-  SHOP[shopTab].forEach(it=>{
-    const owned=it.p===0||S.owned.includes(it.id),worn=S.wear[shopTab]===it.id,pend=pendingItem===it.id;
-    const cls='item'+(owned?' owned':'')+(worn?' worn':'')+(!owned&&S.stars<it.p?' locked':'')+(pend?' pending':'');
-    const label=worn?'✅ Đang dùng':owned?'Dùng':pend?'Chạm lần nữa để mua':`⭐ ${it.p}`;
-    const b=el('button',cls,`<span class="ie">${it.e}</span><b>${it.n}</b><span class="ip">${label}</span>`);
+  shopItems().forEach(it=>{
+    const owned=itemOwned(it),worn=!it.game&&S.wear[shopTab]===it.id,pend=pendingItem===it.id,vl=vipLocked(it);
+    const cls='item'+(owned?' owned':'')+(worn?' worn':'')+(!owned&&(vl||S.stars<it.p)?' locked':'')+(pend?' pending':'');
+    const label=worn?'✅ Đang dùng':owned?(it.game?'▶ Chơi':'Dùng'):vl?'👑 Bản đầy đủ':pend?'Chạm lần nữa để mua':`⭐ ${it.p}`;
+    const b=el('button',cls,(it.vip?'<span class="vip-badge">👑</span>':'')+`<span class="ie">${it.e}</span><b>${it.n}</b><span class="ip${vl?' vip':''}">${label}</span>`);
     b.onclick=()=>shopTap(it,b);
     grid.appendChild(b);
   });
 }
+// Tab "Trò chơi": các trò bé được đổi bằng sao
+function shopItems(){
+  if(shopTab!=='game') return SHOP[shopTab];
+  return Object.entries(APP_CONFIG.starGames||{}).map(([key,p])=>{const g=gameInfo(key);return {id:key,e:g.icon,n:g.name,p,game:true}});
+}
+const itemOwned=it=>it.game?(isUnlocked()||S.games.includes(it.id)):(it.p===0||S.owned.includes(it.id));
 function shopTap(it,b){
-  const owned=it.p===0||S.owned.includes(it.id);
+  const owned=itemOwned(it);
+  if(owned&&it.game){sfx.tap();unlockAudio();return startGame(it.id)}
   if(owned){ // đã có: chạm để dùng / bỏ (hình nền thì luôn phải có một cái)
     S.wear[shopTab]=(S.wear[shopTab]===it.id&&shopTab!=='bg')?'':it.id;
     sfx.tap();save();applyTheme();renderShop();renderHomeKid();return;
   }
+  if(vipLocked(it)){sfx.tap();shakeEl(b);speak(`${it.n} là đồ VIP. Con nhờ bố mẹ mở Bản đầy đủ nhé!`);return}
   if(S.stars<it.p){sfx.bad();shakeEl(b);speak(`Con cần thêm ${it.p-S.stars} ngôi sao nữa nhé!`);return}
   if(pendingItem!==it.id){ // chạm lần đầu: hỏi lại cho chắc
     pendingItem=it.id;clearTimeout(pendingT);
@@ -1902,6 +2274,7 @@ function shopTap(it,b){
     sfx.tap();renderShop();speak(`${it.n}, ${it.p} ngôi sao. Chạm lần nữa để mua nhé!`);return;
   }
   pendingItem=null;
+  if(it.game){if(spendStarsForGame(it.id))renderShop();return}
   S.stars-=it.p;S.owned.push(it.id);S.wear[shopTab]=it.id;save();
   updateStars();applyTheme();renderShop();renderHomeKid();sfx.win();confetti(24);
   speak(`Hoan hô! Con đã có ${it.n}!`);
@@ -1940,11 +2313,15 @@ function progressHTML(k){
       <div class="kpi"><b>⭐ ${k.total}</b><span>Sao đã kiếm</span></div>
       <div class="kpi"><b>⭐ ${k.stars}</b><span>Sao đang có</span></div></div></div>
     <div class="pcard"><h3>Thời gian học 7 ngày</h3><div class="bars">${bars}</div></div>
-    <div class="pcard"><h3>Kết quả từng trò</h3>${rows
+    ${!isUnlocked()?`<div class="pcard"><h3>📊 Báo cáo chi tiết <small style="color:#a855f7">· Bản đầy đủ</small></h3>
+      <p class="empty">Xem kết quả từng trò (tỉ lệ đúng, thời gian), trò bé cần luyện thêm và danh sách câu bé hay sai.
+      ${rows?`Bé đã chơi ${Object.values(k.stats).filter(s=>s.q).length} trò, đã có dữ liệu để xem.`:''}</p>
+      <div class="r-actions" style="justify-content:flex-start;margin-top:12px"><button class="btn primary" id="pUpgrade">🔓 Xem Bản đầy đủ</button></div></div>`:''}
+    ${isUnlocked()?`<div class="pcard"><h3>Kết quả từng trò</h3>${rows
       ?`<table class="gtable"><tr><th>Trò chơi</th><th>Lượt</th><th>Câu</th><th>Đúng ngay</th><th>Thời gian</th></tr>${rows}</table>
         <p class="empty" style="margin-top:10px">“Đúng ngay” = trả lời đúng ngay lần đầu, không cần gợi ý.</p>`
       :'<p class="empty">Bé chưa chơi trò nào.</p>'}</div>
-    <div class="pcard"><h3>Câu bé sai gần đây</h3>${wrongs?`<ul class="wrong-list">${wrongs}</ul>`:'<p class="empty">Chưa có câu sai nào. 🎉</p>'}</div>`;
+    <div class="pcard"><h3>Câu bé sai gần đây</h3>${wrongs?`<ul class="wrong-list">${wrongs}</ul>`:'<p class="empty">Chưa có câu sai nào. 🎉</p>'}</div>`:''}`;
 }
 function kidsHTML(){
   return `<div class="pcard"><h3>Hồ sơ các bé</h3>${DB.kids.map(k=>`<div class="prow">${charHTML(k,46)}<div class="grow">${esc(k.name)}`+
@@ -1962,7 +2339,8 @@ function limitHTML(k){
 function moreHTML(){
   const lockCard=!APP_CONFIG.lock?'':isUnlocked()
     ?`<div class="pcard"><h3>Bản đầy đủ</h3><div class="unlock-ok">🔓 Đã mở khoá toàn bộ trò chơi trên thiết bị này.</div></div>`
-    :`<div class="pcard"><h3>Bản đầy đủ</h3><p style="font-size:18px">Đang dùng bản miễn phí: ${APP_CONFIG.freeGames.length} trên ${Object.keys(GAME_NAMES).length} trò chơi.</p>
+    :`<div class="pcard"><h3>Bản đầy đủ</h3><p style="font-size:18px">Đang dùng bản miễn phí: ${Object.keys(GAME_NAMES).length-APP_CONFIG.premiumGames.length} trò chơi, tối đa ${APP_CONFIG.freeKids} bé.
+       Bản đầy đủ có thêm ${APP_CONFIG.premiumGames.length} trò nâng cao, không giới hạn hồ sơ, đồ VIP và báo cáo chi tiết.</p>
        <div class="r-actions" style="justify-content:flex-start;margin-top:12px"><button class="btn primary" id="pUnlock">🔓 Mở khoá toàn bộ</button></div></div>`;
   const fb=APP_CONFIG.feedbackUrl?`<div class="pcard"><h3>Góp ý cho Đảo Học Vui</h3>
       <p style="font-size:18px">Bé thích trò nào? Có gì chưa ổn? Bố mẹ góp ý giúp để app tốt hơn nhé. Chỉ mất 1 phút.</p>
@@ -1978,7 +2356,9 @@ function moreHTML(){
 function bindParent(kid){
   const b=$('.parent-body');
   b.querySelectorAll('[data-edit]').forEach(x=>x.onclick=()=>openKidForm(DB.kids.find(k=>k.id===x.dataset.edit),renderParent));
-  const add=b.querySelector('#pAddKid');if(add)add.onclick=()=>openKidForm(null,renderParent);
+  const add=b.querySelector('#pAddKid');
+  if(add)add.onclick=()=>canAddKid()?openKidForm(null,renderParent):kidLimitTap(()=>{renderParent();show('parent')});
+  const up=b.querySelector('#pUpgrade');if(up)up.onclick=()=>openUnlock(()=>{renderParent();show('parent')});
   b.querySelectorAll('[data-limit]').forEach(x=>x.onclick=()=>{kid.limit=+x.dataset.limit;save();renderParent()});
   const bonus=b.querySelector('#pBonus');if(bonus)bonus.onclick=()=>{kid.bonus[today()]=(kid.bonus[today()]||0)+900;save();renderParent()};
   const v=b.querySelector('#pVoice');if(v)v.onclick=openVoiceSettings;
@@ -1999,13 +2379,58 @@ function validCode(raw){
   return c.length===8&&[...c].every(ch=>CODE_AB.includes(ch))&&codeCheck(c.slice(0,5))===c.slice(5);
 }
 const isUnlocked=()=>!APP_CONFIG.lock||!!CFG.unlock;
-const gameLocked=key=>!isUnlocked()&&!APP_CONFIG.freeGames.includes(key);
-function lockedTap(){
+const isPremiumGame=key=>APP_CONFIG.premiumGames.includes(key);
+const starPrice=key=>(APP_CONFIG.starGames||{})[key]||0;
+const gameLocked=(key,kid=S)=>isPremiumGame(key)&&!isUnlocked()&&!(kid.games||[]).includes(key);
+function gameInfo(key){
+  const [isl,id]=key.split('.');const g=ISLANDS[isl].games.find(x=>x.id===id);
+  return {icon:g?g.icon:'🎮',name:g?g.name():GAME_NAMES[key]};
+}
+// Bé chạm vào trò bị khoá: đổi sao (nếu trò cho đổi) hoặc gọi bố mẹ mở Bản đầy đủ
+function lockedTap(key){
   sfx.tap();
-  speak('Trò này cần bố mẹ mở khoá nhé!');
-  parentGate(()=>openUnlock(()=>openIsland(curIsland)));
+  const info=gameInfo(key),price=starPrice(key),need=price-S.stars;
+  $('.lk-icon').textContent=info.icon;
+  $('.lk-title').textContent=info.name;
+  const st=$('#lkStars');
+  st.hidden=!price;
+  if(price){
+    st.disabled=need>0;
+    st.innerHTML=need>0?`⭐ ${price} sao · con cần thêm ${need} sao`:`⭐ Đổi ${price} sao để mở trò này`;
+    st.onclick=()=>{ if(spendStarsForGame(key)){ $('#lockSheet').hidden=true; openIsland(curIsland) } };
+  }
+  $('.lk-sub').textContent=price
+    ?(need>0?`Con chơi các trò khác để tích thêm sao nhé, hoặc nhờ bố mẹ mở Bản đầy đủ.`:`Con có ${S.stars} sao. Đổi sao để mở trò này mãi mãi nhé!`)
+    :'Trò này có trong Bản đầy đủ. Con nhờ bố mẹ mở nhé!';
+  speak(price?(need>0?`Trò này cần ${price} ngôi sao. Con cần thêm ${need} sao nữa nhé!`:`Con có thể đổi ${price} ngôi sao để mở trò này!`)
+              :'Trò này cần bố mẹ mở khoá nhé!');
+  $('#lkFull').onclick=()=>{$('#lockSheet').hidden=true;parentGate(()=>openUnlock(()=>openIsland(curIsland)))};
+  $('#lkClose').onclick=()=>{$('#lockSheet').hidden=true};
+  $('#lockSheet').hidden=false;
+}
+function spendStarsForGame(key){
+  const price=starPrice(key);
+  if(!price||S.stars<price||S.games.includes(key)) return false;
+  S.stars-=price;S.games.push(key);save();updateStars();
+  sfx.win();confetti(30);
+  speak(`Hoan hô! Con đã mở trò ${gameInfo(key).name}!`);
+  return true;
+}
+const canAddKid=()=>isUnlocked()||DB.kids.length<(APP_CONFIG.freeKids||2);
+function kidLimitTap(back){
+  praiseBox(`Bản miễn phí dùng cho ${APP_CONFIG.freeKids} bé. Mở Bản đầy đủ để thêm bé không giới hạn.`);
+  openUnlock(back);
 }
 let unlockBack=()=>show('home');
+// Các nút liên hệ lấy mã (Zalo / Facebook / email) theo APP_CONFIG.contact
+function contactHTML(){
+  const c=APP_CONFIG.contact||{},out=[];
+  if(c.zalo){const phone=String(c.zalo).replace(/[^0-9+]/g,'');
+    out.push(`<a class="zalo" href="https://zalo.me/${esc(phone)}" target="_blank" rel="noopener">💬 Zalo ${esc(c.zalo)}</a>`)}
+  if(c.facebook) out.push(`<a class="fb" href="${esc(c.facebook)}" target="_blank" rel="noopener">📘 Facebook / Messenger</a>`);
+  if(c.email) out.push(`<a href="mailto:${esc(c.email)}?subject=${encodeURIComponent('Mã mở khoá Đảo Học Vui')}">✉️ ${esc(c.email)}</a>`);
+  return out.length?out.join(''):'<span>📨 Liên hệ người đã giới thiệu app cho bạn để nhận mã</span>';
+}
 function openUnlock(back){
   if(back) unlockBack=back;
   const P=APP_CONFIG,onSale=P.salePrice&&P.saleUntil&&today()<=P.saleUntil;
@@ -2014,8 +2439,9 @@ function openUnlock(back){
     ?`<s class="old">${esc(P.price)}</s> ${esc(P.salePrice)} <span class="sale-tag">Giá ra mắt</span>
       <small>Ưu đãi đến hết ${until} · mua một lần, dùng mãi</small>`
     :`${esc(P.price)} <small>Mua một lần, dùng mãi</small>`;
-  const c=$('#unlockContact');
-  c.hidden=!APP_CONFIG.contactUrl;if(APP_CONFIG.contactUrl)c.href=APP_CONFIG.contactUrl;
+  $('.free-kids').textContent=P.freeKids||2;
+  $('.contact-list').innerHTML=contactHTML();
+  $('.contact-note').textContent=(P.contact&&P.contact.note)||'';
   $('#unlockCode').value='';$('#unlockMsg').textContent='';
   show('unlock');
 }
