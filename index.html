@@ -639,6 +639,9 @@ svg.art{width:1.15em;height:1.15em;display:block;overflow:visible}
 .game-card.locked{filter:saturate(.55) brightness(.97)}
 .game-card .star-lock{width:auto;min-width:62px;padding:0 12px;border-radius:999px;font-size:28px;gap:2px}
 .game-card .star-lock small{font-size:20px;font-weight:900;color:#b06d00}
+.game-card .lock.trial{width:auto;min-width:62px;padding:0 12px;border-radius:999px;font-size:28px;gap:2px;background:#fff4d6}
+.game-card .lock.trial small{font-size:20px;font-weight:900;color:#c2410c}
+.game-list .game-card .lock.trial{min-width:48px;font-size:22px}
 .unlock-body{flex:1;display:flex;align-items:center;justify-content:center;overflow-y:auto;padding:16px 0}
 .unlock-card{width:min(620px,100%)}
 .unlock-hero{font-size:52px;text-align:center;letter-spacing:6px}
@@ -939,6 +942,7 @@ svg.art{width:1.15em;height:1.15em;display:block;overflow:visible}
         <li>📊 <b>Báo cáo chi tiết</b>: kết quả từng trò, câu bé hay sai</li>
         <li>🎁 Nhận mọi trò mới khi có bản cập nhật</li>
       </ul>
+      <p class="empty trial-note" style="text-align:center;margin-bottom:8px">Chưa mua vẫn được chơi thử mỗi trò nâng cao <b class="trial-n"></b> lượt (trò có nhãn 🎁).</p>
       <p class="unlock-price"></p>
       <h4 class="unlock-h">Cách nhận mã</h4>
       <ol class="unlock-steps">
@@ -1108,6 +1112,7 @@ svg.art{width:1.15em;height:1.15em;display:block;overflow:visible}
    premiumGames : các trò chỉ có trong Bản đầy đủ (các trò khác đều miễn phí)
    starGames    : các trò bé được đổi bằng ⭐ sao (không cần trả phí), kèm số sao cần
    freeKids     : số hồ sơ bé tối đa ở bản miễn phí
+   trialPlays   : số lượt chơi thử mỗi trò của Bản đầy đủ (tính theo iPad). Để 0 thì không cho chơi thử
    price        : giá gốc hiển thị ở màn hình mở khoá
    salePrice    : giá ra mắt (giảm giá). Để '' thì không giảm
    saleUntil    : ngày cuối cùng của giá ra mắt (năm-tháng-ngày). Qua ngày này app tự hiện giá gốc
@@ -1125,9 +1130,10 @@ const APP_CONFIG={
     'kang.space','kang.logic','kang.count','kang.exam'],                         // cả mục Kangaroo mô phỏng chỉ mở bằng mã
   starGames:{'math.clock':60,'eng.spell':80,'viet.fill':80,'eng.number':60,'viet.sentence':80},
   freeKids:2,
-  price:'49.000đ',
-  salePrice:'29.000đ',
-  saleUntil:'2026-12-31',
+  trialPlays:5,
+  price:'59.000đ',
+  salePrice:'',
+  saleUntil:'',
   contact:{zalo:'',facebook:'',email:'daohocvui@gmail.com',
     note:'Nội dung chuyển khoản: DHV kèm email của bạn (ví dụ: DHV tenban@gmail.com).\nMỗi mã dùng cho một iPad. Mua cho nhiều iPad, bố mẹ ghi số máy trong email nhé.'},
   feedbackUrl:'mailto:daohocvui@gmail.com?subject='+encodeURIComponent('Góp ý Đảo Học Vui')
@@ -1405,6 +1411,7 @@ function resolveGame(key){
 function startGame(name){
   if(gameLocked(name)) return lockedTap(name);
   if(limitLeft()<=0) return showTimeUp();
+  if(onTrial(name)) useTrial(name);
   R={name,i:0,mistakes:0,earned:0,qMiss:0,locked:false};
   curIsland=name.split('.')[0];document.body.dataset.isl=curIsland;
   G=resolveGame(name);
@@ -3715,7 +3722,8 @@ function openIsland(id){
   list.innerHTML='';
   isl.games.forEach(g=>{
     const key=id+'.'+g.id,locked=gameLocked(key),price=starPrice(key);
-    const badge=!locked?'':price?`<span class="lock star-lock">⭐<small>${price}</small></span>`:'<span class="lock">🔒</span>';
+    const badge=onTrial(key)?`<span class="lock trial" title="Còn ${triesLeft(key)} lượt chơi thử">🎁<small>${triesLeft(key)}</small></span>`
+      :!locked?'':price?`<span class="lock star-lock">⭐<small>${price}</small></span>`:'<span class="lock">🔒</span>';
     const b=el('button','island game-card '+id+(locked?' locked':''),`<span class="big">${g.icon}</span><b>${g.name()}</b>`+badge);
     b.onclick=()=>{unlockAudio();startGame(key)};
     list.appendChild(b);
@@ -4212,7 +4220,8 @@ function moreHTML(){
   const lockCard=!APP_CONFIG.lock?'':isUnlocked()
     ?`<div class="pcard"><h3>Bản đầy đủ</h3><div class="unlock-ok">🔓 Đã mở khoá toàn bộ trò chơi trên thiết bị này.</div></div>`
     :`<div class="pcard"><h3>Bản đầy đủ</h3><p style="font-size:18px">Đang dùng bản miễn phí: ${Object.keys(GAME_NAMES).length-APP_CONFIG.premiumGames.length} trò chơi, tối đa ${APP_CONFIG.freeKids} bé.
-       Bản đầy đủ có thêm ${APP_CONFIG.premiumGames.length} trò nâng cao, không giới hạn hồ sơ, đồ VIP và báo cáo chi tiết.</p>
+       Bản đầy đủ có thêm ${APP_CONFIG.premiumGames.length} trò nâng cao, không giới hạn hồ sơ, đồ VIP và báo cáo chi tiết.
+       ${trialMax()?`Mỗi trò nâng cao được chơi thử ${trialMax()} lượt trên iPad này.`:''}</p>
        <div class="r-actions" style="justify-content:flex-start;margin-top:12px"><button class="btn primary" id="pUnlock">🔓 Mở khoá toàn bộ</button></div></div>`;
   const fb=APP_CONFIG.feedbackUrl?`<div class="pcard"><h3>Góp ý cho Đảo Học Vui</h3>
       <p style="font-size:18px">Bé thích trò nào? Có gì chưa ổn? Bố mẹ góp ý giúp để app tốt hơn nhé. Chỉ mất 1 phút.</p>
@@ -4253,7 +4262,19 @@ function validCode(raw){
 const isUnlocked=()=>!APP_CONFIG.lock||!!CFG.unlock;
 const isPremiumGame=key=>APP_CONFIG.premiumGames.includes(key);
 const starPrice=key=>(APP_CONFIG.starGames||{})[key]||0;
-const gameLocked=(key,kid=S)=>isPremiumGame(key)&&!isUnlocked()&&!(kid.games||[]).includes(key);
+/* Chơi thử: mỗi trò của Bản đầy đủ được chơi thử APP_CONFIG.trialPlays lượt (tính theo iPad, không theo hồ sơ bé).
+   Lượt được tính khi bắt đầu chơi. Hết lượt thì trò khoá lại như cũ. */
+const trialMax=()=>APP_CONFIG.trialPlays||0;
+const triesUsed=key=>((CFG.tries||{})[key]||0);
+const triesLeft=key=>Math.max(0,trialMax()-triesUsed(key));
+const ownedFull=(key,kid=S)=>!isPremiumGame(key)||isUnlocked()||(kid.games||[]).includes(key);
+const onTrial=(key,kid=S)=>!ownedFull(key,kid)&&triesLeft(key)>0;
+const gameLocked=(key,kid=S)=>!ownedFull(key,kid)&&triesLeft(key)<=0;
+function useTrial(key){
+  CFG.tries=CFG.tries||{};CFG.tries[key]=triesUsed(key)+1;save();
+  const left=triesLeft(key);
+  praiseBox(left?`🎁 Lượt chơi thử ${triesUsed(key)}/${trialMax()} · còn ${left} lượt`:`🎁 Đây là lượt chơi thử cuối cùng của trò này`);
+}
 function gameInfo(key){
   const [isl,id]=key.split('.');const g=ISLANDS[isl].games.find(x=>x.id===id);
   return {icon:g?g.icon:'🎮',name:g?g.name():GAME_NAMES[key]};
@@ -4274,6 +4295,8 @@ function lockedTap(key){
   $('.lk-sub').textContent=price
     ?(need>0?`Con chơi các trò khác để tích thêm sao nhé, hoặc nhờ bố mẹ mở Bản đầy đủ.`:`Con có ${S.stars} sao. Đổi sao để mở trò này mãi mãi nhé!`)
     :'Trò này có trong Bản đầy đủ. Con nhờ bố mẹ mở nhé!';
+  if(trialMax()&&triesUsed(key)>=trialMax())
+    $('.lk-sub').textContent=`Con đã chơi thử hết ${trialMax()} lượt. `+$('.lk-sub').textContent;
   speak(price?(need>0?`Trò này cần ${price} ngôi sao. Con cần thêm ${need} sao nữa nhé!`:`Con có thể đổi ${price} ngôi sao để mở trò này!`)
               :'Trò này cần bố mẹ mở khoá nhé!');
   $('#lkFull').onclick=()=>{$('#lockSheet').hidden=true;parentGate(()=>openUnlock(()=>openIsland(curIsland)))};
@@ -4326,6 +4349,7 @@ function openUnlock(back){
       <small>Ưu đãi đến hết ${until} · mua một lần, dùng mãi</small>`
     :`${esc(P.price)} <small>Mua một lần, dùng mãi</small>`;
   $('.free-kids').textContent=P.freeKids||2;
+  $('.trial-note').hidden=!trialMax();$('.trial-n').textContent=trialMax();
   $('.contact-list').innerHTML=contactHTML();
   $('.contact-list').querySelectorAll('.copy-mail').forEach(a=>a.onclick=e=>{e.preventDefault();copyText(a.dataset.mail)});
   $('.contact-note').textContent=(P.contact&&P.contact.note)||'';
