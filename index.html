@@ -64,18 +64,24 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .island.olym{background:linear-gradient(160deg,#ffc65c,#9b6bff)}
 .island .vip-tag{position:absolute;top:12px;right:12px;z-index:2;background:#fff;color:#b06d00;border-radius:999px;padding:3px 12px;font-size:15px;font-weight:900;box-shadow:0 3px 0 rgba(0,0,0,.1)}
 .island .vip-tag[hidden]{display:none}
-@media (orientation:portrait){.islands{grid-template-columns:1fr 1fr}}
-/* ---------- Đảo Tư Duy: luyện toán Olympic ---------- */
+.game-card .vip-tag{top:14px;left:16px;right:auto}
+/* ---------- TIMO mô phỏng (trong Đảo Toán, mức Vừa/Khó): luyện toán Olympic ---------- */
 .ol-wrap{flex:1;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);gap:18px;min-height:0;align-items:center}
 .ol-left{display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0}
 .ol-q{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 20px;position:relative}
 .ol-topic{display:inline-block;font-size:15px;font-weight:900;color:#fff;background:linear-gradient(160deg,#ffb547,#8b5cf6);border-radius:999px;padding:3px 12px;margin:0 110px 8px 0}
-.ol-vi{font-size:clamp(20px,2.5vw,27px);font-weight:800;line-height:1.38}
-.ol-vi b{color:#6d4bd8}
-.ol-en{font-size:clamp(15px,1.8vw,18px);color:var(--muted);font-style:italic;margin-top:6px;line-height:1.35;border-top:2px dashed #ece7ff;padding-top:6px}
-.ol-en[hidden],.ol-fig[hidden],.ol-explain[hidden]{display:none}
+.ol-main{font-size:clamp(20px,2.5vw,27px);font-weight:800;line-height:1.38}
+.ol-main b,.ol-tr b{color:#6d4bd8}
+.ol-gloss{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.ol-gloss .gl-h{font-size:14px;font-weight:900;color:#0f8a5f;margin-right:2px}
+.ol-gloss .gl{background:#eafaf2;border:2px solid #bfeed6;border-radius:12px;padding:3px 10px;font-size:clamp(14px,1.6vw,16px);font-weight:700;color:#2b3150;line-height:1.3}
+.ol-gloss .gl b{color:#0f8a5f;margin-right:5px}
+.ol-tr{font-size:clamp(16px,1.9vw,19px);color:var(--muted);font-weight:700;margin-top:8px;line-height:1.38;border-top:2px dashed #ece7ff;padding-top:8px}
+.ol-tr::before{content:"🇻🇳 ";}
+.ol-tr[hidden],.ol-gloss[hidden],.ol-tools button[hidden],.ol-fig[hidden],.ol-explain[hidden]{display:none}
+.ol-right .ans small{display:block;font-size:.62em;font-weight:700;opacity:.75}
 .ol-tools{position:absolute;top:10px;right:12px;display:flex;gap:6px}
-.ol-tools button{width:46px;height:42px;border-radius:14px;background:#f2efff;font-size:18px;font-weight:900;color:#6d4bd8}
+.ol-tools button{min-width:46px;padding:0 10px;height:42px;border-radius:14px;background:#f2efff;font-size:18px;font-weight:900;color:#6d4bd8}
 .ol-tools button.on{background:#6d4bd8;color:#fff}
 .ol-fig{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 16px;min-height:0}
 .ol-fig svg{max-width:100%;max-height:min(30vh,250px);height:auto}
@@ -108,6 +114,18 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .ol-shapes{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;max-width:600px}
 .pat-sh{width:44px;height:44px}
 .ol-explain .pat-sh{width:24px;height:24px;vertical-align:middle}
+/* Kangaroo: đáp án (A)–(E), gương, cân */
+.ol-right .ans .abc{display:inline-flex;align-items:center;justify-content:center;width:1.45em;height:1.45em;margin-right:8px;border-radius:50%;
+  background:#efe9ff;color:#6d4bd8;font-style:normal;font-size:.6em;font-weight:900;vertical-align:middle;flex:none}
+.ol-right .ans:has(svg){display:inline-flex;align-items:center}
+.ol-right .ans:has(svg) .abc{margin-right:6px}
+.k-mir{display:flex;align-items:center;gap:14px}
+.k-mirror{width:12px;height:min(26vh,170px);border-radius:6px;background:linear-gradient(90deg,#d8efff,#8cc4f0,#d8efff);box-shadow:0 0 0 2px #6aa9d8}
+.k-scales{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:center}
+.ol-fig .k-scales svg{max-height:min(20vh,150px)}
+.ol-wrap.kang .ol-topic{background:linear-gradient(160deg,#ffcf5c,#ff7a59)}
+.ol-right .ans .abc{box-shadow:inset 0 -2px 0 rgba(109,75,216,.18)}
+.island.kang{background:linear-gradient(160deg,#ffcf5c,#ff7a59)}
 @media (orientation:portrait){.ol-wrap{grid-template-columns:1fr;align-content:center}}
 @keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
 .levels{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:22px}
@@ -292,6 +310,31 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .game-list{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;align-content:center;width:min(1000px,100%);margin:0 auto;overflow-y:auto;padding:16px 4px}
 .game-card{min-height:clamp(170px,27vh,250px)}
 .game-card b{font-size:clamp(24px,3.2vw,32px)}
+/* Ô trò: biểu tượng trong vòng tròn trắng, tên không ngắt giữa chữ, 9 trò vừa một màn */
+.game-list{grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:16px;width:min(1080px,100%)}
+.game-list .game-card{min-height:clamp(150px,24vh,214px);padding:18px 12px 16px;gap:10px;justify-content:flex-start;padding-top:22px}
+.game-list .game-card .big{font-size:clamp(40px,5.4vw,54px);width:1.75em;height:1.75em;background:#fff;
+  box-shadow:0 5px 0 rgba(0,0,0,.10),inset 0 -5px 0 rgba(0,0,0,.05);animation:none;filter:none}
+.game-list .game-card b{font-size:clamp(19px,2.3vw,24px);line-height:1.18;text-align:center;word-break:keep-all;overflow-wrap:normal;text-wrap:balance;max-width:100%}
+.game-list .game-card.kang{background:linear-gradient(160deg,#ffcf5c,#ff7a59)}
+.game-list .game-card .lock{width:48px;height:48px;font-size:28px;top:10px;right:10px}
+.game-list .game-card .star-lock{min-width:48px;font-size:22px}
+.game-list .game-card .vip-tag{top:10px;left:10px;font-size:13px;padding:2px 10px}
+.game-list .game-card:nth-child(n){animation:cardIn .35s ease-out backwards}
+.game-list .game-card:nth-child(2){animation-delay:.03s}.game-list .game-card:nth-child(3){animation-delay:.06s}
+.game-list .game-card:nth-child(4){animation-delay:.09s}.game-list .game-card:nth-child(n+5){animation-delay:.12s}
+
+/* Màn câu hỏi mang màu của đảo đang chơi (body[data-isl] đặt khi vào trò) */
+body{--acc:#8b6cff;--acc2:#5ab0ff;--accl:#e4dcff;--tint:rgba(139,108,255,.10)}
+body[data-isl="math"],body[data-isl="olym"],body[data-isl="kang"]{--acc:#ff8a5c;--acc2:#ffb36b;--accl:#ffdcc8;--tint:rgba(255,138,92,.12)}
+body[data-isl="viet"]{--acc:#2fbf71;--acc2:#9be15d;--accl:#cdf1dc;--tint:rgba(47,191,113,.11)}
+#game{background:linear-gradient(180deg,rgba(255,255,255,0) 30%,var(--tint))}
+#game .progress .bar{background:linear-gradient(90deg,var(--acc2),var(--acc))}
+#game .qcard,#game .choice,#game .cmp-side,#game .cmp-mid,#game .tone-opt,#game .tone-word,#game .ans,#game .ol-q,#game .ol-fig,#game .np-box{
+  border:3px solid var(--accl);box-shadow:0 7px 0 var(--accl),0 14px 26px rgba(43,49,80,.10)}
+#game .qcard{border-top:7px solid var(--acc)}
+#game .choice:active,#game .ans:active,#game .tone-opt:active{box-shadow:0 3px 0 var(--accl),0 8px 16px rgba(43,49,80,.10)}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.96)}}
 
 /* ---------- Nhiều hay ít ---------- */
 .cmp-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
@@ -374,6 +417,9 @@ body.theme-bg_sunset{--title:#5a2a3c}
 body.theme-bg_castle{--sky1:#ffd6ef;--sky2:#efe2ff;--title:#8a2f6b}
 body.theme-bg_city{--sky1:#1b2a5c;--sky2:#5b3f9a;--title:#fff;--sub:#dfe3ff}
 body.theme-bg_city .home-head h1{text-shadow:0 3px 0 rgba(0,0,0,.3)}
+body.theme-bg_treasure{--sky1:#9fe0ff;--sky2:#ffe9b8;--title:#5a3410}
+body.theme-bg_moon{--sky1:#141838;--sky2:#3a2f78;--title:#fff;--sub:#dfe3ff}
+body.theme-bg_moon .home-head h1{text-shadow:0 3px 0 rgba(0,0,0,.3)}
 
 /* ---------- Cảnh nền động (vẽ bằng SVG, không cần tải ảnh) ---------- */
 #scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;transition:opacity .4s}
@@ -671,6 +717,90 @@ svg.art{width:1.15em;height:1.15em;display:block;overflow:visible}
 .sp-self{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 .sp-self[hidden]{display:none}
 
+/* ---------- Thách đấu ---------- */
+.duel-btn{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin:18px auto 0;width:min(760px,100%);padding:14px 26px;border-radius:999px;
+  background:linear-gradient(100deg,#ff6b8b,#ff9f43 55%,#ffd23f);color:#fff;box-shadow:var(--shadow);text-align:left}
+.duel-btn .dz{font-size:40px;line-height:1;animation:bob 2.6s ease-in-out infinite}
+.duel-btn b{font-size:30px;font-weight:900;text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.duel-btn small{flex:1;min-width:200px;font-size:17px;font-weight:800;opacity:.95}
+.duel-btn:active{transform:translateY(3px)}
+.duel-menu{width:min(860px,100%);margin:0 auto;padding:6px 0 20px}
+.duel-h{font-size:22px;font-weight:900;color:var(--muted);margin:16px 6px 10px}
+.duel-topics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.duel-topics button{background:#fff;border-radius:24px;padding:14px 6px;box-shadow:0 5px 0 rgba(43,49,80,.12);border:4px solid transparent;
+  display:flex;flex-direction:column;align-items:center;gap:4px;font-size:20px;font-weight:900}
+.duel-topics button span{font-size:40px;line-height:1.1}
+.duel-topics button.on{border-color:var(--eng);background:#f1edff}
+.duel-levels{display:flex;flex-wrap:wrap;gap:10px}
+.duel-modes{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.duel-mode{border-radius:28px;padding:22px 20px;color:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.duel-mode span{font-size:60px;line-height:1.1}
+.duel-mode b{font-size:28px;font-weight:900}
+.duel-mode small{font-size:17px;font-weight:700;opacity:.95}
+.duel-mode.local{background:linear-gradient(160deg,#5ab0ff,#8b6cff)}
+.duel-mode.link{background:linear-gradient(160deg,#ffb36b,#ff6b8b)}
+.duel-mode:active{transform:translateY(4px)}
+.dp-list{display:flex;flex-wrap:wrap;gap:12px}
+.dp-list button{background:#f4f6fb;border-radius:22px;padding:12px 20px;font-size:24px;font-weight:900;box-shadow:0 4px 0 rgba(43,49,80,.12)}
+#duel2{padding:0;gap:0}
+#duel2 .dh{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px max(16px,env(safe-area-inset-left))}
+#duel2 .dh.top{transform:rotate(180deg);background:linear-gradient(0deg,#e4dbff,#d9ecff)}
+#duel2 .dh.bot{background:linear-gradient(180deg,#ffe0cf,#fff1c2)}
+#duel2 .dh.win{animation:duelFlash .6s}
+@keyframes duelFlash{0%,100%{background-color:transparent}40%{background-color:rgba(34,197,94,.35)}}
+.dh-head{display:flex;align-items:center;gap:14px;font-size:24px;font-weight:900}
+.dh-who{background:#fff;border-radius:999px;padding:6px 18px;box-shadow:0 4px 0 rgba(43,49,80,.12)}
+.dh-score{background:linear-gradient(160deg,#ffe27a,#ffb020);color:#5a3a00;border-radius:999px;padding:6px 18px;min-width:70px;text-align:center;box-shadow:0 4px 0 rgba(176,109,0,.25)}
+.dh-score.pop{animation:scorePop .45s}
+@keyframes scorePop{40%{transform:scale(1.35)}}
+.dh-q{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:10px 26px;text-align:center;font-size:clamp(34px,6vh,60px);font-weight:900;max-width:100%;line-height:1.2}
+.dh-q small{display:block;font-size:20px;color:var(--muted);font-weight:800}
+.dh-q .emo{letter-spacing:4px}
+.dh-opts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.dh-opts .ans{min-width:110px;height:clamp(64px,9vh,100px);font-size:clamp(30px,5vh,46px)}
+.dh-opts .ans.no{background:#fee2e2;outline:5px solid var(--bad)}
+.dh-opts.out .ans:not(.right){opacity:.35}
+.dmid{flex:none;display:flex;align-items:center;justify-content:center;gap:18px;padding:6px;background:#fff;box-shadow:0 0 14px rgba(43,49,80,.15);z-index:2;position:relative}
+.dvs{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:#fff;
+  background:linear-gradient(135deg,#8b6cff,#ff6b8b);box-shadow:0 3px 0 rgba(43,49,80,.18)}
+.dmid .icon-btn{width:52px;height:52px;font-size:24px}
+.dprog{font-size:22px;font-weight:900;min-width:90px;text-align:center}
+.d1-info{flex:1;display:flex;justify-content:center;gap:14px;font-size:24px;font-weight:900}
+.d1-info span{background:#fff;border-radius:999px;padding:8px 18px;box-shadow:0 3px 0 rgba(43,49,80,.1)}
+.d1-vs{text-align:center;font-size:19px;font-weight:800;color:var(--muted);margin:12px 0 0;min-height:1em}
+.d1-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+.d1-body .dh-q{font-size:clamp(40px,8vw,72px);padding:18px 40px}
+.d1-body .ans{min-width:140px;height:110px;font-size:46px}
+#duelEnd{align-items:center;justify-content:center}
+.duel-card h2{font-size:34px;font-weight:900;margin:6px 0 10px}
+.duel-card .big{font-size:70px;line-height:1.1}
+.duel-card p{font-size:20px;font-weight:700;color:var(--muted);margin:6px 0}
+.duel-vs{display:flex;justify-content:center;gap:14px;margin:12px 0}
+.duel-vs div{flex:1;max-width:220px;background:#f4f6fb;border-radius:22px;padding:12px 8px;font-size:20px;font-weight:900;border:4px solid transparent}
+.duel-vs div.won{border-color:var(--gold);background:#fff8dc}
+.duel-vs div b{display:block;font-size:34px}
+.duel-vs div small{display:block;font-size:16px;color:var(--muted)}
+.duel-name{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0;font-size:19px;font-weight:800}
+.duel-name input{font:inherit;font-size:22px;padding:10px 14px;border-radius:16px;border:3px solid #dfe3ef;width:180px;text-align:center}
+.duel-card .r-actions{flex-wrap:wrap}
+.duel-paste{display:flex;gap:10px;align-items:center}
+.duel-paste input{flex:1;min-width:0;font:inherit;font-size:20px;padding:14px 16px;border-radius:18px;border:3px solid #dfe3ef;background:#fff}
+.duel-tip{background:#fff8dc;border-radius:18px;padding:10px 14px;font-size:16px!important;text-align:left}
+@media (orientation:portrait){.duel-topics{grid-template-columns:1fr 1fr}.duel-modes{grid-template-columns:1fr}}
+/* iPad dọc: dồn trang chủ vào giữa cho cân, đảo cao hơn, nút Thách đấu to hơn */
+@media (orientation:portrait) and (min-width:600px){
+  #home .islands{flex:none;margin-top:auto;gap:16px}
+  #home .island{min-height:min(42vh,470px);padding:22px 12px}
+  #home .island .isl-art{width:100%}
+  #home .island b{font-size:clamp(24px,3.6vw,30px);text-align:center;line-height:1.15}
+  #home .duel-btn{margin-top:22px;padding:18px 30px;gap:6px 16px}
+  #home .duel-btn .dz{font-size:48px}
+  #home .duel-btn b{font-size:34px}
+  #home .duel-btn small{font-size:19px}
+  #home .levels{margin-bottom:auto}
+  .game-list{grid-template-columns:repeat(3,1fr)}
+}
+
 @media (max-height:700px){
   .island{min-height:170px}.island .big{font-size:64px}
   .choice{max-height:20vh}
@@ -696,9 +826,8 @@ svg.art{width:1.15em;height:1.15em;display:block;overflow:visible}
   <div class="islands">
     <button class="island math" data-island="math"><span class="big">🔢</span><b>Đảo Toán</b><small>3 trò chơi</small></button>
     <button class="island eng" data-island="eng"><span class="big">🔤</span><b>Đảo Tiếng Anh</b><small>3 trò chơi</small></button>
-    <button class="island viet" data-island="viet"><span class="big">📖</span><b>Đảo Tiếng Việt</b><small>3 trò chơi</small></button>
-    <button class="island olym" data-island="olym"><span class="big">🏆</span><b>Đảo Tư Duy</b><small>6 trò chơi</small><span class="vip-tag">👑 Bản đầy đủ</span></button>
-  </div>
+    <button class="island viet" data-island="viet"><span class="big">📖</span><b>Đảo Tiếng Việt</b><small>3 trò chơi</small></button>  </div>
+  <button class="duel-btn" id="btnDuel"><span class="dz">⚔️</span><b>Thách đấu</b><small>Thi cùng bạn trên một iPad hoặc gửi lời thách đấu</small></button>
   <div class="levels">
     <span>Độ khó:</span>
     <button class="lv" data-level="baby">🐤 Bé · 3 tuổi</button>
@@ -747,6 +876,8 @@ svg.art{width:1.15em;height:1.15em;display:block;overflow:visible}
       <div class="tabs shop-tabs">
         <button data-tab="princess" class="on">👸 Công chúa</button>
         <button data-tab="hero">🦸 Siêu nhân</button>
+        <button data-tab="pirate">🏴‍☠️ Hải tặc</button>
+        <button data-tab="astro">🚀 Vũ trụ</button>
         <button data-tab="hat">🎩 Mũ</button>
         <button data-tab="pet">🐶 Thú cưng</button>
         <button data-tab="acc">🕶️ Phụ kiện</button>
@@ -801,7 +932,8 @@ svg.art{width:1.15em;height:1.15em;display:block;overflow:visible}
         <li>🚂 <b>Tàu tính nhẩm</b>: cộng trừ liên tiếp 3–4 số</li>
         <li>🕒 <b>Xem đồng hồ</b> · 🔡 <b>Ghép chữ tiếng Anh</b> · ✍️ <b>Điền chữ thiếu</b></li>
         <li>🔢 <b>Số đếm tiếng Anh</b> đến 100 · 🧱 <b>Xếp câu</b> tiếng Việt</li>
-        <li>🏆 <b>Đảo Tư Duy</b>: luyện Toán Olympic 5 chủ đề (logic, tính nhanh, số học, hình học, tổ hợp), đề song ngữ Việt – Anh, có lời giải và thi thử 25 câu</li>
+        <li>🏆 <b>TIMO mô phỏng</b> (Đảo Toán, mức Vừa và Khó): luyện Toán Olympic 5 chủ đề (logic, tính nhanh, số học, hình học, tổ hợp), đề tiếng Anh có ô Từ mới và bản dịch, có lời giải và thi thử 25 câu</li>
+        <li>🦘 <b>Kangaroo mô phỏng</b> (Đảo Toán, mức Vừa và Khó): dạng đề Kangaroo quốc tế lớp 1–2, đề tiếng Anh, 5 đáp án A–E, bài hình ảnh và tư duy, thi thử 24 câu chấm 3–4–5 điểm</li>
         <li>👨‍👩‍👧‍👦 <b>Không giới hạn hồ sơ bé</b> (bản miễn phí: <span class="free-kids"></span> bé)</li>
         <li>👑 <b>Đồ VIP</b> trong cửa hàng: mũ, thú cưng, hình nền đặc biệt</li>
         <li>📊 <b>Báo cáo chi tiết</b>: kết quả từng trò, câu bé hay sai</li>
@@ -880,6 +1012,62 @@ svg.art{width:1.15em;height:1.15em;display:block;overflow:visible}
   </div>
 </section>
 
+<!-- ===== Thách đấu ===== -->
+<section id="duel" class="screen">
+  <div class="topbar">
+    <button class="icon-btn" data-go="home" aria-label="Về trang chủ">🏠</button>
+    <h2 class="island-title">⚔️ Thách đấu</h2>
+    <div class="star-badge">⭐ <span class="star-count">0</span></div>
+  </div>
+  <div class="duel-menu">
+    <p class="duel-h">1. Chọn môn</p>
+    <div class="duel-topics"></div>
+    <p class="duel-h">2. Độ khó</p>
+    <div class="duel-levels"></div>
+    <p class="duel-h">3. Cách thi</p>
+    <div class="duel-modes">
+      <button class="duel-mode local" id="btnDuelLocal"><span>👫</span><b>Thi cùng máy</b><small>2 bạn ngồi đối diện, chung một iPad. Ai bấm đúng trước được 1 điểm.</small></button>
+      <button class="duel-mode link" id="btnDuelLink"><span>📤</span><b>Gửi lời thách đấu</b><small>Con làm 10 câu rồi gửi cho bạn ở xa. Bạn làm đúng 10 câu đó để so điểm.</small></button>
+    </div>
+    <p class="duel-h">📩 Bạn gửi lời thách đấu cho con?</p>
+    <div class="duel-paste">
+      <input id="duelPasteIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Bố mẹ dán link thách đấu vào đây">
+      <button class="btn small" id="duelPasteBtn">📋 Dán</button>
+      <button class="btn small primary" id="duelPasteGo">Mở</button>
+    </div>
+    <p class="empty" style="margin-top:8px">Chép link bạn gửi qua Zalo, Messenger rồi dán vào đây. Bé thi ngay trong app, sao được cộng vào hồ sơ của bé.</p>
+  </div>
+</section>
+
+<section id="duel2" class="screen">
+  <div class="dh top" data-p="1"><div class="dh-head"><span class="dh-who"></span><span class="dh-score"></span></div><div class="dh-q"></div><div class="dh-opts"></div></div>
+  <div class="dmid"><button class="icon-btn" id="duel2Quit" aria-label="Dừng">✖</button><span class="dvs">VS</span><span class="dprog"></span><button class="icon-btn" id="duel2Say" aria-label="Nghe lại">🔊</button></div>
+  <div class="dh bot" data-p="0"><div class="dh-head"><span class="dh-who"></span><span class="dh-score"></span></div><div class="dh-q"></div><div class="dh-opts"></div></div>
+</section>
+
+<section id="duel1" class="screen">
+  <div class="topbar">
+    <button class="icon-btn" id="duel1Quit" aria-label="Dừng">✖</button>
+    <div class="d1-info"><span class="d1-prog"></span><span class="d1-time"></span></div>
+    <button class="icon-btn" id="duel1Say" aria-label="Nghe lại">🔊</button>
+  </div>
+  <p class="d1-vs"></p>
+  <div class="d1-body"><div class="dh-q"></div><div class="dh-opts"></div></div>
+</section>
+
+<section id="duelEnd" class="screen">
+  <div class="result-card duel-card"></div>
+</section>
+
+<div id="duelPick" class="modal" hidden>
+  <div class="sheet">
+    <h2>👫 Ai thi với <span class="dp-me"></span>?</h2>
+    <div class="dp-list"></div>
+    <p class="empty" style="margin-top:12px">Hai bạn ngồi đối diện, đặt iPad nằm giữa. Nửa trên màn hình quay về phía bạn kia.</p>
+    <div class="r-actions"><button class="btn" id="dpCancel">Huỷ</button></div>
+  </div>
+</div>
+
 <div id="fx"></div>
 <div id="toast"></div>
 
@@ -933,7 +1121,8 @@ svg.art{width:1.15em;height:1.15em;display:block;overflow:visible}
 const APP_CONFIG={
   lock:true,
   premiumGames:['math.train','math.clock','eng.spell','viet.fill','eng.number','viet.sentence',
-    'olym.logic','olym.arith','olym.numth','olym.geo','olym.combo','olym.exam'],   // cả Đảo Tư Duy chỉ mở bằng mã
+    'olym.logic','olym.arith','olym.numth','olym.geo','olym.combo','olym.exam',   // cả mục TIMO mô phỏng chỉ mở bằng mã
+    'kang.space','kang.logic','kang.count','kang.exam'],                         // cả mục Kangaroo mô phỏng chỉ mở bằng mã
   starGames:{'math.clock':60,'eng.spell':80,'viet.fill':80,'eng.number':60,'viet.sentence':80},
   freeKids:2,
   price:'49.000đ',
@@ -1050,8 +1239,10 @@ const GAME_NAMES={
   'math.train':'Toán · Tàu tính nhẩm','math.clock':'Toán · Xem đồng hồ','eng.spell':'Anh · Ghép chữ','viet.fill':'Việt · Điền chữ thiếu',
   'math.pattern':'Toán · Tìm quy luật','math.shape':'Toán · Nhận biết hình','eng.color':'Anh · Màu sắc',
   'eng.number':'Anh · Số đếm','viet.read':'Việt · Đọc từ chọn hình','viet.sentence':'Việt · Xếp câu',
-  'olym.logic':'Tư duy · Logic','olym.arith':'Tư duy · Tính nhanh','olym.numth':'Tư duy · Số học',
-  'olym.geo':'Tư duy · Hình học','olym.combo':'Tư duy · Tổ hợp','olym.exam':'Tư duy · Thi thử'
+  'olym.logic':'TIMO mô phỏng · Logic','olym.arith':'TIMO mô phỏng · Tính nhanh','olym.numth':'TIMO mô phỏng · Số học',
+  'olym.geo':'TIMO mô phỏng · Hình học','olym.combo':'TIMO mô phỏng · Tổ hợp','olym.exam':'TIMO mô phỏng · Thi thử',
+  'kang.space':'Kangaroo mô phỏng · Hình & không gian','kang.logic':'Kangaroo mô phỏng · Logic','kang.count':'Kangaroo mô phỏng · Đếm & số',
+  'kang.exam':'Kangaroo mô phỏng · Thi thử'
 };
 function gstat(name,kid=S){return kid.stats[name]||(kid.stats[name]={plays:0,q:0,right:0,wrong:0,time:0,last:0})}
 function usedToday(kid=S){return kid.days[today()]||0}
@@ -1209,12 +1400,13 @@ function resolveGame(key){
     case 'viet.sentence': return SentenceGame;
   }
   if(key.startsWith('olym.')) return OLYM[key.slice(5)];
+  if(key.startsWith('kang.')) return KANG[key.slice(5)];
 }
 function startGame(name){
   if(gameLocked(name)) return lockedTap(name);
   if(limitLeft()<=0) return showTimeUp();
   R={name,i:0,mistakes:0,earned:0,qMiss:0,locked:false};
-  curIsland=name.split('.')[0];
+  curIsland=name.split('.')[0];document.body.dataset.isl=curIsland;
   G=resolveGame(name);
   show('game');
   updateProgress();
@@ -1902,7 +2094,7 @@ const ShopGame={
   question(){
     this.c=this.cfg();
     const [e,name]=this.deck();this.good={e,name};
-    this.price=rnd(this.c.min,this.c.max);this.paid=[];
+    this.price=rnd(this.c.min,this.c.max);this.paid=[];this.showTotal=isBaby()||S.level==='easy'; // Bé, Dễ: hiện số đã trả; Vừa, Khó: bé tự cộng
     this.itemEl.querySelector('.e').textContent=e;
     this.itemEl.querySelector('.nm').textContent=name;
     this.itemEl.querySelector('.price').textContent=this.fmt(this.price);
@@ -1915,7 +2107,9 @@ const ShopGame={
     this.tray.querySelectorAll('.money').forEach(m=>m.remove());
     this.paid.forEach((v,i)=>{const b=this.moneyEl(v);b.onclick=()=>{if(R.locked)return;this.paid.splice(i,1);sfx.tap();this.renderTray()};this.tray.appendChild(b)});
     this.hint.hidden=this.paid.length>0;
+    // Ẩn số tiền đã trả để bé tự cộng; chỉ hiện làm gợi ý khi bé trả thừa nhiều lần
     this.totalEl.textContent=`Đã trả: ${this.fmt(this.total())}`;
+    this.totalEl.hidden=!this.showTotal;
   },
   say(){speak(`${this.good.name} giá ${this.spoken(this.price)}. Con trả tiền nhé!`)},
   describe(){return `${this.good.e} ${this.good.name} giá ${this.fmt(this.price)}`},
@@ -1931,13 +2125,15 @@ const ShopGame={
     }else if(t>this.price){
       const m=miss(this.tray);
       speak(`Nhiều quá rồi! ${this.spoken(t)} là thừa. Mình trả lại từ đầu nhé.`);
-      setTimeout(()=>{if(G!==ShopGame||R.locked)return;this.paid=[];this.renderTray();
+      setTimeout(()=>{if(G!==ShopGame||R.locked)return;this.paid=[];
+        if(m>=hintAt())this.showTotal=true;
+        this.renderTray();
         if(m>=hintAt()){ // gợi ý tờ / đồng lớn nhất còn vừa
           const best=[...this.c.money].reverse().find(x=>x<=this.price);
           const b=this.wallet.querySelector(`[data-v="${best}"]`);if(b)b.classList.add('glow');
         }},900);
-    }else if(isBaby()||S.level==='easy'){
-      speak(String(t),'vi',.9);              // bé nhỏ: đếm to số tiền đã đưa
+    }else if(this.showTotal){
+      speak(String(t),'vi',.9);              // mức Bé, Dễ (hoặc đang được gợi ý): đếm to số tiền đã đưa
     }
   }
 };
@@ -2654,7 +2850,7 @@ const SentenceGame={
   }
 };
 
-/* ================= Đảo Tư Duy: luyện toán Olympic (Bản đầy đủ) =================
+/* ================= TIMO mô phỏng (mục con của Đảo Toán, mức Vừa/Khó): luyện toán Olympic (Bản đầy đủ) =================
    5 chủ đề như các đề thi Olympic Toán quốc tế Khối 1: Tư duy logic, Tính nhanh, Số học, Hình học, Tổ hợp.
    Mỗi dạng bài tự sinh số mới mỗi lần chơi; có lời giải ngắn và câu hỏi song ngữ Việt – Anh. */
 const OL_NAMES=['An','Bin','Na','Mai','Tít','Bơ','Su','Cốm','Tôm','Kem'];
@@ -2708,7 +2904,7 @@ function olDays(L){
   else{const y=rnd(0,6);today=(y+1)%7;N=rnd(10,30);vi=`Nếu hôm qua là <b>${DAY_VI[y]}</b> thì <b>${N}</b> ngày sau (tính từ hôm nay) là thứ mấy?`;en=`If yesterday was ${DAY_EN[y]}, which day of the week will it be ${N} days later from today?`}
   const ans=(today+N)%7,w=Math.floor(N/7),r=N%7;
   const explain=(L==='easy'?'':`Hôm nay là ${DAY_VI[today]}. `)+(w?`${N} ngày là ${w} tuần và ${r} ngày. Cứ 7 ngày lại về ${DAY_VI[today]}, thêm ${r} ngày nữa là <b>${DAY_VI[ans]}</b>.`:`Đếm tiếp ${N} ngày từ ${DAY_VI[today]}: <b>${DAY_VI[ans]}</b>.`);
-  return {vi,en,ans,choice:true,txt:true,opts:olOpts(ans,[(ans+1)%7,(ans+6)%7,(ans+2)%7,(ans+5)%7,today]),label:v=>DAY_VI[v],explain};
+  return {vi,en,ans,choice:true,txt:true,opts:olOpts(ans,[(ans+1)%7,(ans+6)%7,(ans+2)%7,(ans+5)%7,today]),label:v=>`${DAY_EN[v]}<small>${DAY_VI[v]}</small>`,explain};
 }
 function olAge(L){
   const [A,B]=twoNames();
@@ -2836,7 +3032,7 @@ function olParity(L){
     explain=`Kết quả bằng ${val}, tận cùng là ${val%10} → <b>số ${val%2?'lẻ':'chẵn'}</b>.`+(L==='hard'?` Mẹo không cần tính: có ${odd} số lẻ trong phép tính; số lẻ ${odd%2?'lẻ':'chẵn'} lần thì kết quả ${odd%2?'lẻ':'chẵn'}.`:'')}
   return {vi:L==='easy'?'Số dưới đây là số chẵn hay số lẻ?':'Kết quả của phép tính dưới đây là số chẵn hay số lẻ?',
     en:L==='easy'?'Is the number below odd or even?':'Determine whether the result below is an odd or even number.',
-    big,ans:val%2?'le':'chan',choice:true,txt:true,opts:['chan','le'],label:v=>v==='chan'?'Số chẵn':'Số lẻ',explain};
+    big,ans:val%2?'le':'chan',choice:true,txt:true,opts:['chan','le'],label:v=>v==='chan'?'Even<small>Số chẵn</small>':'Odd<small>Số lẻ</small>',explain};
 }
 function olSeq(L){
   let a,d,k,desc;
@@ -3015,41 +3211,100 @@ const OL_TOPICS={
 };
 const olStrip=h=>h.replace(/<br>/g,'. ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
 const olSpeak=t=>t.replace(/−/g,' trừ ').replace(/\+/g,' cộng ').replace(/=/g,' bằng ').replace(/\?/g,' mấy ').replace(/;/g,',');
-function makeOlym(key){
-  const exam=key==='exam';
+const olSpeakEn=t=>t.replace(/−/g,' minus ').replace(/\+/g,' plus ').replace(/=/g,' equals ').replace(/;/g,',');
+/* Từ mới: cụm từ tiếng Anh trong đề → nghĩa tiếng Việt (cụm dài đặt trước để khớp trước) */
+const OL_GLOSS=[
+  // Kangaroo
+  ['without flipping it over','không lật mặt'],['turned around','xoay'],['after it is turned','sau khi xoay'],['tile','tấm hình (ô vuông)'],
+  ['placed on its right side','đặt ở bên phải'],['looks at','nhìn'],['mirror','gương'],['picture','hình, bức tranh'],
+  ['as tall as the tallest one','cao bằng cột cao nhất'],['full block','khối hộp đầy đủ'],['at least','ít nhất'],['more cubes','thêm khối lập phương'],
+  ['are needed','cần'],['needed','cần'],['build','xây, ghép'],['triangles','hình tam giác'],['walks along the lines','đi theo các đường kẻ'],
+  ['to the right','sang phải'],['move','di chuyển'],['paths','đường đi'],['ant','con kiến'],['taller than','cao hơn'],['shorter than','thấp hơn'],
+  ['second tallest','cao thứ hai'],['tallest','cao nhất'],['shortest','thấp nhất'],['in the middle','ở giữa'],['line up by height','xếp hàng theo chiều cao'],
+  ['the scale balances','cân thăng bằng'],['weighs the same as','nặng bằng'],['weigh the same as','nặng bằng'],['together','cùng nhau, gộp lại'],
+  ['stand for','thay cho'],['same','giống nhau'],['animals','con vật'],['hens','con gà mái'],['rabbits','con thỏ'],['legs','cái chân'],['heads','cái đầu'],
+  ['yard','sân'],['altogether','tất cả'],['kangaroo','chuột túi'],['starts at','bắt đầu ở'],['jumps','nhảy'],['forward','về phía trước'],
+  ['land on','đáp xuống'],['each turn','mỗi lượt'],['turns','lượt'],['steps','bước, ô'],['matchsticks','que diêm'],['figures','các hình'],
+  ['add up to','cộng lại bằng'],['numbers','các số'],['story','câu chuyện'],['starts on page','bắt đầu ở trang'],['ends on page','kết thúc ở trang'],
+  ['pages long','dài bao nhiêu trang'],['houses','ngôi nhà'],['street','đường phố'],['side','bên, phía'],['including both','tính cả hai'],
+  ['written in a row','viết liền nhau'],['gives','cho, tặng'],['more candies than','nhiều kẹo hơn'],['candy','cái kẹo'],['rabbit','con thỏ'],['now','bây giờ'],['where','ở đâu'],
+  ['according to the pattern','theo quy luật'],['in the space provided','vào chỗ trống'],['space provided','chỗ trống'],
+  ['english alphabet letter','chữ cái tiếng Anh'],['alphabet letter','chữ cái'],['day of the week','thứ (trong tuần)'],
+  ['arithmetic sequence','dãy số cách đều'],['line segments','đoạn thẳng'],['question mark','dấu chấm hỏi'],
+  ['fill the blanks','điền vào chỗ trống'],['without repetition','không lặp lại'],['add them up','cộng chúng lại'],
+  ['find the value of','tính giá trị của'],['at most','nhiều nhất'],['how many','bao nhiêu'],['every time','mỗi lần'],
+  ['from the front','tính từ đầu hàng'],['from the back','tính từ cuối hàng'],['in front of','phía trước'],
+  ['years old','tuổi'],['greater than','lớn hơn'],['less than','nhỏ hơn'],['large boxes','hộp to'],['small boxes','hộp nhỏ'],
+  ['large box','hộp to'],['small box','hộp nhỏ'],['according to','theo, dựa vào'],['boxes','hộp'],['large','to'],['small','nhỏ'],
+  ['gets','được'],['than','hơn'],['two','hai'],['years','năm'],
+  ['1-digit','có một chữ số'],['2-digit','có hai chữ số'],['3-digit','có ba chữ số'],['odd number','số lẻ'],['even number','số chẵn'],
+  ['pattern','quy luật'],['column','hàng dọc'],['row','hàng'],['children','các bạn nhỏ'],['form','xếp thành, lập'],
+  ['behind','phía sau'],['yesterday','hôm qua'],['today','hôm nay'],['tomorrow','ngày mai'],['later','sau đó, nữa'],['ago','trước đây'],
+  ['younger','ít tuổi hơn'],['older','nhiều tuổi hơn'],['group','nhóm'],['stars','ngôi sao'],['represent','thay cho'],
+  ['digits','các chữ số'],['digit','chữ số'],['addition','phép cộng'],['correct','đúng'],['equation','phép tính'],
+  ['value','giá trị'],['values','các giá trị'],['contains','chứa, có'],['candies','kẹo'],['balls','quả bóng'],['eggs','quả trứng'],
+  ['cakes','cái bánh'],['buying','khi mua'],['buys','mua'],['extra','thêm (được tặng)'],['determine whether','xác định xem'],
+  ['result','kết quả'],['odd','lẻ'],['even','chẵn'],['follow','theo'],['observing','quan sát'],['greatest','lớn nhất'],
+  ['smallest','nhỏ nhất'],['largest','lớn nhất'],['cubes','khối lập phương'],['figure','hình'],['below','dưới đây'],
+  ['squares','hình vuông'],['sides','cạnh'],['polygon','đa giác'],['coins','đồng xu'],['notes','tờ tiền'],['exchange','đổi'],
+  ['between','nằm giữa'],['answers','kết quả'],['expressions','phép tính'],['choose','chọn'],['maximum','lớn nhất'],
+  ['minimum','nhỏ nhất'],['sum','tổng'],['different','khác nhau'],['each','mỗi'],['week','tuần'],['days','ngày'],
+  ['Monday','thứ hai'],['Tuesday','thứ ba'],['Wednesday','thứ tư'],['Thursday','thứ năm'],['Friday','thứ sáu'],
+  ['Saturday','thứ bảy'],['Sunday','chủ nhật'],['back','lùi lại']];
+function olGloss(en){
+  let s=' '+(en||'')+' ';const out=[];
+  OL_GLOSS.forEach(([w,vi])=>{const re=new RegExp(`(^|[^A-Za-z0-9-])(${w.replace(/[-]/g,'\\-')})(?=[^A-Za-z0-9-]|$)`,'i');
+    if(re.test(s)){out.push([w,vi]);s=s.replace(new RegExp(re.source,'gi'),'$1 # ')}});
+  const ord=(en||'').match(/\b\d+(st|nd|rd|th)\b/);if(ord)out.push([ord[0],'thứ '+parseInt(ord[0])]);
+  return out;
+}
+/* P: bộ đề dùng chung khung này. TIMO: 4 đáp án / nhập số. Kangaroo: luôn 5 đáp án A–E, thi thử chấm 3–4–5 điểm. */
+const OL_PACK={topics:OL_TOPICS,
+  exam(lv){const per=lv==='easy'?2:5;return Object.entries(OL_TOPICS).flatMap(([k,t])=>shuffle(t.gens).slice(0,per).map(g=>[k,g]))}};
+function makeOlym(key,P=OL_PACK){
+  const exam=key==='exam',OL_TOPICS=P.topics;
   return {
     rounds(){return this.list?this.list.length:isBaby()?5:8},
     lv(){return S.level==='baby'?'easy':S.level},
     init(stage){
       stage.innerHTML=`<div class="ol-wrap"><div class="ol-left">
-        <div class="ol-q"><span class="ol-topic"></span><div class="ol-tools"><button class="ol-enb" aria-label="Hiện đề tiếng Anh">EN</button><button class="ol-spk" aria-label="Nghe lại">🔊</button></div>
-          <div class="ol-vi"></div><div class="ol-en" hidden></div></div>
+        <div class="ol-q"><span class="ol-topic"></span><div class="ol-tools"><button class="ol-trb" aria-label="Xem bản dịch tiếng Việt">Dịch</button><button class="ol-spk" aria-label="Nghe lại">🔊</button></div>
+          <div class="ol-main" lang="en"></div><div class="ol-gloss"></div><div class="ol-tr" hidden></div></div>
         <div class="ol-fig" hidden></div><div class="ol-explain" hidden></div></div>
         <div class="ol-right"></div></div>`;
       const q=s=>stage.querySelector(s);
-      Object.assign(this,{topicEl:q('.ol-topic'),viEl:q('.ol-vi'),enEl:q('.ol-en'),figEl:q('.ol-fig'),exEl:q('.ol-explain'),right:q('.ol-right'),enBtn:q('.ol-enb')});
-      this.showEn=CFG.olEn!=null?CFG.olEn:S.level==='hard';
-      this.enBtn.onclick=()=>{this.showEn=!this.showEn;CFG.olEn=this.showEn;save();this.paintEn();sfx.tap()};
+      if(P.abc) q('.ol-wrap').classList.add('kang');
+      Object.assign(this,{topicEl:q('.ol-topic'),mainEl:q('.ol-main'),glEl:q('.ol-gloss'),trEl:q('.ol-tr'),figEl:q('.ol-fig'),exEl:q('.ol-explain'),right:q('.ol-right'),trBtn:q('.ol-trb')});
+      // Đề tiếng Anh như đề thi thật; bản dịch tiếng Việt chỉ hiện khi bấm "Dịch"
+      this.showTr=!!CFG.olVi;
+      this.trBtn.onclick=()=>{this.showTr=!this.showTr;CFG.olVi=this.showTr;save();this.paintTr();sfx.tap();if(this.showTr&&this.q)speak(olSpeak(this.viText()))};
+      this.glEl.onclick=e=>{const b=e.target.closest('.gl');if(b)speak(b.dataset.w,'en',.8)};
       q('.ol-spk').onclick=()=>this.say();
-      this.list=null;this.nRight=0;
-      if(exam){ // thi thử: mỗi chủ đề 5 câu (mức Dễ: 2 câu), theo thứ tự như đề thật
-        const per=this.lv()==='easy'?2:5;
-        this.list=Object.entries(OL_TOPICS).flatMap(([k,t])=>shuffle(t.gens).slice(0,per).map(g=>[k,g]));
+      this.list=null;this.nRight=0;this.score=0;
+      if(exam){ // thi thử theo thứ tự như đề thật
+        this.list=P.exam(this.lv());
         this.t0=Date.now();clearInterval(this.tm);this.tm=setInterval(()=>this.paintTopic(),1000);
       }else{const t=OL_TOPICS[key];this.deck=makeDeck(()=>t.gens.map(g=>[key,g]))}
     },
     stop(){clearInterval(this.tm)},
-    paintEn(){this.enBtn.classList.toggle('on',this.showEn);this.enEl.hidden=!this.showEn||!this.q||!this.q.en},
+    paintTr(){const has=!!(this.q&&this.q.en);this.trBtn.hidden=!has;this.trBtn.classList.toggle('on',this.showTr);this.trEl.hidden=has&&!this.showTr},
+    viText(){const q=this.q;return olStrip(q.vi)+(q.sayBig&&q.big?'. '+olStrip(q.big):'')},
     paintTopic(){
       if(!this.q) return;const t=OL_TOPICS[this.q.topic];
-      if(!exam){this.topicEl.textContent=`${t.vi} · ${t.en}`;return}
+      if(!exam){this.topicEl.textContent=t.vi===t.en?t.vi:`${t.vi} · ${t.en}`;return}
       const sec=Math.floor((Date.now()-this.t0)/1000);
-      this.topicEl.textContent=`Câu ${Math.min(R.i+1,this.list.length)}/${this.list.length} · ${t.vi} · ⏱ ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;
+      this.topicEl.textContent=`Câu ${Math.min(R.i+1,this.list.length)}/${this.list.length} · ${this.q.pts?this.q.pts+' điểm':t.vi} · ⏱ ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;
     },
     question(){
-      const [topic,gen]=this.list?this.list[R.i]:this.deck();
-      const q=this.q=Object.assign({topic},gen(this.lv()));
-      this.viEl.innerHTML=q.vi;this.enEl.textContent=q.en||'';this.paintEn();this.paintTopic();
+      const [topic,gen,lvo,pts]=this.list?this.list[R.i]:this.deck();
+      const q=this.q=Object.assign({topic,pts},gen(lvo||this.lv()));
+      if(P.abc) abcde(q);
+      if(q.en){ // đề chính bằng tiếng Anh + ô Từ mới; tiếng Việt là bản dịch
+        this.mainEl.textContent=q.en;this.trEl.innerHTML=q.vi;
+        const g=olGloss(q.en);this.glEl.hidden=!g.length;
+        this.glEl.innerHTML=`<span class="gl-h">📘 Từ mới</span>`+g.map(([w,vi])=>`<button class="gl" data-w="${w}"><b>${w}</b>${vi}</button>`).join('');
+      }else{this.mainEl.innerHTML=q.vi;this.trEl.innerHTML='';this.glEl.hidden=true}
+      this.paintTr();this.paintTopic();
       const fig=(q.big?`<div class="ol-big">${q.big}</div>`:'')+(q.fig||'');
       this.figEl.innerHTML=fig;this.figEl.hidden=!fig;
       this.exEl.innerHTML=q.explain;this.exEl.hidden=true;
@@ -3060,7 +3315,11 @@ function makeOlym(key){
       else this.numpad();
       setTimeout(()=>{if(G===this&&!R.locked)this.say()},250);
     },
-    say(){const q=this.q;if(!q)return;speak(olSpeak(olStrip(q.vi)+(q.sayBig&&q.big?'. '+olStrip(q.big):'')))},
+    say(){const q=this.q;if(!q)return;
+      if(!q.en) return speak(olSpeak(this.viText()));
+      const parts=[{text:olSpeakEn(q.en+(q.sayBig&&q.big?'. '+olStrip(q.big):'')),lang:'en',rate:.85}];
+      if(this.showTr) parts.push({text:olSpeak(this.viText()),lang:'vi'});
+      speakSeq(parts)},
     describe(){const q=this.q;return `[${OL_TOPICS[q.topic].vi}] ${olStrip(q.vi)}${q.big?' '+olStrip(q.big):''} → ${q.label?olStrip(q.label(q.ans)):q.ans}`},
     numpad(){
       this.val='';this.box=null;
@@ -3097,7 +3356,7 @@ function makeOlym(key){
     },
     examAnswer(ok,b){ // thi thử: mỗi câu chỉ trả lời một lần, sai thì xem cách giải rồi sang câu sau
       R.locked=true;const st=gstat(R.name);
-      if(ok){st.q++;st.right++;this.nRight++;R.earned++;addStars(1);sfx.ok();praise(pick(PRAISE)+' ⭐');
+      if(ok){st.q++;st.right++;this.nRight++;this.score+=this.q.pts||0;R.earned++;addStars(1);sfx.ok();praise(pick(PRAISE)+' ⭐'+(this.q.pts?` +${this.q.pts} điểm`:''));
         if(this.box)ansRight(this.box,b);else this.npBox.classList.add('ok');
         setTimeout(()=>{if(G===this)this.next()},1300);return}
       st.q++;miss(b);this.showRight();this.exEl.hidden=false;
@@ -3107,14 +3366,244 @@ function makeOlym(key){
     next(){R.i++;updateProgress();nextQ()},
     rating(){if(!this.list)return null;const p=this.nRight/this.list.length;return p>=.9?3:p>=.6?2:1},
     summary(){if(!this.list)return '';const sec=Math.floor((Date.now()-this.t0)/1000);
-      return `Đúng ${this.nRight}/${this.list.length} câu · ${Math.floor(sec/60)} phút ${sec%60} giây. `}
+      const max=this.list.reduce((s,x)=>s+(x[3]||0),0);
+      return `Đúng ${this.nRight}/${this.list.length} câu${max?` · ${this.score}/${max} điểm`:''} · ${Math.floor(sec/60)} phút ${sec%60} giây. `}
   };
 }
 const OLYM={};['logic','arith','numth','geo','combo','exam'].forEach(k=>OLYM[k]=makeOlym(k));
 
+/* ================= Kangaroo mô phỏng (mục con của Đảo Toán, mức Vừa/Khó, Bản đầy đủ) =================
+   Theo dạng đề Kangaroo quốc tế cấp lớp 1–2 (Pre-Ecolier): đề tiếng Anh, mỗi câu 5 đáp án (A)–(E),
+   nhiều bài hình ảnh và tư duy. Thi thử 24 câu chia 3 phần: 8 câu 3 điểm, 8 câu 4 điểm, 8 câu 5 điểm (tối đa 96).
+   Bài do app tự sinh, không chép đề gốc. */
+// Đổi mọi câu thành 5 đáp án A–E (đáp án số xếp từ bé đến lớn như đề thật)
+function abcde(q){
+  if(!q.choice){
+    const a=+q.ans,c=[...(q.near||[])];for(let d=1;d<=8;d++){c.push(a+d);if(a-d>=0)c.push(a-d)}
+    const s=[a];for(const x of c)if(s.length<5&&x>=0&&!s.includes(x))s.push(x);
+    q.choice=true;q.opts=s.sort((x,y)=>x-y);
+  }else if(q.opts.every(v=>typeof v==='number')) q.opts=q.opts.slice().sort((x,y)=>x-y);
+  const base=q.label,opts=q.opts;
+  q.label=v=>`<i class="abc">${'ABCDE'[opts.indexOf(v)]}</i>`+(base?base(v):esc(String(v)));
+  return q;
+}
+/* ----- Hình & không gian ----- */
+function kTrans(g,n){const at=f=>{const o=[];for(let r=0;r<n;r++)for(let c=0;c<n;c++){const [rr,cc]=f(r,c);o.push(g[rr*n+cc])}return o.join('')};
+  return {id:at((r,c)=>[r,c]),r90:at((r,c)=>[n-1-c,r]),r180:at((r,c)=>[n-1-r,n-1-c]),r270:at((r,c)=>[c,n-1-r]),
+    fh:at((r,c)=>[r,n-1-c]),fv:at((r,c)=>[n-1-r,c]),tr:at((r,c)=>[c,r]),at:at((r,c)=>[n-1-c,n-1-r])}}
+function kTile(L){ // tấm hình ô vuông không đối xứng (8 cách xoay/lật cho 8 hình khác nhau)
+  const n=L==='hard'?4:3;
+  for(;;){const g=Array(n*n).fill(0),k=L==='easy'?rnd(3,4):L==='mid'?rnd(4,5):rnd(5,7);
+    shuffle([...Array(n*n).keys()]).slice(0,k).forEach((i,j)=>g[i]=L==='easy'?1:(j%2?2:1));
+    const T=kTrans(g,n);if(new Set(Object.values(T)).size===8)return {n,T}}
+}
+const KCOL={'1':['#ff8a8a','#d94f4f'],'2':['#6fb8ff','#2f7fd1']};
+function kGridSVG(s,n,big){const c=big?34:20,p=big?4:3,W=n*c+2*p,r=big?6:4;
+  let o=`<rect x="1" y="1" width="${W-2}" height="${W-2}" rx="${r+3}" fill="#fff3d6" stroke="#e2c46b" stroke-width="2"/>`;
+  for(let i=0;i<n*n;i++){const v=s[i],x=p+(i%n)*c+1.5,y=p+Math.floor(i/n)*c+1.5,w=c-3;
+    o+=v==='0'?`<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="${r}" fill="#fffdf7" stroke="#eedfb6" stroke-width="1.2"/>`
+      :`<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="${r}" fill="${KCOL[v][0]}" stroke="${KCOL[v][1]}" stroke-width="1.6"/><rect x="${x+w*.18}" y="${y+w*.14}" width="${w*.5}" height="${w*.16}" rx="${w*.08}" fill="#fff" opacity=".45"/>`}
+  return `<svg viewBox="0 0 ${W} ${W}" width="${big?Math.round(W*1.5):W}">${o}</svg>`}
+function kRotate(L){
+  const {n,T}=kTile(L),ans=T[pick(['r90','r180','r270'])];
+  return {vi:'Xoay tấm hình dưới đây (không lật). Hình nào là tấm hình sau khi xoay?',
+    en:'The tile below is turned around without flipping it over. Which picture shows the tile after it is turned?',
+    fig:kGridSVG(T.id,n,true),ans,choice:true,opts:shuffle([ans,T.fh,T.fv,T.tr,T.at]),label:v=>kGridSVG(v,n),
+    explain:'Khi xoay, các ô màu vẫn nằm đúng thứ tự khi đi vòng quanh tấm hình. Bốn hình còn lại là hình bị lật (như soi gương), chỉ xoay thì không thể thành hình đó.'};
+}
+function kMirror(L){
+  const {n,T}=kTile(L),N=pick(OL_NAMES);
+  return {vi:`${N} soi tấm hình dưới đây vào chiếc gương đặt bên phải. ${N} thấy hình nào trong gương?`,
+    en:`${N} looks at the picture below in a mirror placed on its right side. What does ${N} see in the mirror?`,
+    fig:`<div class="k-mir">${kGridSVG(T.id,n,true)}<span class="k-mirror"></span></div>`,ans:T.fh,choice:true,
+    opts:shuffle([T.fh,T.id,T.r180,T.fv,T.r90]),label:v=>kGridSVG(v,n),
+    explain:'Trong gương, bên trái và bên phải đổi chỗ cho nhau, còn trên và dưới giữ nguyên: cột ngoài cùng bên phải trở thành cột ngoài cùng bên trái.'};
+}
+function kMoreCubes(L){
+  let H,ans;
+  do{if(L==='hard'){const b=[...Array(3)].map(()=>rnd(1,3));H=[b.map(x=>rnd(0,x)),b]}
+    else H=[[...Array(L==='easy'?3:4)].map(()=>rnd(1,L==='easy'?3:4))];
+    const m=Math.max(...H.flat());ans=H.flat().reduce((s,h)=>s+m-h,0)}while(ans<2);
+  const m=Math.max(...H.flat());
+  return {vi:L==='hard'?'Cần thêm ít nhất bao nhiêu khối lập phương để được một khối hộp đầy đủ (mọi cột đều cao bằng cột cao nhất)?':'Cần thêm bao nhiêu khối lập phương để cột nào cũng cao bằng cột cao nhất?',
+    en:L==='hard'?'At least how many more cubes are needed to build a full block, with every column as tall as the tallest one?':'How many more cubes are needed to make every column as tall as the tallest one?',
+    fig:cubesSVG(H),ans,explain:`Cột cao nhất có ${m} khối. Mỗi cột cần thêm: ${H.flat().map(h=>m-h).join(' + ')} = <b>${ans}</b> khối${L==='hard'?' (kể cả các cột chưa có khối nào ở hàng trước)':''}.`};
+}
+function kTriangles(L){
+  const m=L==='easy'?3:L==='mid'?4:rnd(3,4),cut=L==='hard',small=m*(m-1)/2,ans=cut?2*small:small;
+  const xs=[...Array(m)].map((_,i)=>20+i*260/(m-1)+(i&&i<m-1?rnd(-15,15):0));
+  const yc=125,lx=150+(20-150)*(yc-20)/180,rx=150+(280-150)*(yc-20)/180,FILL=['#ffe1ec','#e3f1ff','#e6f8e6','#fff2cc'];
+  const svg=`<svg viewBox="0 0 300 210" width="330" stroke="#6d4bd8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none">`+
+    xs.slice(0,-1).map((x,i)=>`<path d="M150 20L${x} 200H${xs[i+1]}Z" fill="${FILL[i%4]}" stroke="none"/>`).join('')+
+    `<path d="M150 20L20 200H280Z"/>`+xs.slice(1,-1).map(x=>`<line x1="150" y1="20" x2="${x}" y2="200"/>`).join('')+(cut?`<line x1="${lx}" y1="${yc}" x2="${rx}" y2="${yc}"/>`:'')+
+    `<g fill="#6d4bd8" stroke="none">${[[150,20],...xs.map(x=>[x,200])].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5"/>`).join('')}</g></svg>`;
+  const parts=[...Array(m-1)].map((_,i)=>m-1-i);
+  return {vi:'Hình dưới đây có tất cả bao nhiêu hình tam giác?',en:'How many triangles are there in the figure below?',fig:svg,ans,
+    explain:`${cut?'Xét phần trên đường ngang trước. ':''}Đáy được chia thành ${m-1} phần. Tam giác ghép từ 1 phần, 2 phần, …: ${sumStr(parts)} = ${small}.`+(cut?` Phần lớn (cả hình) cũng có ${small} tam giác như vậy. Tổng: ${small} + ${small} = <b>${ans}</b>.`:` Vậy có <b>${ans}</b> hình tam giác.`)};
+}
+function kPath(L){
+  const [a,b]=pick({easy:[[2,1],[3,1]],mid:[[2,2],[4,1]],hard:[[3,2],[3,3]]}[L]);
+  let ans=1;for(let i=1;i<=b;i++)ans=ans*(a+i)/i;
+  const c=56,W=a*c+70,Ht=b*c+64,X=j=>34+j*c,Y=i=>28+i*c;let g='';
+  for(let i=0;i<b;i++)for(let j=0;j<a;j++)g+=`<rect x="${X(j)+6}" y="${Y(i)+6}" width="${c-12}" height="${c-12}" rx="9" fill="${(i+j)%2?'#c9efb9':'#b5e6a2'}"/>`;
+  for(let i=0;i<=b;i++)g+=`<line x1="${X(0)}" y1="${Y(i)}" x2="${X(a)}" y2="${Y(i)}"/>`;
+  for(let j=0;j<=a;j++)g+=`<line x1="${X(j)}" y1="${Y(0)}" x2="${X(j)}" y2="${Y(b)}"/>`;
+  const svg=`<svg viewBox="0 0 ${W} ${Ht}" width="${W*1.3}" stroke="#d9b779" stroke-width="7" stroke-linecap="round"><rect x="4" y="4" width="${W-8}" height="${Ht-8}" rx="16" fill="#e9f8e1" stroke="none"/>${g}`+
+    `<g stroke="none" font-weight="900" fill="#2b3150" text-anchor="middle"><circle cx="${X(0)}" cy="${Y(b)}" r="9" fill="#ff7a7a"/><text x="${X(0)}" y="${Y(b)+28}" font-size="17">A</text>`+
+    `<text x="${X(0)+16}" y="${Y(b)-8}" font-size="20">🐜</text>`+
+    `<circle cx="${X(a)}" cy="${Y(0)}" r="9" fill="#3cbf5a"/><text x="${X(a)+20}" y="${Y(0)+6}" font-size="17">B</text><text x="${X(a)-16}" y="${Y(0)-6}" font-size="18">🍰</text></g></svg>`;
+  return {vi:'Chú kiến đi theo các đường kẻ từ A đến B, mỗi bước chỉ đi sang phải hoặc đi lên. Có bao nhiêu đường đi khác nhau?',
+    en:'An ant walks along the lines from A to B. It can only move to the right or up. How many different paths can it take?',fig:svg,ans,
+    explain:`Ghi số cách đi đến từng điểm giao: các điểm ở hàng dưới cùng và cột trái cùng đều là 1; mỗi điểm khác bằng tổng của điểm bên trái và điểm bên dưới nó. Điểm B được <b>${ans}</b>.`};
+}
+/* ----- Logic ----- */
+function kOrder(L){
+  const n=L==='easy'?4:5,P=shuffle(OL_NAMES).slice(0,n); // P[0] cao nhất
+  const clue=i=>(L!=='easy'&&Math.random()<.5)?[`${P[i+1]} thấp hơn ${P[i]}.`,`${P[i+1]} is shorter than ${P[i]}.`]:[`${P[i]} cao hơn ${P[i+1]}.`,`${P[i]} is taller than ${P[i+1]}.`];
+  let cs=[...Array(n-1)].map((_,i)=>clue(i));if(L!=='easy')cs=shuffle(cs);
+  const ask=L==='hard'?pick([['ai cao thứ hai','who is the second tallest',1],['ai đứng giữa khi xếp theo chiều cao','who is in the middle when they line up by height',2]])
+    :pick([['ai cao nhất','who is the tallest',0],['ai thấp nhất','who is the shortest',n-1]]);
+  return {vi:`${cs.map(c=>c[0]).join(' ')} Hỏi ${ask[0]}?`,en:`${cs.map(c=>c[1]).join(' ')} ${ask[1][0].toUpperCase()+ask[1].slice(1)}?`,
+    ans:P[ask[2]],choice:true,txt:true,opts:shuffle(P),explain:`Xếp từ cao đến thấp: ${P.join(' → ')}. Vậy câu trả lời là <b>${P[ask[2]]}</b>.`};
+}
+// Cân thăng bằng vẽ bằng SVG (đĩa trái và đĩa phải, đồ vật đặt trên đĩa)
+function kScale(l,r){
+  const pan=(cx,items)=>`<path d="M${cx} 42L${cx-42} 94M${cx} 42L${cx+42} 94" stroke="#b6a581" stroke-width="2"/>`+
+    items.map((e,i)=>`<text x="${(cx+(i-(items.length-1)/2)*25).toFixed(1)}" y="91" font-size="26" text-anchor="middle">${e}</text>`).join('')+
+    `<path d="M${cx-50} 93Q${cx} 120 ${cx+50} 93Z" fill="#ffd36b" stroke="#c99a2e" stroke-width="2.5" stroke-linejoin="round"/>`;
+  return `<svg class="k-scale" viewBox="0 0 300 156" width="290"><path d="M150 46L130 142H170Z" fill="#b8c4da"/><rect x="108" y="138" width="84" height="11" rx="5.5" fill="#8696b4"/>`+
+    `<rect x="44" y="36" width="212" height="9" rx="4.5" fill="#6b7a99"/>`+pan(60,Array.from(l))+pan(240,Array.from(r))+
+    `<circle cx="150" cy="40" r="9" fill="#ffd36b" stroke="#c99a2e" stroke-width="2.5"/></svg>`}
+function kScales(L){
+  const [A,B,C]=shuffle(['🍎','🍐','🍍','🍉','🍋','🥥']).slice(0,3);
+  if(L==='easy'){const k=rnd(2,4),m=rnd(2,3);
+    return {vi:`Cân thăng bằng: 1 ${B} nặng bằng ${k} ${A}. Hỏi ${m} ${B} nặng bằng bao nhiêu ${A}?`,en:`The scale balances: 1 ${B} weighs the same as ${k} ${A}. How many ${A} weigh the same as ${m} ${B}?`,
+      fig:kScale(B,A.repeat(k)),ans:k*m,explain:`Mỗi ${B} bằng ${k} ${A}, nên ${m} ${B} bằng ${sumStr(Array(m).fill(k))} = <b>${k*m}</b> ${A}.`}}
+  if(L==='mid'){const k1=rnd(2,3),k2=rnd(2,3);
+    return {vi:`1 ${B} nặng bằng ${k1} ${A}, 1 ${C} nặng bằng ${k2} ${B}. Hỏi 1 ${C} nặng bằng bao nhiêu ${A}?`,en:`1 ${B} weighs the same as ${k1} ${A}. 1 ${C} weighs the same as ${k2} ${B}. How many ${A} weigh the same as 1 ${C}?`,
+      fig:`<div class="k-scales">${kScale(B,A.repeat(k1))}${kScale(C,B.repeat(k2))}</div>`,ans:k1*k2,explain:`1 ${C} = ${k2} ${B}, mỗi ${B} = ${k1} ${A}: ${sumStr(Array(k2).fill(k1))} = <b>${k1*k2}</b> ${A}.`}}
+  const k=rnd(2,3),ans=2*k+1;
+  return {vi:`1 ${B} nặng bằng ${k} ${A}. 1 ${C} nặng bằng 1 ${B} và 1 ${A}. Hỏi 1 ${C} và 1 ${B} nặng bằng bao nhiêu ${A}?`,
+    en:`1 ${B} weighs the same as ${k} ${A}. 1 ${C} weighs the same as 1 ${B} and 1 ${A} together. How many ${A} weigh the same as 1 ${C} and 1 ${B}?`,
+    fig:`<div class="k-scales">${kScale(B,A.repeat(k))}${kScale(C,B+A)}</div>`,ans,explain:`1 ${C} = ${k} + 1 = ${k+1} ${A}. Thêm 1 ${B} = ${k} ${A}: ${k+1} + ${k} = <b>${ans}</b> ${A}.`};
+}
+function kSymbols(L){
+  const [X,Y,Z]=shuffle(['🦘','🐨','🐧','🦉','🐢']).slice(0,3);
+  if(L==='easy'){const a=rnd(2,6);return {vi:`Các con vật giống nhau thay cho cùng một số. ${X} là số mấy?`,en:`The same animals stand for the same number. Which number is ${X}?`,
+    big:`${X} + ${X} + ${X} = ${3*a}`,ans:a,explain:`Ba số giống nhau cộng lại được ${3*a}: ${a} + ${a} + ${a} = ${3*a}, vậy ${X} = <b>${a}</b>.`}}
+  const a=rnd(2,9),b=rnd(1,9);
+  if(L==='mid') return {vi:`Các con vật giống nhau thay cho cùng một số. ${Y} là số mấy?`,en:`The same animals stand for the same number. Which number is ${Y}?`,
+    big:`${X} + ${X} = ${2*a}<br>${X} + ${Y} = ${a+b}`,ans:b,explain:`${X} + ${X} = ${2*a} nên ${X} = ${a}. Khi đó ${a} + ${Y} = ${a+b} nên ${Y} = <b>${b}</b>.`};
+  const c=rnd(1,9);
+  return {vi:`Các con vật giống nhau thay cho cùng một số. ${Z} là số mấy?`,en:`The same animals stand for the same number. Which number is ${Z}?`,
+    big:`${X} + ${X} = ${2*a}<br>${X} + ${Y} + ${Y} = ${a+2*b}<br>${Y} + ${Z} = ${b+c}`,ans:c,
+    explain:`${X} = ${2*a} : 2 = ${a}. ${Y} + ${Y} = ${a+2*b} − ${a} = ${2*b} nên ${Y} = ${b}. ${Z} = ${b+c} − ${b} = <b>${c}</b>.`};
+}
+function kLegs(L){
+  if(L==='easy'){const h=rnd(2,5),r=rnd(1,4),ans=2*h+4*r;
+    return {vi:`Trong sân có ${h} con gà và ${r} con thỏ. Hỏi chúng có tất cả bao nhiêu cái chân?`,en:`There are ${h} hens and ${r} ${r>1?'rabbits':'rabbit'} in the yard. How many legs do they have altogether?`,
+      fig:`<div class="ol-big">${'🐔'.repeat(h)} ${'🐰'.repeat(r)}</div>`,ans,explain:`Gà có 2 chân: ${sumStr(Array(h).fill(2))} = ${2*h}. Thỏ có 4 chân: ${sumStr(Array(r).fill(4))} = ${4*r}. Tổng: <b>${ans}</b> chân.`}}
+  if(L==='mid'){const h=rnd(2,6),r=rnd(1,5),Lg=2*h+4*r;
+    return {vi:`Trong sân có ${h} con gà và một số con thỏ. Cả gà và thỏ có ${Lg} cái chân. Hỏi có bao nhiêu con thỏ?`,en:`There are ${h} hens and some rabbits in the yard. Together they have ${Lg} legs. How many rabbits are there?`,
+      ans:r,explain:`${h} con gà có ${2*h} chân. Thỏ có ${Lg} − ${2*h} = ${Lg-2*h} chân, mỗi con 4 chân: <b>${r}</b> con thỏ.`}}
+  const H=rnd(5,10),r=rnd(1,H-1),Lg=2*H+2*r;
+  return {vi:`Trong sân có gà và thỏ, đếm được ${H} cái đầu và ${Lg} cái chân. Hỏi có bao nhiêu con thỏ?`,en:`There are hens and rabbits in the yard. There are ${H} heads and ${Lg} legs. How many rabbits are there?`,
+    ans:r,explain:`Nếu cả ${H} con đều là gà thì có ${2*H} chân. Thừa ra ${Lg} − ${2*H} = ${Lg-2*H} chân, vì mỗi con thỏ có hơn gà 2 chân. Số thỏ: ${Lg-2*H} : 2 = <b>${r}</b> con.`};
+}
+// Trục số; d>0 thì vẽ 2 bước nhảy đầu tiên làm mẫu
+function kNumLine(s,mx,marks,d=0){const X=i=>(18+i*(564/mx)).toFixed(1);let o='',arc='';
+  for(let i=0;i<=mx;i++){const big=i%5===0;o+=`<line x1="${X(i)}" y1="${big?70:73}" x2="${X(i)}" y2="${big?88:85}" stroke="${big?'#4a5578':'#9aa6bd'}" stroke-width="${big?2.5:1.6}"/>`+
+    (big||marks.includes(i)?`<text x="${X(i)}" y="108" fill="#2b3150" font-size="15" font-weight="800" text-anchor="middle">${i}</text>`:'')}
+  for(let k=0;k<2&&d;k++){const a=X(s+k*d),b=X(s+(k+1)*d),m=((+a + +b)/2).toFixed(1);
+    arc+=`<path d="M${a} 70Q${m} ${70-Math.min(60,d*14)} ${b} 70" fill="none" stroke="#ff8a3d" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/><circle cx="${b}" cy="70" r="4" fill="#ff8a3d"/>`}
+  return `<svg viewBox="0 0 600 116" width="600"><rect x="10" y="73" width="580" height="12" rx="6" fill="#ffe7b8"/>${o}${arc}`+
+    `<circle cx="${X(s)}" cy="79" r="6" fill="#ff6b6b"/><text x="${X(s)}" y="62" font-size="30" text-anchor="middle">🦘</text></svg>`}
+function kJump(L){
+  if(L==='hard'){const s=rnd(0,3),a=rnd(4,6),b=rnd(1,3),n=rnd(3,5),ans=s+n*(a-b);
+    return {vi:`Chú chuột túi đứng ở số ${s}. Mỗi lượt chú nhảy tiến ${a} ô rồi nhảy lùi ${b} ô. Sau ${n} lượt, chú đứng ở số nào?`,
+      en:`The kangaroo starts at ${s}. Each turn it jumps ${a} forward and then ${b} back. Where is it after ${n} turns?`,fig:kNumLine(s,Math.max(20,ans+5),[s]),ans,
+      explain:`Mỗi lượt chú tiến được ${a} − ${b} = ${a-b} ô. Sau ${n} lượt: ${s} + ${sumStr(Array(n).fill(a-b))} = <b>${ans}</b>.`}}
+  const d=L==='easy'?rnd(2,3):rnd(3,5),s=rnd(0,d-1),k=rnd(3,6),ans=s+d*k,mx=Math.max(20,ans+6);
+  const others=[];for(let v=s+1;v<=mx;v++)if((v-s)%d)others.push(v);
+  const near=shuffle(others.filter(v=>Math.abs(v-ans)<=d+2)),opts=[ans,...near.slice(0,4)];
+  for(const v of shuffle(others))if(opts.length<5&&!opts.includes(v))opts.push(v);
+  const path=[...Array(k+1)].map((_,i)=>s+d*i);
+  return {vi:`Chú chuột túi bắt đầu ở số ${s} và mỗi lần nhảy ${d} ô về phía trước. Chú sẽ đáp xuống số nào dưới đây?`,
+    en:`The kangaroo starts at ${s} and jumps ${d} steps forward each time. Which number will it land on?`,fig:kNumLine(s,mx,[s],L==='easy'?d:0),ans,choice:true,opts,
+    explain:`Các số chú đáp xuống: ${path.join(', ')}, … Trong các đáp án chỉ có <b>${ans}</b> nằm trong dãy này.`};
+}
+/* ----- Đếm & số ----- */
+// Que diêm: thân gỗ, đầu đỏ; mỗi cạnh chung chỉ vẽ một que
+function kSticksSVG(tri){let o='';const c=40,H=tri?36:40;
+  const stick=([x1,y1],[x2,y2])=>{const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,a=[x1+ux*3,y1+uy*3],b=[x2-ux*4,y2-uy*4];
+    return `<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="#d9a35b" stroke-width="5" stroke-linecap="round"/>`+
+      `<circle cx="${b[0].toFixed(1)}" cy="${b[1].toFixed(1)}" r="4.2" fill="#e5484d"/>`};
+  [1,2,3].forEach((n,f)=>{const ox=12+f*(tri?150:160),top=18,bot=top+H,edges=new Map();
+    const add=(p,q)=>edges.set([p,q].map(v=>v.join(',')).sort().join('|'),[p,q]);
+    for(let i=0;i<n;i++){
+      if(tri){const x0=ox+i*c/2;if(i%2===0){add([x0,bot],[x0+c/2,top]);add([x0+c/2,top],[x0+c,bot]);add([x0,bot],[x0+c,bot])}
+        else{add([x0,top],[x0+c,top]);add([x0+c,top],[x0+c/2,bot]);add([x0+c/2,bot],[x0,top])}}
+      else{const x=ox+i*c;add([x,top],[x+c,top]);add([x,bot],[x+c,bot]);add([x,top],[x,bot]);add([x+c,top],[x+c,bot])}}
+    o+=[...edges.values()].map(e=>stick(...e)).join('')+`<text x="${ox}" y="${bot+28}" fill="#5b6478" font-size="14" font-weight="800">Figure ${n}</text>`});
+  return `<svg viewBox="0 0 480 96" width="500">${o}</svg>`}
+function kSticks(L){
+  const tri=L==='hard'&&Math.random()<.5,n=L==='easy'?4:L==='mid'?rnd(5,6):rnd(7,10),f=k=>tri?2*k+1:3*k+1,ans=f(n);
+  const seq=[...Array(n)].map((_,i)=>f(i+1));
+  return {vi:`Xếp que diêm theo quy luật như hình. Hình ${n} cần bao nhiêu que diêm?`,en:`Matchsticks are used to make the figures below. How many matchsticks are needed for figure ${n}?`,
+    fig:kSticksSVG(tri),ans,near:[ans-1,ans+1,ans+(tri?2:3),ans-(tri?2:3),tri?3*n:4*n],
+    explain:`Hình 1 cần ${f(1)} que, mỗi hình sau thêm ${tri?2:3} que: ${seq.join(', ')} → hình ${n} cần <b>${ans}</b> que.`};
+}
+function kDigitSum(L){
+  const [lo,hi]=L==='easy'?[1,30]:[10,99],s=L==='easy'?rnd(3,8):L==='mid'?rnd(4,9):rnd(10,14);
+  const list=[];for(let v=lo;v<=hi;v++)if(String(v).split('').reduce((a,d)=>a+ +d,0)===s)list.push(v);
+  return {vi:L==='easy'?`Có bao nhiêu số từ ${lo} đến ${hi} có tổng các chữ số bằng ${s}?`:`Có bao nhiêu số có hai chữ số mà tổng hai chữ số bằng ${s}?`,
+    en:L==='easy'?`How many numbers from ${lo} to ${hi} have digits that add up to ${s}?`:`How many 2-digit numbers have digits that add up to ${s}?`,
+    ans:list.length,explain:`Viết lần lượt theo chữ số hàng chục: ${list.join(', ')} → <b>${list.length}</b> số.`};
+}
+function kShare(L){
+  const [A,B,C]=shuffle(OL_NAMES).slice(0,3);
+  if(L==='easy'){const a=rnd(5,12),b=rnd(1,4),c=rnd(1,6),ans=a-b+c;
+    return {vi:`${A} có ${a} cái kẹo. ${A} cho ${B} ${b} cái, rồi được ${C} cho thêm ${c} cái. Hỏi bây giờ ${A} có bao nhiêu cái kẹo?`,
+      en:`${A} has ${a} candies. ${A} gives ${b} ${b>1?'candies':'candy'} to ${B} and then gets ${c} ${c>1?'candies':'candy'} from ${C}. How many candies does ${A} have now?`,ans,
+      explain:`${a} − ${b} = ${a-b}, rồi ${a-b} + ${c} = <b>${ans}</b> cái kẹo.`}}
+  if(L==='mid'){const b=rnd(3,10),d=rnd(1,6),T=2*b+d;
+    return {vi:`${A} và ${B} có tất cả ${T} cái kẹo. ${A} có nhiều hơn ${B} ${d} cái. Hỏi ${B} có bao nhiêu cái kẹo?`,
+      en:`${A} and ${B} have ${T} candies altogether. ${A} has ${d} more ${d>1?'candies':'candy'} than ${B}. How many candies does ${B} have?`,ans:b,near:[b+d,T-b,Math.floor(T/2)],
+      explain:`Bớt phần nhiều hơn của ${A}: ${T} − ${d} = ${2*b}, khi đó hai bạn có bằng nhau. ${B} có ${2*b} : 2 = <b>${b}</b> cái (thử lại: ${b} + ${b+d} = ${T}).`}}
+  const c=rnd(2,8),e=rnd(1,4),f=rnd(1,4),T=3*c+2*e+f;
+  return {vi:`${A}, ${B} và ${C} có tất cả ${T} cái kẹo. ${A} có nhiều hơn ${B} ${f} cái, ${B} có nhiều hơn ${C} ${e} cái. Hỏi ${C} có bao nhiêu cái kẹo?`,
+    en:`${A}, ${B} and ${C} have ${T} candies altogether. ${A} has ${f} more ${f>1?'candies':'candy'} than ${B}, and ${B} has ${e} more ${e>1?'candies':'candy'} than ${C}. How many candies does ${C} have?`,
+    ans:c,explain:`${B} = ${C} + ${e}, ${A} = ${C} + ${e+f}. Bớt các phần nhiều hơn: ${T} − ${e} − ${e+f} = ${3*c}, chia đều 3 phần: ${C} có <b>${c}</b> cái (thử lại: ${c} + ${c+e} + ${c+e+f} = ${T}).`};
+}
+function kCount(L){
+  if(L==='easy'){const a=rnd(3,15),b=a+rnd(5,12),ans=b-a+1;
+    return {vi:`Một câu chuyện bắt đầu ở trang ${a} và kết thúc ở trang ${b}. Câu chuyện dài bao nhiêu trang?`,
+      en:`A story starts on page ${a} and ends on page ${b}. How many pages long is the story?`,ans,near:[ans-1,ans+1],
+      explain:`Đếm cả trang đầu và trang cuối: ${b} − ${a} + 1 = <b>${ans}</b> trang (nếu chỉ lấy ${b} − ${a} = ${b-a} là thiếu mất 1 trang).`}}
+  if(L==='mid'){const a=2*rnd(1,6)+1,b=a+2*rnd(4,9),ans=(b-a)/2+1,list=[];for(let v=a;v<=b;v+=2)list.push(v);
+    return {vi:`Các nhà ở một bên đường được đánh số lẻ: 1, 3, 5, 7, … Hỏi từ nhà số ${a} đến nhà số ${b} (tính cả hai nhà) có bao nhiêu ngôi nhà?`,
+      en:`The houses on one side of a street have odd numbers: 1, 3, 5, 7, … How many houses are there from number ${a} to number ${b}, including both?`,ans,near:[b-a,b-a+1,ans-1,ans+1],
+      explain:`Các số nhà: ${list.join(', ')} → <b>${ans}</b> ngôi nhà.`}}
+  const n=rnd(15,40),ans=9+2*(n-9);
+  return {vi:`Viết liền các số từ 1 đến ${n}. Hỏi phải viết tất cả bao nhiêu chữ số?`,en:`All the numbers from 1 to ${n} are written in a row. How many digits are written altogether?`,
+    ans,near:[n,2*n,ans-1,ans+2],explain:`Từ 1 đến 9: 9 chữ số. Từ 10 đến ${n} có ${n-9} số, mỗi số 2 chữ số: ${2*(n-9)} chữ số. Tổng: 9 + ${2*(n-9)} = <b>${ans}</b>.`};
+}
+
+const KANG_TOPICS={
+  space:{vi:'Hình & không gian',en:'Shapes & Space',gens:[kRotate,kMirror,kMoreCubes,kTriangles,kPath]},
+  logic:{vi:'Logic',en:'Logic',gens:[kOrder,kScales,kSymbols,kLegs,kJump]},
+  count:{vi:'Đếm & số',en:'Counting & Numbers',gens:[kSticks,kDigitSum,kShare,kCount,olGroups]}
+};
+const KANG_PACK={topics:KANG_TOPICS,abc:true,
+  // Thi thử: 3 phần × 8 câu, càng về sau càng khó: 3 điểm (dễ), 4 điểm (vừa), 5 điểm (khó)
+  exam(){const all=Object.entries(KANG_TOPICS).flatMap(([k,t])=>t.gens.map(g=>[k,g]));
+    return [['easy',3],['mid',4],['hard',5]].flatMap(([lv,p])=>shuffle(all).slice(0,8).map(([k,g])=>[k,g,lv,p]))}};
+const KANG={};['space','logic','count','exam'].forEach(k=>KANG[k]=makeOlym(k,KANG_PACK));
+
 /* ================= Wiring ================= */
 function renderLevels(){
   document.querySelectorAll('.levels .lv').forEach(b=>b.classList.toggle('on',b.dataset.level===S.level));
+  try{islandCounts()}catch(e){} // số trò của Đảo Toán đổi theo mức độ (TIMO mô phỏng)
 }
 document.querySelectorAll('.levels .lv').forEach(b=>b.onclick=()=>{S.level=b.dataset.level;save();renderLevels();sfx.tap()});
 
@@ -3142,15 +3631,25 @@ const ISLANDS={
     {id:'read',icon:'📖',name:()=>'Đọc từ chọn hình'},
     {id:'fill',icon:'✍️',name:()=>'Điền chữ thiếu'},
     {id:'sentence',icon:'🧱',name:()=>'Xếp câu'}]},
-  olym:{title:'🏆 Đảo Tư Duy · Toán Olympic',games:[
+  olym:{title:'🏆 TIMO mô phỏng',games:[
     {id:'logic',icon:'🧠',name:()=>'Tư duy logic'},
     {id:'arith',icon:'➗',name:()=>'Tính nhanh'},
     {id:'numth',icon:'🔢',name:()=>'Số học'},
     {id:'geo',icon:'📐',name:()=>'Hình học'},
     {id:'combo',icon:'🎲',name:()=>'Tổ hợp'},
-    {id:'exam',icon:'📝',name:()=>S.level==='baby'||S.level==='easy'?'Thi thử 10 câu':'Thi thử 25 câu'}]}
+    {id:'exam',icon:'📝',name:()=>'Thi thử 25 câu'}]},
+  kang:{title:'🦘 Kangaroo mô phỏng',games:[
+    {id:'space',icon:'🧊',name:()=>'Hình & không gian'},
+    {id:'logic',icon:'⚖️',name:()=>'Logic'},
+    {id:'count',icon:'🔢',name:()=>'Đếm & số'},
+    {id:'exam',icon:'📝',name:()=>'Thi thử 24 câu'}]}
 };
-document.querySelectorAll('.island[data-island]').forEach(b=>{const s=b.querySelector('small');if(s)s.textContent=ISLANDS[b.dataset.island].games.length+' trò chơi'});
+const SUB_ISLANDS=['olym','kang']; // mục con của Đảo Toán
+// TIMO mô phỏng là mục con của Đảo Toán, chỉ hiện ở mức Vừa (6–7 tuổi) và Khó (8+)
+const olymShown=()=>S.level==='mid'||S.level==='hard';
+function islandCounts(){document.querySelectorAll('.island[data-island]').forEach(b=>{const s=b.querySelector('small'),id=b.dataset.island;
+  if(s)s.textContent=ISLANDS[id].games.length+(id==='math'&&olymShown()?ISLANDS.olym.games.length+ISLANDS.kang.games.length:0)+' trò chơi'})}
+islandCounts();
 
 /* ---------- Tranh 3 hòn đảo dễ thương (mỗi đảo một môn) ---------- */
 function islandArt(id){
@@ -3190,18 +3689,6 @@ function islandArt(id){
       <path d="M98 6c-6 0-9 11-9 22 0 11 4 20 5 26h8c1-6 5-15 5-26 0-11-3-22-9-22z" fill="#ff7a7a"/>
       ${T(98,32,'ABC',11,'#3b3550')}<path d="M94 54l-2 7M102 54l2 7" stroke="#fff" stroke-width="1.4"/><rect x="90" y="60" width="16" height="9" rx="2" fill="#a8743f"/></g>
       <g class="isl-float" style="animation-delay:-1.5s"><path d="M158 14h30a6 6 0 0 1 6 6v13a6 6 0 0 1-6 6h-20l-7 7v-7h-3a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z" fill="#fff"/>${T(173,32,'Hi!',13,'#3b82f6')}</g>`;
-  }else if(id==='olym'){
-    top=`<path d="M78 98h44l-4-8H82z" fill="#b97a1d"/><rect x="88" y="80" width="24" height="10" rx="2" fill="#d99a2b"/><rect x="96" y="70" width="8" height="12" fill="#f0b43c"/>
-      <path d="M78 34h44v12c0 15-10 26-22 26S78 61 78 46z" fill="#ffd23f" stroke="#fff" stroke-width="2.5"/>
-      <path d="M78 40h-8c0 12 6 18 12 19M122 40h8c0 12-6 18-12 19" stroke="#ffd23f" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <path d="M100 41l3 6 6.5 1-4.7 4.6 1.1 6.4-5.9-3.1-5.9 3.1 1.1-6.4-4.7-4.6 6.5-1z" fill="#fff6c8"/>
-      <path d="M85 38v10" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>
-      <rect x="46" y="84" width="20" height="14" rx="3" fill="#5aa9ff" stroke="#fff" stroke-width="2"/>${T(56,95,'+',12)}
-      <rect x="134" y="86" width="20" height="14" rx="3" fill="#ff7a7a" stroke="#fff" stroke-width="2"/>${T(144,97,'?',12)}`;
-    behind=`<g class="isl-float"><circle cx="30" cy="34" r="13" fill="#fff6a8" stroke="#fff" stroke-width="2"/><rect x="25" y="46" width="10" height="7" rx="2" fill="#9aa6bd"/>
-      <path d="M26 32q4-6 8 0" stroke="#f5a623" stroke-width="2" fill="none"/></g>
-      <g class="isl-float" style="animation-delay:-2s"><path d="M168 16l3 7 7.5 1-5.5 5 1.5 7.5-6.5-3.7-6.5 3.7 1.5-7.5-5.5-5 7.5-1z" fill="#fff" opacity=".95"/></g>
-      <path d="M146 40l1.6 3.6 3.6 1.6-3.6 1.6-1.6 3.6-1.6-3.6-3.6-1.6 3.6-1.6z" fill="#fff" opacity=".9"/>`;
   }else{
     top=`<rect x="44" y="52" width="6" height="52" rx="3" fill="#7bc96f"/><rect x="54" y="64" width="6" height="40" rx="3" fill="#5fb85a"/>
       <path d="M44 66h6M44 80h6M44 93h6M54 78h6M54 91h6" stroke="#4e9e48" stroke-width="2"/>
@@ -3233,10 +3720,18 @@ function openIsland(id){
     b.onclick=()=>{unlockAudio();startGame(key)};
     list.appendChild(b);
   });
+  if(id==='math'&&olymShown()){ // ô mở các mục con: TIMO mô phỏng, Kangaroo mô phỏng
+    let u=false;try{u=isUnlocked()}catch(e){}
+    [['olym','🏆','TIMO mô phỏng'],['kang','🦘','Kangaroo mô phỏng']].forEach(([sid,ic,nm])=>{
+      const b=el('button','island game-card '+sid,`<span class="big">${ic}</span><b>${nm}</b>`+(u?'':'<span class="vip-tag">👑 Bản đầy đủ</span>'));
+      b.onclick=()=>{unlockAudio();sfx.tap();openIsland(sid)};
+      list.appendChild(b);
+    });
+  }
   show('island');
 }
 document.querySelectorAll('.island').forEach(b=>b.onclick=()=>{unlockAudio();sfx.tap();openIsland(b.dataset.island)});
-$('#btnIslandBack').onclick=()=>show('home');
+$('#btnIslandBack').onclick=()=>SUB_ISLANDS.includes(curIsland)?openIsland('math'):show('home');
 $('#btnHome').onclick=()=>{stopGame();openIsland(curIsland)};
 $('#btnBack').onclick=()=>openIsland(curIsland);
 document.addEventListener('gesturestart',e=>e.preventDefault());
@@ -3290,6 +3785,23 @@ const ART={
     <path d="M3 40 Q-6 34 -2 26 M97 40 Q106 34 102 26" stroke="${c}" stroke-width="4" fill="none"/>`),
   shield:()=>svgArt(`<path d="M50 5 L89 18 Q89 64 50 95 Q11 64 11 18Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="4" stroke-linejoin="round"/><path d="M50 15 L79 25 Q79 60 50 85 Q21 60 21 25Z" fill="#60a5fa"/>${BOLT}`),
   badge:()=>svgArt(`<circle cx="50" cy="50" r="42" fill="#ffd54a" stroke="#e0a800" stroke-width="5"/><circle cx="50" cy="50" r="31" fill="#e63946"/>${BOLT}`),
+  pirateHat:(c,trim)=>svgArt(`<path d="M18 60 Q50 2 82 60 Q66 50 50 52 Q34 50 18 60Z" fill="${c}" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M4 64 Q20 34 40 40 Q50 46 60 40 Q80 34 96 64 Q72 54 50 58 Q28 54 4 64Z" fill="${c}" stroke="#111827" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M6 63 Q28 53 50 57 Q72 53 94 63" stroke="${trim}" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M50 22l4 8.5 9.4 1.2-6.9 6.5 1.8 9.3-8.3-4.6-8.3 4.6 1.8-9.3-6.9-6.5 9.4-1.2z" fill="${trim}" stroke="#fff" stroke-width="1.5"/>`),
+  patch:()=>svgArt(`<path d="M0 32 Q50 18 100 28" stroke="#1f2937" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="68" cy="44" rx="17" ry="14" fill="#1f2937"/><ellipse cx="63" cy="39" rx="5" ry="3" fill="#fff" opacity=".25"/>`),
+  spaceHelmet:()=>svgArt(`<path d="M14 74 Q14 20 50 18 Q86 20 86 74Z" fill="#f4f7ff" stroke="#9fb3cc" stroke-width="4"/>
+    <rect x="9" y="64" width="82" height="15" rx="7.5" fill="#ff7a59" stroke="#d9573a" stroke-width="2"/><circle cx="30" cy="71.5" r="3.5" fill="#ffd54a"/><circle cx="70" cy="71.5" r="3.5" fill="#5ab0ff"/>
+    <line x1="50" y1="18" x2="50" y2="5" stroke="#9fb3cc" stroke-width="4"/><circle cx="50" cy="5" r="5.5" fill="#ff5d6c"/>
+    <path d="M28 44 Q32 30 46 27" stroke="#5ab0ff" stroke-width="6" fill="none" opacity=".55" stroke-linecap="round"/>`),
+  jetpack:()=>svgArt(`<path d="M22 72 Q29 99 36 72Z M64 72 Q71 99 78 72Z" fill="#ffb347"/><path d="M25 72 Q29 88 33 72Z M67 72 Q71 88 75 72Z" fill="#ffe36b"/>
+    <rect x="15" y="12" width="28" height="62" rx="14" fill="#dfe6f2" stroke="#7b8aa3" stroke-width="3"/><rect x="57" y="12" width="28" height="62" rx="14" fill="#dfe6f2" stroke="#7b8aa3" stroke-width="3"/>
+    <rect x="36" y="22" width="28" height="34" rx="7" fill="#ff7a59" stroke="#d9573a" stroke-width="3"/><circle cx="50" cy="39" r="6" fill="#ffd54a"/>
+    <path d="M22 22v30M64 22v30" stroke="#fff" stroke-width="4" opacity=".7" stroke-linecap="round"/>`),
+  planet:()=>svgArt(`<circle cx="50" cy="50" r="42" fill="#2b2f6b" stroke="#ffd54a" stroke-width="5"/><circle cx="50" cy="50" r="18" fill="#ff9f6b"/>
+    <ellipse cx="50" cy="52" rx="32" ry="9" fill="none" stroke="#ffd29a" stroke-width="5" transform="rotate(-18 50 52)"/>
+    <circle cx="25" cy="27" r="2.5" fill="#fff"/><circle cx="74" cy="72" r="2" fill="#fff"/><circle cx="72" cy="26" r="1.8" fill="#fff"/>`),
   helmet:()=>svgArt(`<path d="M8 34 L-2 20 L4 48Z M92 34 L102 20 L96 48Z" fill="#eef4ff" stroke="#9fb3cc" stroke-width="2"/><path d="M14 72 Q14 16 50 14 Q86 16 86 72 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="4"/>
     <rect x="9" y="64" width="82" height="15" rx="7.5" fill="#1e3a8a"/><path d="M32 28 Q40 20 52 20" stroke="#fff" stroke-width="5" fill="none" opacity=".4" stroke-linecap="round"/><g transform="translate(6 -2) scale(.9)">${BOLT}</g>`)
 };
@@ -3328,8 +3840,33 @@ const SHOP={
        {id:'he_robot',slot:'pet',e:'🤖',p:30,n:'Rô-bốt'},
        {id:'bg_city',slot:'bg',e:'🌃',p:40,n:'Thành phố siêu nhân'},
        {id:'he_maskb',slot:'acc',pos:'eyes',svg:ART.mask('#111827','#000'),p:45,n:'Mặt nạ bóng đêm',vip:1},
-       {id:'he_eagle',slot:'pet',e:'🦅',p:50,n:'Đại bàng',vip:1}]
+       {id:'he_eagle',slot:'pet',e:'🦅',p:50,n:'Đại bàng',vip:1}],
+  pirate:[{id:'pi_hat',slot:'hat',svg:ART.pirateHat('#2b2f45','#ffd54a'),p:25,n:'Mũ thuyền trưởng'},
+       {id:'pi_patch',slot:'acc',pos:'eyes',svg:ART.patch(),p:12,n:'Bịt mắt hải tặc'},
+       {id:'pi_cape',slot:'back',pos:'back',svg:ART.cape('#8b1e2f','#d9485f','#ffd54a'),p:20,n:'Áo choàng hải tặc'},
+       {id:'pi_scope',slot:'acc',pos:'hand',e:'🔭',p:18,n:'Ống nhòm'},
+       {id:'pi_map',slot:'acc',pos:'hand',e:'🗺️',p:15,n:'Bản đồ kho báu'},
+       {id:'pi_parrot',slot:'pet',e:'🦜',p:30,n:'Vẹt xanh'},
+       {id:'bg_treasure',slot:'bg',e:'🏴‍☠️',p:40,n:'Đảo kho báu'},
+       {id:'pi_captain',slot:'hat',svg:ART.pirateHat('#7a1f3d','#fff3b0'),p:45,n:'Mũ đô đốc',vip:1},
+       {id:'pi_octo',slot:'pet',e:'🐙',p:50,n:'Bạch tuộc',vip:1}],
+  astro:[{id:'as_helmet',slot:'hat',svg:ART.spaceHelmet(),p:30,n:'Mũ phi hành gia'},
+       {id:'as_jet',slot:'back',pos:'back',svg:ART.jetpack(),p:35,n:'Ba lô phản lực'},
+       {id:'as_badge',slot:'acc',pos:'neck',svg:ART.planet(),p:18,n:'Huy hiệu hành tinh'},
+       {id:'as_rocket',slot:'acc',pos:'sky',e:'🚀',p:25,n:'Tên lửa'},
+       {id:'as_alien',slot:'pet',e:'👽',p:30,n:'Bạn ngoài hành tinh'},
+       {id:'bg_moon',slot:'bg',e:'🌕',p:40,n:'Mặt trăng'},
+       {id:'as_ufo',slot:'pet',e:'🛸',p:50,n:'Đĩa bay',vip:1},
+       {id:'as_comet',slot:'acc',pos:'sky',e:'☄️',p:45,n:'Sao chổi',vip:1}]
 };
+// Thêm món cho các mục cơ bản
+SHOP.hat.splice(2,0,{id:'h_sunflower',e:'🌻',p:6,n:'Hoa hướng dương'},{id:'h_mush',e:'🍄',p:10,n:'Mũ nấm'});
+SHOP.hat.push({id:'h_gem',e:'💎',p:50,n:'Kim cương',vip:1});
+SHOP.pet.splice(1,0,{id:'p_ladybug',e:'🐞',p:10,n:'Bọ rùa'},{id:'p_bunny',e:'🐰',p:15,n:'Thỏ con'});
+SHOP.pet.splice(8,0,{id:'p_panda',e:'🐼',p:25,n:'Gấu trúc'},{id:'p_koala',e:'🐨',p:25,n:'Gấu koala'});
+SHOP.pet.push({id:'p_peacock',e:'🦚',p:55,n:'Chim công',vip:1});
+SHOP.acc.splice(1,0,{id:'a_lolly',e:'🍭',p:10,n:'Kẹo mút',pos:'hand'},{id:'a_lei',e:'🌼',p:14,n:'Vòng hoa',pos:'neck'});
+SHOP.acc.splice(7,0,{id:'a_umbrella',e:'🌂',p:20,n:'Ô xinh',pos:'hand'},{id:'a_bear',e:'🧸',p:24,n:'Gấu bông',pos:'hand'});
 const slotOf=(it,tab)=>it.slot||tab;
 const ITEM=Object.fromEntries(Object.values(SHOP).flat().map(i=>[i.id,i]));
 const vipLocked=it=>it.vip&&!isUnlocked();
@@ -3345,7 +3882,7 @@ function charHTML(kid,size,live){
 /* ---------- Cảnh nền: vẽ bằng SVG, có mây trôi, sóng vỗ, sao lấp lánh… ---------- */
 const BG_COLORS={bg_sky:['#bfe6ff','#fff6d6'],bg_forest:['#c4efc0','#fdf7d2'],bg_sunset:['#ffd1a8','#ffb8d0'],bg_candy:['#ffd6ec','#e3d9ff'],
   bg_space:['#1d2152','#4b3b8f'],bg_ocean:['#2aa7d8','#0b5f93'],bg_rainbow:['#ffd0d0','#cfe8ff'],bg_snow:['#cfe9ff','#f4fbff'],bg_garden:['#aee3ff','#f3ffe0'],
-  bg_castle:['#ffd6ef','#efe2ff'],bg_city:['#1b2a5c','#5b3f9a']};
+  bg_castle:['#ffd6ef','#efe2ff'],bg_city:['#1b2a5c','#5b3f9a'],bg_treasure:['#9fe0ff','#ffe9b8'],bg_moon:['#141838','#3a2f78']};
 function seeded(s){return ()=>{s=(s*16807)%2147483647;return (s-1)/2147483646}}
 const SCN={
   cloud(x,y,s,f='#fff',o=.95){return `<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}"><ellipse cy="22" rx="86" ry="26" fill="${f}"/><circle cx="-34" cy="6" r="32" fill="${f}"/><circle cx="12" cy="-8" r="44" fill="${f}"/><circle cx="52" cy="12" r="28" fill="${f}"/></g>`},
@@ -3454,6 +3991,32 @@ SCENES.bg_city=function(){
     x+=w+6}
   return s+b+`<rect y="770" width="1200" height="40" fill="#1c1f4a"/>`;
 };
+SCENES.bg_treasure=function(){ // Đảo kho báu: thuyền hải tặc trôi, rương vàng lấp lánh
+  let s=SCN.sun(980,90,40)+SCN.drift(120,.9,110,30)+SCN.drift(230,.6,140,90);
+  s+=`<g class="sc-drift" style="--d:65s;--o:-12s"><path d="M0 260 q14 -14 28 0 q14 -14 28 0" stroke="#4b5368" stroke-width="4" fill="none"/></g>`;
+  s+=`<rect y="560" width="1200" height="260" fill="#3fb3e3"/>`+SCN.wave(565,10,'#7fd6f5',11);
+  const ship=`<g class="sc-float" style="--d:3.5s"><path d="M-110 0 H110 L82 52 H-82Z" fill="#8a5a2b" stroke="#5e3b17" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M-100 14 H100" stroke="#ffd54a" stroke-width="5"/><circle cx="-50" cy="30" r="7" fill="#5e3b17"/><circle cx="0" cy="30" r="7" fill="#5e3b17"/><circle cx="50" cy="30" r="7" fill="#5e3b17"/>
+    <rect x="-5" y="-190" width="10" height="190" fill="#6b4422"/><path d="M-80 -30 Q-10 -90 -80 -170Z" fill="#fff" stroke="#e5d9c3" stroke-width="3"/><path d="M5 -40 Q90 -100 5 -170Z" fill="#fff" stroke="#e5d9c3" stroke-width="3"/>
+    <path class="sc-sway" style="--d:1.6s" d="M5 -190 h44 l-10 13 l10 13 h-44z" fill="#2b2f45"/><circle cx="25" cy="-177" r="5" fill="#fff"/></g>`;
+  s+=`<g class="sc-drift" style="--d:90s;--o:-40s"><g transform="translate(0 560) scale(.8)">${ship}</g></g>`;
+  s+=SCN.wave(610,9,'#2aa3d6',8);
+  s+=`<ellipse cx="820" cy="720" rx="330" ry="70" fill="#ffd98f"/><ellipse cx="820" cy="705" rx="290" ry="48" fill="#ffe9bb"/>`+SCN.palm(1000,700,.95)+SCN.palm(680,705,.7);
+  s+=`<g transform="translate(830 690)"><rect x="-50" y="-34" width="100" height="44" rx="6" fill="#a8622a" stroke="#6b3a12" stroke-width="4"/>
+    <path d="M-50 -34 Q0 -84 50 -34Z" fill="#c07436" stroke="#6b3a12" stroke-width="4"/><rect x="-8" y="-42" width="16" height="20" rx="3" fill="#ffd54a" stroke="#c98a00" stroke-width="2"/>
+    <circle cx="-34" cy="-38" r="8" fill="#ffd54a" stroke="#c98a00" stroke-width="2"/><circle cx="34" cy="-40" r="8" fill="#ffd54a" stroke="#c98a00" stroke-width="2"/></g>`;
+  const r=seeded(17);for(let i=0;i<8;i++) s+=SCN.emoji(770+r()*120,610+r()*40,16+r()*10,'✨','sc-tw',`--d:${1.2+r()*1.5}s;--o:-${r()*2}s`);
+  return s+SCN.wave(750,9,'#1e90c8',5,.9)+SCN.emoji(600,770,40,'🦀')+SCN.emoji(1100,760,36,'🐚')};
+SCENES.bg_moon=function(){ // Mặt trăng: Trái Đất, sao lấp lánh, phi hành gia lơ lửng
+  let s='';const r=seeded(41);
+  for(let i=0;i<110;i++) s+=`<circle class="sc-tw" style="--d:${1.5+r()*3}s;--o:-${r()*3}s" cx="${r()*1200}" cy="${r()*600}" r="${.8+r()*2}" fill="#fff"/>`;
+  s+=`<g transform="translate(250 170)"><circle r="78" fill="#3b82f6"/><path d="M-40 -50 q30 -10 40 14 q-6 26 -36 20 q-20 -8 -4 -34z M20 10 q34 -4 40 22 q-20 30 -44 10z M-60 20 q16 4 14 24 q-14 6 -22 -8z" fill="#4ade80"/>
+    <circle r="78" fill="none" stroke="#bfe1ff" stroke-width="6" opacity=".5"/><ellipse cx="-30" cy="-34" rx="22" ry="12" fill="#fff" opacity=".35"/></g>`;
+  s+=`<g class="sc-drift" style="--d:40s;--o:-5s"><line x1="0" y1="110" x2="-110" y2="60" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/></g>`;
+  s+=`<path d="M0 640 Q150 600 300 630 T600 620 T900 640 T1200 615 V820 H0Z" fill="#9aa0b8"/><path d="M0 700 Q200 670 420 700 T820 690 T1200 700 V820 H0Z" fill="#bfc4d6"/>`;
+  [[180,730,46],[520,760,30],[760,720,56],[1040,750,36],[380,690,20],[950,680,18]].forEach(([x,y,w])=>s+=`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w*.3}" fill="#8e94ad"/><ellipse cx="${x}" cy="${y-3}" rx="${w*.8}" ry="${w*.2}" fill="#a7adc3"/>`);
+  s+=`<g transform="translate(640 650)"><line x1="0" y1="0" x2="0" y2="-120" stroke="#e5e7eb" stroke-width="6"/><path class="sc-sway" style="--d:3s" d="M0 -120 h70 v44 h-70z" fill="#ff5d6c"/><path d="M14 -110 l4 9 10 1-7.5 7 2 10-8.5-5-8.5 5 2-10-7.5-7 10-1z" fill="#ffd54a"/></g>`;
+  return s+`<g class="sc-float" style="--d:4s">${SCN.emoji(930,420,80,'🧑‍🚀')}</g>`+`<g class="sc-drift" style="--d:55s;--o:-30s">${SCN.emoji(0,300,52,'🚀')}</g>`+SCN.emoji(1080,560,46,'🛰️','sc-float','--d:5s')};
 function sceneSVG(id){const f=SCENES[id]||SCENES.bg_sky;return `<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">${f()}</svg>`}
 let sceneNow='';
 function applyTheme(){
@@ -3784,7 +4347,297 @@ $('#unlockCode').onkeydown=e=>{if(e.key==='Enter')tryUnlock()};
 document.querySelectorAll('.parent-tabs button').forEach(x=>x.onclick=()=>{ptab=x.dataset.ptab;renderParent()});
 $('#btnParent').onclick=()=>parentGate(openParent);
 
+/* ================= Thách đấu =================
+   Miễn phí. Hai cách:
+   - Thi cùng máy: chia đôi màn hình, nửa trên quay ngược cho bạn ngồi đối diện; ai bấm đúng trước được 1 điểm.
+   - Gửi lời thách đấu: bé làm 10 câu, app tạo link. Link chỉ chứa môn, độ khó, mã đề (số ngẫu nhiên),
+     điểm, thời gian và tên gọi bé tự đặt. Mọi thứ nằm sau dấu # nên không gửi lên máy chủ nào.
+     Cùng mã đề thì sinh ra đúng 10 câu giống nhau trên máy bạn kia. */
+const DUEL_TOPICS={math:['🔢','Toán'],eng:['🔤','Tiếng Anh'],viet:['📖','Tiếng Việt'],mix:['🎲','Trộn cả ba']};
+const DUEL_N=10;
+const DUEL={topic:'math',level:null};
+function seededRng(a){return ()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function duelQs(topic,level,seed){
+  const r=seededRng(seed), ri=(a,b)=>a+Math.floor(r()*(b-a+1)), rp=a=>a[Math.floor(r()*a.length)];
+  const rs=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const nOpt=level==='baby'?3:4;
+  const pack=(key,html,say,right,pool,same=(x,y)=>x===y)=>{ // pool: các đáp án nhiễu có thể dùng
+    const opts=[right];
+    for(const x of rs(pool)){if(opts.length>=nOpt)break;if(!opts.some(o=>same(o,x)))opts.push(x)}
+    const o=rs(opts);return {key,html,say,opts:o,ans:o.indexOf(right)};
+  };
+  const nums=(ans,lo,hi)=>{const p=[];for(let d=-4;d<=4;d++){const v=ans+d;if(d&&v>=lo&&v<=hi)p.push(v)}
+    for(let v=lo;p.length<nOpt+2&&v<=hi;v++)if(v!==ans&&!p.includes(v))p.push(v);return p};
+  const math=()=>{
+    if(level==='baby'){const [e,name]=rp(COUNT_THINGS),k=ri(1,5);
+      return pack('c'+e+k,`<span class="emo">${e.repeat(k)}</span><small>Có mấy ${name}?</small>`,[{text:`Có mấy ${name}?`,lang:'vi'}],k,nums(k,1,6))}
+    let a,b,op,ans;const x=r();
+    if(level==='easy'){if(x<.6){a=ri(1,5);b=ri(1,5);op='+'}else{a=ri(3,9);b=ri(1,a-1);op='−'}}
+    else if(level==='mid'){if(x<.55){a=ri(3,15);b=ri(2,20-a);op='+'}else{a=ri(8,20);b=ri(2,a-1);op='−'}}
+    else{if(x<.3){a=ri(15,70);b=ri(8,99-a);op='+'}else if(x<.55){a=ri(30,99);b=ri(8,a-5);op='−'}
+      else if(x<.8){a=ri(2,9);b=ri(2,9);op='×'}else{b=ri(2,9);ans=ri(2,9);a=b*ans;op='÷'}}
+    ans={'+':a+b,'−':a-b,'×':a*b,'÷':a/b}[op];
+    return pack(a+op+b,`${a} ${op} ${b} = ?`,[{text:`${a} ${OPWORD[op]} ${b} bằng mấy?`,lang:'vi'}],ans,nums(ans,0,ans+9));
+  };
+  const eng=()=>{
+    const list={baby:EN_BABY,easy:EN_EASY,mid:[...EN_EASY,...EN_MORE],hard:EN_MORE}[level];
+    const w=rp(list),pool=list.filter(x=>x!==w&&x[1]!==w[1]);
+    if((level==='mid'||level==='hard')&&r()<.5){ // nhìn hình, chọn chữ
+      const p=pack('w'+w[0],`<span class="emo">${w[1]}</span><small>What is this?</small>`,[{text:'What is this?',lang:'en'}],w[0],pool.map(x=>x[0]));
+      p.small=true;return p}
+    return pack('e'+w[0],`${w[0]}`,[{text:w[0],lang:'en'}],w[1],pool.map(x=>x[1]));
+  };
+  const viet=()=>{
+    const list={baby:VI_BABY,easy:READ_WORDS.one,mid:[...READ_WORDS.one,...READ_WORDS.two],hard:READ_WORDS.two}[level];
+    const w=rp(list),pool=list.filter(x=>x[1]!==w[1]).map(x=>x[1]);
+    // Bé 3 tuổi và mức Dễ: máy đọc từ cho bé nghe; mức Vừa/Khó bé tự đọc
+    return pack('v'+w[0],w[0],(level==='baby'||level==='easy')?[{text:w[0],lang:'vi'}]:[],w[1],pool);
+  };
+  const G={math,eng,viet},out=[],used=new Set();
+  for(let i=0;i<DUEL_N;i++){
+    const t=topic==='mix'?['math','eng','viet'][i%3]:topic;
+    let q;for(let k=0;k<25;k++){q=G[t]();if(!used.has(q.key))break}
+    used.add(q.key);q.t=t;out.push(q);
+  }
+  return out;
+}
+const fmtSec=ms=>{const s=Math.round(ms/1000);return s<60?s+' giây':Math.floor(s/60)+' phút '+(s%60)+' giây'};
+const lvName=l=>(LEVELS.find(x=>x[0]===l)||['',''])[1];
+function duelOptHTML(q,v){return q.small?`<span style="font-size:.75em">${esc(v)}</span>`:esc(v)}
+
+/* ---------- Menu ---------- */
+function openDuel(){
+  DUEL.level=DUEL.level||S.level;
+  $('.duel-topics').innerHTML=Object.entries(DUEL_TOPICS).map(([k,[e,n]])=>`<button data-t="${k}" class="${k===DUEL.topic?'on':''}"><span>${e}</span>${n}</button>`).join('');
+  $('.duel-topics').querySelectorAll('button').forEach(b=>b.onclick=()=>{sfx.tap();DUEL.topic=b.dataset.t;openDuel()});
+  $('.duel-levels').innerHTML=LEVELS.map(([k,n])=>`<button class="lv ${k===DUEL.level?'on':''}" data-l="${k}">${n}</button>`).join('');
+  $('.duel-levels').querySelectorAll('button').forEach(b=>b.onclick=()=>{sfx.tap();DUEL.level=b.dataset.l;openDuel()});
+  show('duel');
+}
+$('#btnDuel').onclick=()=>{unlockAudio();sfx.tap();DUEL.level=S.level;openDuel()};
+$('#btnDuelLocal').onclick=()=>{
+  if(limitLeft()<=0) return showTimeUp();
+  sfx.tap();
+  $('.dp-me').textContent=S.name;
+  const list=$('.dp-list');list.innerHTML='';
+  const opp=[...DB.kids.filter(k=>k.id!==S.id).map(k=>({name:k.name,avatar:k.avatar,kid:k.id})),{name:'Bạn',avatar:'🐻'}];
+  opp.forEach(o=>{const b=el('button','',`${o.avatar} ${esc(o.name)}`);b.onclick=()=>{$('#duelPick').hidden=true;duelLocalStart(o)};list.appendChild(b)});
+  $('#duelPick').hidden=false;
+};
+$('#dpCancel').onclick=()=>$('#duelPick').hidden=true;
+$('#btnDuelLink').onclick=()=>{if(limitLeft()<=0)return showTimeUp();sfx.tap();duelSoloStart({t:DUEL.topic,l:DUEL.level,s:(Math.random()*2**31)>>>0})};
+
+/* ---------- Thi cùng máy ---------- */
+let D2=null;
+function duelLocalStart(opp){
+  const seed=(Math.random()*2**31)>>>0;
+  D2={qs:duelQs(DUEL.topic,DUEL.level,seed),i:0,p:[{name:S.name,avatar:S.avatar,kid:S.id,sc:0},{...opp,sc:0}],
+      topic:DUEL.topic,level:DUEL.level,t0:Date.now()};
+  show('duel2');
+  speak(`${S.name} thách đấu ${opp.name}! Ai bấm đúng trước được một điểm.`).then(()=>{if(D2&&D2.i===0&&!D2.q)duel2Q()});
+  setTimeout(()=>{if(D2&&!D2.q)duel2Q()},3500);
+  duel2Head();
+}
+function duel2Head(){
+  document.querySelectorAll('#duel2 .dh').forEach(h=>{const p=D2.p[+h.dataset.p];
+    h.querySelector('.dh-who').textContent=p.avatar+' '+p.name;h.querySelector('.dh-score').textContent='⭐ '+p.sc});
+  $('#duel2 .dprog').textContent=Math.min(D2.i+1,DUEL_N)+' / '+DUEL_N;
+}
+function duel2Q(){
+  if(!D2) return;
+  if(D2.i>=DUEL_N) return duel2End();
+  const q=D2.q=D2.qs[D2.i];D2.out=[false,false];D2.done=false;
+  duel2Head();
+  document.querySelectorAll('#duel2 .dh').forEach(h=>{
+    const p=+h.dataset.p;h.classList.remove('win');
+    h.querySelector('.dh-q').innerHTML=q.html;
+    const box=h.querySelector('.dh-opts');box.className='dh-opts';box.innerHTML='';
+    q.opts.forEach((v,idx)=>{const b=el('button','ans',duelOptHTML(q,v));b.dataset.i=idx;b.onclick=()=>duel2Tap(p,idx,b);box.appendChild(b)});
+  });
+  if(q.say.length) speakSeq(q.say);
+}
+function duel2Tap(p,idx,b){
+  if(!D2||D2.done||D2.out[p]) return;
+  const half=document.querySelector(`#duel2 .dh[data-p="${p}"]`);
+  const mark=()=>document.querySelectorAll('#duel2 .dh-opts').forEach(box=>box.querySelectorAll('.ans').forEach(x=>x.classList.toggle('right',+x.dataset.i===D2.q.ans)));
+  if(idx===D2.q.ans){
+    D2.done=true;D2.p[p].sc++;sfx.ok();mark();half.classList.add('win');
+    const sc=half.querySelector('.dh-score');sc.classList.remove('pop');void sc.offsetWidth;sc.classList.add('pop');
+  }else{
+    D2.out[p]=true;sfx.bad();b.classList.add('no');shakeEl(b);half.querySelector('.dh-opts').classList.add('out');
+    if(!D2.out[1-p]) return;
+    D2.done=true;mark();
+  }
+  duel2Head();D2.i++;
+  setTimeout(duel2Q,1400);
+}
+function duel2End(){
+  const d=D2;D2=null;if(HAS_TTS)speechSynthesis.cancel();
+  // Sao: mỗi câu đúng 1 sao cho bé có hồ sơ trên máy (khách không có sao)
+  d.p.forEach(p=>{const k=p.kid&&DB.kids.find(x=>x.id===p.kid);if(k){k.stars+=p.sc;k.total+=p.sc}});save();updateStars();
+  const [a,b]=d.p,w=a.sc===b.sc?-1:a.sc>b.sc?0:1;
+  const box=(p,i)=>`<div class="${w===i?'won':''}">${w===i?'🏆 ':''}${p.avatar} ${esc(p.name)}<b>${p.sc}</b><small>câu đúng</small></div>`;
+  $('.duel-card').innerHTML=`<div class="big">${w<0?'🤝':'🏆'}</div>
+    <h2>${w<0?'Hoà rồi! Cả hai đều giỏi!':esc(d.p[w].name)+' thắng!'}</h2>
+    <div class="duel-vs">${box(a,0)}${box(b,1)}</div>
+    <p>Mỗi câu đúng được 1 ⭐ cho bé có hồ sơ trên máy.</p>
+    <div class="r-actions"><button class="btn primary" id="deAgain">🔁 Thi lại</button><button class="btn" id="deMenu">⚔️ Thách đấu</button></div>`;
+  $('#deAgain').onclick=()=>{DUEL.topic=d.topic;DUEL.level=d.level;duelLocalStart({name:b.name,avatar:b.avatar,kid:b.kid})};
+  $('#deMenu').onclick=openDuel;
+  show('duelEnd');sfx.win();confetti();
+  speak(w<0?'Hoà rồi! Cả hai bạn đều giỏi lắm!':`Hoan hô ${d.p[w].name}! ${d.p[w].name} thắng rồi!`);
+}
+$('#duel2Quit').onclick=()=>{D2=null;if(HAS_TTS)speechSynthesis.cancel();openDuel()};
+$('#duel2Say').onclick=()=>{if(D2&&D2.q&&D2.q.say.length)speakSeq(D2.q.say)};
+
+/* ---------- Làm 10 câu một mình (tạo hoặc nhận lời thách đấu) ---------- */
+let D1=null,d1Timer=0;
+function duelSoloStart(ch){ // ch={t,l,s, n,a,c,ms (của người thách, nếu có)}
+  D1={ch,qs:duelQs(ch.t,ch.l,ch.s),i:0,ok:0,ms:0};
+  $('#duel1 .d1-vs').innerHTML=ch.n?`Thách đấu của ${esc(ch.a)} <b>${esc(ch.n)}</b>: đúng ${ch.c}/${DUEL_N} câu trong ${fmtSec(ch.ms)} · ${DUEL_TOPICS[ch.t][0]} ${DUEL_TOPICS[ch.t][1]} · ${lvName(ch.l)}`
+    :`${DUEL_TOPICS[ch.t][0]} ${DUEL_TOPICS[ch.t][1]} · ${lvName(ch.l)} · Làm nhanh và đúng nhé!`;
+  show('duel1');
+  clearInterval(d1Timer);d1Timer=setInterval(d1Clock,250);
+  duel1Q();
+}
+function d1Clock(){if(!D1)return clearInterval(d1Timer);
+  const ms=D1.ms+(D1.start&&!D1.lock?Date.now()-D1.start:0);
+  $('#duel1 .d1-time').textContent='⏱ '+Math.floor(ms/1000)+'s';$('#duel1 .d1-prog').textContent='Câu '+Math.min(D1.i+1,DUEL_N)+'/'+DUEL_N+' · ✅ '+D1.ok}
+function duel1Q(){
+  if(!D1) return;
+  if(D1.i>=DUEL_N) return duel1End();
+  const q=D1.q=D1.qs[D1.i];D1.lock=false;
+  $('#duel1 .dh-q').innerHTML=q.html;
+  const box=$('#duel1 .dh-opts');box.innerHTML='';box.className='dh-opts';
+  q.opts.forEach((v,idx)=>{const b=el('button','ans',duelOptHTML(q,v));b.onclick=()=>duel1Tap(idx,b);box.appendChild(b)});
+  D1.start=Date.now();d1Clock();
+  if(q.say.length) speakSeq(q.say);
+}
+function duel1Tap(idx,b){
+  if(!D1||D1.lock) return;
+  D1.lock=true;D1.ms+=Date.now()-D1.start; // chỉ tính thời gian suy nghĩ, không tính lúc chuyển câu
+  const box=$('#duel1 .dh-opts');
+  box.querySelectorAll('.ans').forEach((x,i)=>{if(i===D1.q.ans)x.classList.add('right')});
+  if(idx===D1.q.ans){D1.ok++;sfx.ok();praise(pick(PRAISE))}else{sfx.bad();b.classList.add('no');shakeEl(b);box.classList.add('out')}
+  D1.i++;d1Clock();
+  setTimeout(duel1Q,idx===D1.q.ans?800:1400);
+}
+$('#duel1Quit').onclick=()=>{D1=null;clearInterval(d1Timer);if(HAS_TTS)speechSynthesis.cancel();openDuel()};
+$('#duel1Say').onclick=()=>{if(D1&&D1.q&&D1.q.say.length)speakSeq(D1.q.say)};
+
+// So hai lượt: nhiều câu đúng hơn thắng; bằng nhau thì ai nhanh hơn thắng
+const duelWinner=(c1,ms1,c2,ms2)=>c1!==c2?(c1>c2?0:1):Math.abs(ms1-ms2)<1000?-1:(ms1<ms2?0:1);
+function duelLink(o){
+  const j=JSON.stringify(o),b=btoa(unescape(encodeURIComponent(j))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return location.origin+location.pathname+'#thach='+b;
+}
+function duelParse(h){
+  const m=/#thach=([A-Za-z0-9_-]+)/.exec(h||'');if(!m) return null;
+  try{
+    let b=m[1].replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';
+    const o=JSON.parse(decodeURIComponent(escape(atob(b))));
+    const okP=(n,a,c,ms)=>typeof n==='string'&&n.length<=16&&typeof a==='string'&&a.length<=12&&Number.isInteger(c)&&c>=0&&c<=DUEL_N&&typeof ms==='number'&&ms>=0&&ms<36e5;
+    if(!DUEL_TOPICS[o.t]||!LEVELS.some(x=>x[0]===o.l)||!Number.isInteger(o.s)||!okP(o.n,o.a,o.c,o.ms)) return null;
+    if(o.r&&!okP(o.r.n,o.r.a,o.r.c,o.r.ms)) delete o.r;
+    return o;
+  }catch(e){return null}
+}
+async function duelShare(url,text){
+  sfx.tap();
+  if(navigator.share){
+    try{await navigator.share({title:'Đảo Học Vui · Thách đấu',text,url});return}
+    catch(e){if(e&&e.name==='AbortError')return}
+  }
+  const t=text+'\n'+url,ok=()=>praiseBox('📋 Đã chép lời thách đấu. Dán vào Zalo hoặc Messenger để gửi cho bạn nhé!');
+  const old=()=>{const a=el('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();
+    try{document.execCommand('copy');ok()}catch(e){prompt('Chép link này để gửi:',url)}a.remove()};
+  if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).then(ok,old); else old();
+}
+const nameBox=()=>`<label class="duel-name">Tên gọi khi gửi: <input id="deName" maxlength="12" value="${esc(S.name)}"></label>`;
+const getName=()=>(($('#deName')&&$('#deName').value)||S.name||'Bé').trim().slice(0,12)||'Bé';
+function duel1End(){
+  const d=D1;D1=null;clearInterval(d1Timer);if(HAS_TTS)speechSynthesis.cancel();
+  addStars(d.ok);
+  const ch=d.ch,me={c:d.ok,ms:Math.round(d.ms)};
+  const subj=`${DUEL_TOPICS[ch.t][0]} ${DUEL_TOPICS[ch.t][1]} · ${lvName(ch.l)}`;
+  const card=$('.duel-card');
+  if(!ch.n){ // bé tự tạo lời thách đấu
+    card.innerHTML=`<div class="big">📤</div><h2>Con đúng ${me.c}/${DUEL_N} câu!</h2>
+      <p>Trong ${fmtSec(me.ms)} · ${subj}</p><p>Con nhận được ${me.c} ⭐. Gửi lời thách đấu để bạn làm đúng 10 câu này nhé!</p>
+      ${nameBox()}
+      <div class="r-actions"><button class="btn primary" id="deSend">📤 Gửi lời thách đấu</button><button class="btn" id="deAgain">🔁 Làm lại</button><button class="btn" id="deMenu">⚔️ Thách đấu</button></div>
+      <p class="empty">Link chỉ có đề, điểm và tên gọi ở trên. Bố mẹ gửi link qua Zalo, Messenger hoặc tin nhắn.</p>`;
+    $('#deSend').onclick=()=>{const n=getName();
+      duelShare(duelLink({v:1,t:ch.t,l:ch.l,s:ch.s,n,a:S.avatar,c:me.c,ms:me.ms}),`⚔️ ${n} thách bạn: ${subj}, đúng ${me.c}/${DUEL_N} câu trong ${fmtSec(me.ms)}. Bạn có làm được hơn không?`)};
+    $('#deAgain').onclick=()=>duelSoloStart({t:ch.t,l:ch.l,s:(Math.random()*2**31)>>>0});
+    speak(`Con đúng ${me.c} câu! Gửi lời thách đấu cho bạn nhé.`);
+  }else{ // bé vừa nhận lời thách đấu
+    const w=duelWinner(me.c,me.ms,ch.c,ch.ms);
+    card.innerHTML=duelVsHTML({n:'Con',a:S.avatar,...me},{n:ch.n,a:ch.a,c:ch.c,ms:ch.ms},w,subj)+
+      `<p>Con nhận được ${me.c} ⭐. Gửi kết quả cho ${esc(ch.n)} biết nhé!</p>${nameBox()}
+      <div class="r-actions"><button class="btn primary" id="deSend">📤 Báo kết quả</button><button class="btn" id="deMenu">⚔️ Thách đấu lại</button></div>`;
+    $('#deSend').onclick=()=>{const n=getName();
+      duelShare(duelLink({v:1,t:ch.t,l:ch.l,s:ch.s,n:ch.n,a:ch.a,c:ch.c,ms:ch.ms,r:{n,a:S.avatar,c:me.c,ms:me.ms}}),
+        `⚔️ ${n} đã nhận lời thách đấu của ${ch.n}: đúng ${me.c}/${DUEL_N} câu trong ${fmtSec(me.ms)}. Bấm để xem ai thắng!`)};
+    speak(w<0?'Hoà rồi! Hai bạn giỏi như nhau!':w===0?'Hoan hô! Con thắng rồi!':`${ch.n} thắng lần này. Con cố lên nhé!`);
+  }
+  $('#deMenu').onclick=()=>{DUEL.topic=ch.t;DUEL.level=ch.l;openDuel()};
+  show('duelEnd');sfx.win();confetti();
+}
+function duelVsHTML(a,b,w,subj){
+  const box=(p,i)=>`<div class="${w===i?'won':''}">${w===i?'🏆 ':''}${esc(p.a)} ${esc(p.n)}<b>${p.c}/${DUEL_N}</b><small>${fmtSec(p.ms)}</small></div>`;
+  const title=w<0?'Hoà rồi!':esc((w===0?a:b).n)+(w===0&&a.n==='Con'?' thắng rồi!':' thắng!');
+  return `<div class="big">${w<0?'🤝':'🏆'}</div><h2>${title}</h2><p>${subj}</p><div class="duel-vs">${box(a,0)}${box(b,1)}</div>`+
+    (w>=0&&(w===0?a:b).c===(w===0?b:a).c?'<p>Bằng điểm, bạn làm nhanh hơn thắng.</p>':'');
+}
+// Mở app bằng link thách đấu
+// Đang chạy trong app trên màn hình chính? (Safari và app lưu dữ liệu riêng)
+const isStandalone=()=>navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+function duelFromHash(){
+  if(!/#thach=/.test(location.hash)) return;
+  const h=location.hash;
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+  duelOpen(h,true);
+}
+function duelOpen(text,fromLink){ // text: link hoặc cả tin nhắn có link
+  const o=duelParse(text);
+  if(!o){praiseBox(/#thach=/.test(text)?'Link thách đấu bị lỗi, bố mẹ nhờ bạn gửi lại nhé.':'Chưa thấy link thách đấu. Bố mẹ chép lại link bạn gửi nhé.');return false}
+  // Mở bằng Safari/Zalo: nhắc cách dán link vào app để sao cộng vào hồ sơ của bé
+  const tip=fromLink&&!isStandalone()?`<p class="duel-tip">💡 Nếu bé hay chơi bằng biểu tượng Đảo Học Vui trên màn hình chính: chép link này, mở app, vào <b>⚔️ Thách đấu</b> rồi dán link. Sao sẽ cộng vào hồ sơ của bé trong app.</p>`:'';
+  const subj=`${DUEL_TOPICS[o.t][0]} ${DUEL_TOPICS[o.t][1]} · ${lvName(o.l)}`,card=$('.duel-card');
+  if(o.r){ // kết quả bạn gửi về
+    const w=duelWinner(o.c,o.ms,o.r.c,o.r.ms);
+    card.innerHTML=`<p><b>Kết quả trận thách đấu</b></p>`+duelVsHTML({n:o.n,a:o.a,c:o.c,ms:o.ms},{n:o.r.n,a:o.r.a,c:o.r.c,ms:o.r.ms},w,subj)+
+      `<div class="r-actions"><button class="btn primary" id="deMenu">⚔️ Thách đấu tiếp</button><button class="btn" data-home>🏠 Về nhà</button></div>`;
+    $('#deMenu').onclick=()=>{DUEL.topic=o.t;DUEL.level=o.l;openDuel()};
+  }else{
+    card.innerHTML=`<div class="big">${esc(o.a)}⚔️</div><h2>${esc(o.n)} thách con!</h2>
+      <p>${subj}</p><p><b>${esc(o.n)}</b> đúng <b>${o.c}/${DUEL_N}</b> câu trong <b>${fmtSec(o.ms)}</b>.</p>
+      <p>Con làm đúng 10 câu đó. Nhiều câu đúng hơn thì thắng, bằng nhau thì ai nhanh hơn thắng.</p>
+      <div class="r-actions"><button class="btn primary" id="deGo">💪 Nhận lời thách đấu</button><button class="btn" data-home>Để sau</button></div>${tip}`;
+    $('#deGo').onclick=()=>{unlockAudio();if(limitLeft()<=0)return showTimeUp();duelSoloStart(o)};
+    if(tip){const b=el('button','btn small','📋 Chép link');b.style.marginTop='8px';
+      b.onclick=()=>{const u=duelLink({v:1,t:o.t,l:o.l,s:o.s,n:o.n,a:o.a,c:o.c,ms:o.ms}),ok=()=>praiseBox('📋 Đã chép link. Mở app Đảo Học Vui, vào ⚔️ Thách đấu rồi bấm Dán.');
+        if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(u).then(ok,()=>prompt('Chép link này:',u)); else prompt('Chép link này:',u)};
+      card.querySelector('.duel-tip').appendChild(b)}
+  }
+  card.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>show('home'));
+  show('duelEnd');
+  return true;
+}
+// Dán link thách đấu ngay trong app (link mở từ Zalo/Safari không vào được hồ sơ trong app)
+$('#duelPasteBtn').onclick=async()=>{
+  sfx.tap();
+  try{const t=await navigator.clipboard.readText();if(t){$('#duelPasteIn').value=t.trim();if(duelParse(t))duelOpen(t,false);else praiseBox('Chưa thấy link thách đấu trong bộ nhớ. Bố mẹ chép lại link bạn gửi nhé.');return}}catch(e){}
+  $('#duelPasteIn').focus();praiseBox('Chạm giữ vào ô trống rồi chọn "Dán" nhé.');
+};
+$('#duelPasteGo').onclick=()=>{unlockAudio();sfx.tap();if(duelOpen($('#duelPasteIn').value,false))$('#duelPasteIn').value=''};
+$('#duelPasteIn').onkeydown=e=>{if(e.key==='Enter')$('#duelPasteGo').click()};
+$('#duelPasteIn').addEventListener('paste',()=>setTimeout(()=>{const v=$('#duelPasteIn').value;if(duelParse(v)&&duelOpen(v,false))$('#duelPasteIn').value=''},50));
+window.addEventListener('hashchange',duelFromHash);
+
 applyKid();
+duelFromHash();
 
 /* ---------- Chơi offline khi đăng lên web (chỉ bật trên HTTPS) ---------- */
 if('serviceWorker' in navigator && location.protocol==='https:'){
