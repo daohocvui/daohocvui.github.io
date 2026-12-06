@@ -61,6 +61,54 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .island.eng{background:linear-gradient(160deg,var(--eng2),var(--eng))}
 .island.viet{background:linear-gradient(160deg,var(--viet2),var(--viet))}
 .island.eng .big{animation-delay:.5s}.island.viet .big{animation-delay:1s}
+.island.olym{background:linear-gradient(160deg,#ffc65c,#9b6bff)}
+.island .vip-tag{position:absolute;top:12px;right:12px;z-index:2;background:#fff;color:#b06d00;border-radius:999px;padding:3px 12px;font-size:15px;font-weight:900;box-shadow:0 3px 0 rgba(0,0,0,.1)}
+.island .vip-tag[hidden]{display:none}
+@media (orientation:portrait){.islands{grid-template-columns:1fr 1fr}}
+/* ---------- Đảo Tư Duy: luyện toán Olympic ---------- */
+.ol-wrap{flex:1;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);gap:18px;min-height:0;align-items:center}
+.ol-left{display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0}
+.ol-q{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 20px;position:relative}
+.ol-topic{display:inline-block;font-size:15px;font-weight:900;color:#fff;background:linear-gradient(160deg,#ffb547,#8b5cf6);border-radius:999px;padding:3px 12px;margin:0 110px 8px 0}
+.ol-vi{font-size:clamp(20px,2.5vw,27px);font-weight:800;line-height:1.38}
+.ol-vi b{color:#6d4bd8}
+.ol-en{font-size:clamp(15px,1.8vw,18px);color:var(--muted);font-style:italic;margin-top:6px;line-height:1.35;border-top:2px dashed #ece7ff;padding-top:6px}
+.ol-en[hidden],.ol-fig[hidden],.ol-explain[hidden]{display:none}
+.ol-tools{position:absolute;top:10px;right:12px;display:flex;gap:6px}
+.ol-tools button{width:46px;height:42px;border-radius:14px;background:#f2efff;font-size:18px;font-weight:900;color:#6d4bd8}
+.ol-tools button.on{background:#6d4bd8;color:#fff}
+.ol-fig{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 16px;min-height:0}
+.ol-fig svg{max-width:100%;max-height:min(30vh,250px);height:auto}
+.ol-big{font-size:clamp(26px,3.6vw,42px);font-weight:900;text-align:center;line-height:1.35;word-spacing:2px}
+.ol-blank{display:inline-flex;align-items:center;justify-content:center;min-width:1.2em;height:1.15em;border:4px dashed var(--gold);border-radius:12px;background:#fffbea;color:#c98a00;padding:0 4px;vertical-align:middle}
+.ol-blank.sq{width:44px;height:44px;min-width:0;font-size:26px}
+.ol-explain{background:#fff8e1;border:3px solid #ffd36b;border-radius:18px;padding:10px 14px;font-size:clamp(16px,1.9vw,19px);font-weight:700;line-height:1.45}
+.ol-explain::before{content:'💡 Cách giải: ';font-weight:900;color:#b06d00}
+.ol-right{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
+.np-box{width:min(300px,100%);height:74px;border-radius:20px;background:#fff;box-shadow:var(--shadow);border:4px dashed #c9b8ff;display:flex;align-items:center;justify-content:center;
+  font-size:44px;font-weight:900;color:#6d4bd8}
+.np-box.ok{border:4px solid var(--good);color:var(--good);background:#f0fdf4}
+.np-box.bad{border-color:#ff8a8a;color:#d14343}
+.np{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(300px,100%)}
+.np button{height:clamp(54px,8.2vh,70px);border-radius:18px;background:#fff;box-shadow:0 5px 0 rgba(43,49,80,.14);font-size:30px;font-weight:900}
+.np button:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(43,49,80,.14)}
+.np .ok{background:linear-gradient(160deg,#4cd28a,#22a06b);color:#fff}
+.np .del{background:#ffe9e9;color:#d14343}
+.ol-right .ans-row{width:100%;gap:12px}
+.ol-right .ans{min-width:110px;height:auto;min-height:80px;padding:8px 18px;font-size:clamp(24px,3vw,34px)}
+.ol-right .ans.txt{font-size:clamp(20px,2.4vw,26px);min-width:140px}
+.ol-right .ans svg{width:60px;height:60px;display:block}
+.ol-next{font-size:24px;padding:14px 30px}
+.col-add{display:grid;grid-template-columns:repeat(4,1.1em);font-size:clamp(40px,6vw,58px);font-weight:900;text-align:center;line-height:1.25}
+.col-add .v{color:#7c4dff}.col-add .op{color:#9aa6bd}
+.col-add .bar{grid-column:1/-1;border-top:4px solid #2b3150;margin:2px 0}
+.ol-kids{display:flex;align-items:center;gap:2px;font-size:clamp(26px,3.6vw,38px);flex-wrap:wrap;justify-content:center}
+.ol-kids i{font-size:15px;font-style:normal;font-weight:800;color:var(--muted);margin-right:6px}
+.ol-kids .me{background:#ffe08a;border-radius:12px}
+.ol-shapes{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;max-width:600px}
+.pat-sh{width:44px;height:44px}
+.ol-explain .pat-sh{width:24px;height:24px;vertical-align:middle}
+@media (orientation:portrait){.ol-wrap{grid-template-columns:1fr;align-content:center}}
 @keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
 .levels{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin-top:22px}
 .levels span{font-size:22px;font-weight:800;color:var(--muted)}
@@ -649,6 +697,7 @@ svg.art{width:1.15em;height:1.15em;display:block;overflow:visible}
     <button class="island math" data-island="math"><span class="big">🔢</span><b>Đảo Toán</b><small>3 trò chơi</small></button>
     <button class="island eng" data-island="eng"><span class="big">🔤</span><b>Đảo Tiếng Anh</b><small>3 trò chơi</small></button>
     <button class="island viet" data-island="viet"><span class="big">📖</span><b>Đảo Tiếng Việt</b><small>3 trò chơi</small></button>
+    <button class="island olym" data-island="olym"><span class="big">🏆</span><b>Đảo Tư Duy</b><small>6 trò chơi</small><span class="vip-tag">👑 Bản đầy đủ</span></button>
   </div>
   <div class="levels">
     <span>Độ khó:</span>
@@ -752,6 +801,7 @@ svg.art{width:1.15em;height:1.15em;display:block;overflow:visible}
         <li>🚂 <b>Tàu tính nhẩm</b>: cộng trừ liên tiếp 3–4 số</li>
         <li>🕒 <b>Xem đồng hồ</b> · 🔡 <b>Ghép chữ tiếng Anh</b> · ✍️ <b>Điền chữ thiếu</b></li>
         <li>🔢 <b>Số đếm tiếng Anh</b> đến 100 · 🧱 <b>Xếp câu</b> tiếng Việt</li>
+        <li>🏆 <b>Đảo Tư Duy</b>: luyện Toán Olympic 5 chủ đề (logic, tính nhanh, số học, hình học, tổ hợp), đề song ngữ Việt – Anh, có lời giải và thi thử 25 câu</li>
         <li>👨‍👩‍👧‍👦 <b>Không giới hạn hồ sơ bé</b> (bản miễn phí: <span class="free-kids"></span> bé)</li>
         <li>👑 <b>Đồ VIP</b> trong cửa hàng: mũ, thú cưng, hình nền đặc biệt</li>
         <li>📊 <b>Báo cáo chi tiết</b>: kết quả từng trò, câu bé hay sai</li>
@@ -882,7 +932,8 @@ svg.art{width:1.15em;height:1.15em;display:block;overflow:visible}
    Mã mở khoá tạo bằng file tao-ma.html (file này KHÔNG đưa lên web). */
 const APP_CONFIG={
   lock:true,
-  premiumGames:['math.train','math.clock','eng.spell','viet.fill','eng.number','viet.sentence'],
+  premiumGames:['math.train','math.clock','eng.spell','viet.fill','eng.number','viet.sentence',
+    'olym.logic','olym.arith','olym.numth','olym.geo','olym.combo','olym.exam'],   // cả Đảo Tư Duy chỉ mở bằng mã
   starGames:{'math.clock':60,'eng.spell':80,'viet.fill':80,'eng.number':60,'viet.sentence':80},
   freeKids:2,
   price:'49.000đ',
@@ -998,7 +1049,9 @@ const GAME_NAMES={
   'viet.spell':'Việt · Ghép vần','viet.trace':'Việt · Tập tô chữ','viet.tone':'Việt · Đặt dấu thanh',
   'math.train':'Toán · Tàu tính nhẩm','math.clock':'Toán · Xem đồng hồ','eng.spell':'Anh · Ghép chữ','viet.fill':'Việt · Điền chữ thiếu',
   'math.pattern':'Toán · Tìm quy luật','math.shape':'Toán · Nhận biết hình','eng.color':'Anh · Màu sắc',
-  'eng.number':'Anh · Số đếm','viet.read':'Việt · Đọc từ chọn hình','viet.sentence':'Việt · Xếp câu'
+  'eng.number':'Anh · Số đếm','viet.read':'Việt · Đọc từ chọn hình','viet.sentence':'Việt · Xếp câu',
+  'olym.logic':'Tư duy · Logic','olym.arith':'Tư duy · Tính nhanh','olym.numth':'Tư duy · Số học',
+  'olym.geo':'Tư duy · Hình học','olym.combo':'Tư duy · Tổ hợp','olym.exam':'Tư duy · Thi thử'
 };
 function gstat(name,kid=S){return kid.stats[name]||(kid.stats[name]={plays:0,q:0,right:0,wrong:0,time:0,last:0})}
 function usedToday(kid=S){return kid.days[today()]||0}
@@ -1131,7 +1184,8 @@ const roundLen=()=>(G&&G.rounds)?G.rounds():(isBaby()?5:10); // bé 3 tuổi: l�
 const hintAt=()=>isBaby()?1:2;             // sai mấy lần thì gợi ý
 let G=null, R=null;
 
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));document.body.dataset.screen=id}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));document.body.dataset.screen=id;
+  if(id==='home'){let u=false;try{u=isUnlocked()}catch(e){}document.querySelectorAll('.vip-tag').forEach(t=>t.hidden=u)}}
 function resolveGame(key){
   switch(key){
     case 'math.bubble': return MathGame;
@@ -1154,6 +1208,7 @@ function resolveGame(key){
     case 'viet.read': return ReadGame;
     case 'viet.sentence': return SentenceGame;
   }
+  if(key.startsWith('olym.')) return OLYM[key.slice(5)];
 }
 function startGame(name){
   if(gameLocked(name)) return lockedTap(name);
@@ -1210,13 +1265,14 @@ function miss(target){
   return R.qMiss;
 }
 function finish(){
-  const name=R.name;
+  const name=R.name,g=G;
   const st=gstat(name);st.plays++;st.last=Date.now();save();
+  const own=g&&g.rating?g.rating():null,extra=g&&g.summary?g.summary():''; // thi thử tự chấm theo số câu đúng
   stopGame();
-  const rating = isBaby() ? (R.mistakes<=3?3:2) : (R.mistakes<=1?3 : R.mistakes<=4?2 : 1);
-  $('.r-stars').innerHTML=[1,2,3].map(i=>`<span class="${i<=rating?'':'off'}">⭐</span>`).join('');
-  $('.r-title').textContent=['','Cố lên nhé!','Giỏi lắm!','Xuất sắc!'][rating];
-  $('.r-sub').textContent=`Con nhận được ${R.earned} ngôi sao. Tổng cộng: ${S.stars} ⭐`;
+  const rating = own || (isBaby() ? (R.mistakes<=3?3:2) : (R.mistakes<=1?3 : R.mistakes<=4?2 : 1));
+  $('#result .r-stars').innerHTML=[1,2,3].map(i=>`<span class="${i<=rating?'':'off'}">⭐</span>`).join('');
+  $('#result .r-title').textContent=['','Cố lên nhé!','Giỏi lắm!','Xuất sắc!'][rating];
+  $('#result .r-sub').textContent=`${extra}Con nhận được ${R.earned} ngôi sao. Tổng cộng: ${S.stars} ⭐`;
   $('#btnAgain').onclick=()=>startGame(name);
   show('result');
   sfx.win();confetti();
@@ -2598,6 +2654,464 @@ const SentenceGame={
   }
 };
 
+/* ================= Đảo Tư Duy: luyện toán Olympic (Bản đầy đủ) =================
+   5 chủ đề như các đề thi Olympic Toán quốc tế Khối 1: Tư duy logic, Tính nhanh, Số học, Hình học, Tổ hợp.
+   Mỗi dạng bài tự sinh số mới mỗi lần chơi; có lời giải ngắn và câu hỏi song ngữ Việt – Anh. */
+const OL_NAMES=['An','Bin','Na','Mai','Tít','Bơ','Su','Cốm','Tôm','Kem'];
+const DAY_VI=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
+const DAY_EN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const ABC='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const ordEn=n=>n+([11,12,13].includes(n%100)?'th':n%10===1?'st':n%10===2?'nd':n%10===3?'rd':'th');
+const olBlank='<span class="ol-blank">?</span>';
+const sumStr=a=>a.join(' + ');
+function olOpts(ans,cands,n=4){const s=[ans];for(const c of shuffle(cands))if(s.length<n&&c!=null&&!s.some(x=>String(x)===String(c)))s.push(c);return shuffle(s)}
+function twoNames(){const a=pick(OL_NAMES);let b;do{b=pick(OL_NAMES)}while(b===a);return [a,b]}
+// Phép tính có kết quả v (dùng cho các bài "đếm kết quả")
+function makeExpr(v){if(v>=2&&Math.random()<.5){const a=rnd(1,v-1);return `${a} + ${v-a}`}const b=rnd(2,30);return `${v+b} − ${b}`}
+// Chuỗi cộng trừ n số, kết quả trung gian không âm
+function chainExpr(n,lo,hi,start){let cur=start,txt=String(start);const nums=[start];
+  for(let i=1;i<n;i++){const x=rnd(lo,hi);if(Math.random()<.5&&cur-x>=0){cur-=x;txt+=` − ${x}`}else{cur+=x;txt+=` + ${x}`}nums.push(x)}
+  return {txt,val:cur,nums}}
+
+/* ----- 1. Tư duy logic ----- */
+function olLine(L){
+  const X=pick(OL_NAMES);
+  if(L==='hard'&&Math.random()<.5){
+    const a=rnd(5,15),b=rnd(5,15),n=a+b-1;
+    return {vi:`Các bạn xếp thành một hàng dọc. ${X} đứng thứ <b>${a}</b> tính từ đầu hàng và thứ <b>${b}</b> tính từ cuối hàng. Hỏi hàng có bao nhiêu bạn?`,
+      en:`Some children form a column. ${X} is ${ordEn(a)} from the front and ${ordEn(b)} from the back. How many children are there in the column?`,
+      ans:n,explain:`Từ đầu hàng đến ${X}: ${a} bạn. Từ ${X} đến cuối hàng: ${b} bạn. ${X} được đếm 2 lần nên hàng có ${a} + ${b} − 1 = <b>${n}</b> bạn.`};
+  }
+  const n=L==='easy'?rnd(5,9):rnd(12,25),k=rnd(1,n-2),ans=n-k-1;
+  const fig=L==='easy'?`<div class="ol-kids"><i>Đầu hàng →</i>${[...Array(n)].map((_,i)=>i===k?'<span class="me">🧒</span>':'<span>🙂</span>').join('')}</div>`:'';
+  return {vi:`Có <b>${n}</b> bạn xếp thành một hàng dọc. Phía trước ${X} có <b>${k}</b> bạn. Hỏi phía sau ${X} có bao nhiêu bạn?`,
+    en:`${n} children form a column. There are ${k} children in front of ${X}. How many children are behind ${X}?`,
+    ans,fig,explain:`Phía trước ${X} có ${k} bạn, thêm ${X} nữa là ${k+1} bạn. Phía sau ${X}: ${n} − ${k+1} = <b>${ans}</b> bạn.`};
+}
+function olLetters(L){
+  let seq,ans,explain;
+  if(L==='easy'){const d=rnd(1,2),s=rnd(0,25-5*d);seq=[...Array(5)].map((_,i)=>ABC[s+i*d]);ans=ABC[s+5*d];
+    explain=d===1?`Các chữ cái đứng liền nhau trong bảng chữ cái: … ${seq[4]} → <b>${ans}</b>.`:`Mỗi lần bỏ qua 1 chữ cái: … ${seq[4]}, (${ABC[s+4*d+1]}), <b>${ans}</b>.`}
+  else{const d1=rnd(2,3),d2=L==='hard'?rnd(2,4):d1;let s1,s2;
+    do{s1=rnd(0,8);s2=s1+rnd(3,8)}while(s1+3*d1>25||s2+3*d2>25);
+    const A=[0,1,2,3].map(i=>ABC[s1+i*d1]),B=[0,1,2,3].map(i=>ABC[s2+i*d2]);
+    seq=[A[0],B[0],A[1],B[1],A[2],B[2],A[3]];ans=B[3];
+    explain=`Tách thành 2 dãy xen kẽ nhau: ${A.join(', ')} (mỗi lần tiến ${d1} chữ) và ${B.slice(0,3).join(', ')} (mỗi lần tiến ${d2} chữ). Chỗ trống thuộc dãy thứ hai → <b>${ans}</b>.`}
+  const ai=ABC.indexOf(ans);
+  return {vi:'Theo quy luật, chữ cái tiếng Anh nào điền vào chỗ trống?',en:'According to the pattern, what is the English alphabet letter in the space provided?',
+    big:seq.join(', ')+', '+olBlank,ans,choice:true,opts:olOpts(ans,[-2,-1,1,2,3].map(x=>ABC[ai+x])),explain};
+}
+function olDays(L){
+  let today,N,vi,en;
+  if(L==='easy'){today=rnd(0,6);N=rnd(1,6);vi=`Hôm nay là <b>${DAY_VI[today]}</b>. Hỏi <b>${N}</b> ngày nữa là thứ mấy?`;en=`Today is ${DAY_EN[today]}. Which day of the week will it be ${N} days later?`}
+  else if(L==='mid'){const tm=rnd(0,6);today=(tm+6)%7;N=rnd(7,15);vi=`Nếu ngày mai là <b>${DAY_VI[tm]}</b> thì <b>${N}</b> ngày sau (tính từ hôm nay) là thứ mấy?`;en=`If tomorrow will be ${DAY_EN[tm]}, which day of the week will it be ${N} days later from today?`}
+  else{const y=rnd(0,6);today=(y+1)%7;N=rnd(10,30);vi=`Nếu hôm qua là <b>${DAY_VI[y]}</b> thì <b>${N}</b> ngày sau (tính từ hôm nay) là thứ mấy?`;en=`If yesterday was ${DAY_EN[y]}, which day of the week will it be ${N} days later from today?`}
+  const ans=(today+N)%7,w=Math.floor(N/7),r=N%7;
+  const explain=(L==='easy'?'':`Hôm nay là ${DAY_VI[today]}. `)+(w?`${N} ngày là ${w} tuần và ${r} ngày. Cứ 7 ngày lại về ${DAY_VI[today]}, thêm ${r} ngày nữa là <b>${DAY_VI[ans]}</b>.`:`Đếm tiếp ${N} ngày từ ${DAY_VI[today]}: <b>${DAY_VI[ans]}</b>.`);
+  return {vi,en,ans,choice:true,txt:true,opts:olOpts(ans,[(ans+1)%7,(ans+6)%7,(ans+2)%7,(ans+5)%7,today]),label:v=>DAY_VI[v],explain};
+}
+function olAge(L){
+  const [A,B]=twoNames();
+  if(L==='easy'){const a=rnd(4,8),d=rnd(2,6);return {vi:`Năm nay ${A} <b>${a}</b> tuổi. ${B} hơn ${A} <b>${d}</b> tuổi. Hỏi năm nay ${B} bao nhiêu tuổi?`,
+    en:`${A} is ${a} years old this year. ${B} is ${d} years older than ${A}. How old is ${B} this year?`,ans:a+d,explain:`${a} + ${d} = <b>${a+d}</b> tuổi.`}}
+  if(L==='mid'){const now=rnd(6,12);
+    if(Math.random()<.5){const x=rnd(2,5);return {vi:`<b>${x}</b> năm trước ${A} <b>${now-x}</b> tuổi. Hỏi hiện nay ${A} bao nhiêu tuổi?`,en:`${A} was ${now-x} years old ${x} years ago. How old is ${A} now?`,
+      ans:now,explain:`Mỗi năm bé thêm 1 tuổi: ${now-x} + ${x} = <b>${now}</b> tuổi.`}}
+    const y=rnd(3,10);return {vi:`<b>${y}</b> năm nữa ${A} <b>${now+y}</b> tuổi. Hỏi hiện nay ${A} bao nhiêu tuổi?`,en:`${A} will be ${now+y} years old ${y} years later. How old is ${A} now?`,
+      ans:now,explain:`${now+y} − ${y} = <b>${now}</b> tuổi.`}}
+  const ga=rnd(6,12),gb=ga+rnd(3,15),x=rnd(2,5),y=rnd(3,10),d=gb-ga;
+  return {vi:`<b>${x}</b> năm trước ${A} <b>${ga-x}</b> tuổi, <b>${y}</b> năm nữa ${B} <b>${gb+y}</b> tuổi. Hỏi ${A} ít hơn ${B} bao nhiêu tuổi?`,
+    en:`${A} was ${ga-x} years old ${x} years ago, and ${B} will be ${gb+y} years old ${y} years later. How many years younger is ${A} than ${B}?`,
+    ans:d,explain:`Hiện nay ${A}: ${ga-x} + ${x} = ${ga} tuổi. Hiện nay ${B}: ${gb+y} − ${y} = ${gb} tuổi. ${A} ít hơn ${B}: ${gb} − ${ga} = <b>${d}</b> tuổi.`};
+}
+function starGroupsSVG(counts){
+  const W=100;let s='';
+  counts.forEach((n,g)=>{const x=g*W+6,bw=W-12;
+    s+=`<rect x="${x}" y="4" width="${bw}" height="${bw}" rx="12" fill="#fffbea" stroke="#e2c46b" stroke-width="2"/>`;
+    const cols=n<=1?1:n<=4?2:n<=9?3:4,rows=Math.max(1,Math.ceil(n/cols)),cell=Math.min(26,(bw-14)/Math.max(cols,rows));
+    for(let i=0;i<n;i++){const cx=x+bw/2+((i%cols)-(cols-1)/2)*cell,cy=4+bw/2+(Math.floor(i/cols)-(rows-1)/2)*cell;
+      s+=`<text x="${cx.toFixed(1)}" y="${(cy+cell*.36).toFixed(1)}" font-size="${cell.toFixed(1)}" text-anchor="middle" fill="#f5a623">★</text>`}
+    s+=`<text x="${x+bw/2}" y="${bw+26}" font-size="15" font-weight="800" text-anchor="middle" fill="#5b6478">Nhóm ${g+1}</text>`});
+  return `<svg viewBox="0 0 ${counts.length*W} ${W+18}" width="${counts.length*W*1.25}">${s}</svg>`;
+}
+function olGroups(L){
+  let f,ask,rule;
+  if(L==='easy'){const c=rnd(1,2);f=k=>c+k-1;ask=5;rule='mỗi nhóm thêm 1 ngôi sao'}
+  else if(L==='mid'){const d=rnd(2,3),c=rnd(1,2);f=k=>c+(k-1)*d;ask=6;rule=`mỗi nhóm thêm ${d} ngôi sao`}
+  else{const c=rnd(0,1);f=k=>c+k*(k-1)/2;ask=rnd(6,7);rule='lần lượt thêm 1, 2, 3, … ngôi sao'}
+  const shown=[1,2,3,4].map(f),ans=f(ask),more=[];for(let k=5;k<=ask;k++)more.push(f(k));
+  return {vi:`Theo quy luật, nhóm thứ <b>${ask}</b> có bao nhiêu ngôi sao?`,en:`According to the pattern, how many stars are there in the ${ordEn(ask)} group?`,
+    fig:starGroupsSVG(shown),ans,explain:`Số ngôi sao: ${shown.join(', ')} – ${rule}. Viết tiếp: ${more.join(', ')} → nhóm ${ask} có <b>${ans}</b> ngôi sao.`};
+}
+
+/* ----- 2. Tính nhanh ----- */
+function colAdd(a,b,s){
+  const r=(arr,op='')=>[op,...Array(3-arr.length).fill(''),...arr].map((t,i)=>`<span class="${i===0?'op':''}${/[A-Z?]/.test(t)?' v':''}">${t}</span>`).join('');
+  return `<div class="col-add">${r(a)}${r(b,'+')}<i class="bar"></i>${r(s)}</div>`;
+}
+function olColumn(L){
+  let x,y;do{x=rnd(10,99);y=rnd(10,99)}while(L==='easy'?((x%10)+(y%10)>=10||x+y>99):x+y<100);
+  const s=x+y,x1=Math.floor(x/10),x0=x%10,y1=Math.floor(y/10),y0=y%10,S=String(s).split(''),c=x0+y0>=10?1:0;
+  if(L==='easy') return {vi:'Tìm chữ số thích hợp thay cho dấu ? để phép cộng đúng.',en:'Find the digit that replaces the question mark to make the addition correct.',
+    fig:colAdd([String(x1),'?'],[String(y1),String(y0)],S),ans:x0,explain:`Hàng đơn vị: ? + ${y0} = ${s%10} → ? = ${s%10} − ${y0} = <b>${x0}</b>.`};
+  const sum=L==='hard';
+  return {vi:`Mỗi chữ A, B thay cho một chữ số. ${sum?'Tìm A + B':'Tìm chữ số B'} để phép cộng đúng.`,
+    en:`A and B each represent a 1-digit number. ${sum?'What is A + B':'What is the value of B'} if the addition is correct?`,
+    fig:colAdd([String(x1),'A'],['B',String(y0)],S),ans:sum?x0+y1:y1,
+    explain:`Hàng đơn vị: A + ${y0} có tận cùng là ${s%10} → A = ${x0}${c?` (${x0} + ${y0} = ${x0+y0}, nhớ 1)`:''}. Hàng chục: ${x1} + B${c?' + 1':''} = ${Math.floor(s/10)} → B = ${y1}.`+(sum?` Vậy A + B = ${x0} + ${y1} = <b>${x0+y1}</b>.`:` Vậy B = <b>${y1}</b>.`)};
+}
+function olSumPairs(L){
+  const np=L==='easy'?2:L==='mid'?3:4,pairs=[];
+  for(let i=0;i<np;i++){if(L==='easy'){const a=rnd(1,9);pairs.push([a,10-a])}else{const t=pick([30,40,50,60]);let a;do{a=rnd(11,t-11)}while(a%10===0);pairs.push([a,t-a])}}
+  const nums=shuffle(pairs.flat()),ans=nums.reduce((p,c)=>p+c,0);
+  return {vi:'Tính nhanh:',en:'Find the value of:',big:sumStr(nums),ans,sayBig:true,
+    explain:`Ghép thành các cặp tròn chục: ${pairs.map(p=>`(${p[0]} + ${p[1]})`).join(' + ')} = ${pairs.map(p=>p[0]+p[1]).join(' + ')} = <b>${ans}</b>.`};
+}
+function olMissing(L){
+  let big,ans,explain;
+  if(L==='hard'){ans=rnd(5,40);const a=ans+rnd(5,40),c=rnd(5,30),d=a-ans+c;
+    big=`${a} − ${olBlank} + ${c} = ${d}`;explain=`Bỏ phần + ${c}: ${d} − ${c} = ${d-c}. Vậy ${a} − ? = ${d-c} → ? = ${a} − ${d-c} = <b>${ans}</b>.`}
+  else{const max=L==='easy'?20:100,f=pick(['a-?','?-a','a+?','?+a']);
+    if(f==='a-?'){const a=rnd(Math.ceil(max/2),max);ans=rnd(1,a-1);const b=a-ans;big=`${a} − ${olBlank} = ${b}`;explain=`? = ${a} − ${b} = <b>${ans}</b>.`}
+    else if(f==='?-a'){ans=rnd(Math.ceil(max/3),max);const a=rnd(1,ans-1),b=ans-a;big=`${olBlank} − ${a} = ${b}`;explain=`? = ${b} + ${a} = <b>${ans}</b>.`}
+    else{const b=rnd(Math.ceil(max/3),max);ans=rnd(1,b-1);const a=b-ans;big=f==='a+?'?`${a} + ${olBlank} = ${b}`:`${olBlank} + ${a} = ${b}`;explain=`? = ${b} − ${a} = <b>${ans}</b>.`}}
+  return {vi:'Tìm số thích hợp thay cho dấu ? để phép tính đúng.',en:'Find the value of the question mark if the equation is correct.',big,ans,sayBig:true,explain};
+}
+function olRepeat(L){
+  const d=L==='easy'?rnd(2,5):L==='mid'?pick([2,3,4,5,10]):rnd(5,9),k=L==='easy'?rnd(3,5):rnd(5,9),tot=d*k,subs=[];let left=tot;
+  if(L!=='easy'){const ns=rnd(2,3);for(let i=0;i<ns;i++){const s=rnd(3,Math.max(3,Math.min(9,Math.floor(left/(ns-i)))));if(left-s<0)break;subs.push(s);left-=s}}
+  const rep=sumStr(Array(k).fill(d)),sub=subs.map(s=>' − '+s).join('');
+  return {vi:'Tính:',en:'Find the value of:',big:rep+sub,ans:left,sayBig:true,
+    explain:`Có ${k} số ${d}: ${rep} = ${tot}.`+(subs.length?` Sau đó ${tot}${sub} = <b>${left}</b>.`:` Kết quả là <b>${tot}</b>.`)};
+}
+function olOrder(L){
+  if(L==='easy'){const a=rnd(5,20),b=rnd(2,9);return {vi:'Tính nhanh:',en:'Find the value of:',big:`${a} + ${b} − ${b}`,ans:a,sayBig:true,
+    explain:`Cộng ${b} rồi lại trừ ${b} thì số không đổi: kết quả là <b>${a}</b>.`}}
+  if(L==='mid'){const a=rnd(5,20),b=a+rnd(1,9),c=rnd(b-a+1,30),ans=a+c-b;
+    return {vi:'Tính (gợi ý: có thể đổi chỗ các số):',en:'Find the value of:',big:`${a} − ${b} + ${c}`,ans,sayBig:true,
+      explain:`${a} không trừ được ${b} nên đổi chỗ: ${a} + ${c} − ${b} = ${a+c} − ${b} = <b>${ans}</b>.`}}
+  let a,b,c,d,e;do{a=rnd(5,15);b=a+rnd(2,8);c=rnd(10,30);d=rnd(5,25);e=rnd(5,20)}while(a+c+e-b-d<0);
+  const P=a+c+e,M=b+d,ans=P-M;
+  return {vi:'Tính (gợi ý: gom các số cộng, các số trừ):',en:'Find the value of:',big:`${a} − ${b} + ${c} − ${d} + ${e}`,ans,sayBig:true,
+    explain:`Các số được cộng: ${a} + ${c} + ${e} = ${P}. Các số bị trừ: ${b} + ${d} = ${M}. Kết quả: ${P} − ${M} = <b>${ans}</b>.`};
+}
+
+/* ----- 3. Số học ----- */
+const PACK_ITEMS=[['quả trứng','eggs'],['cái kẹo','candies'],['cái bánh','cakes'],['quả bóng','balls']];
+function olPack(L){
+  const [it,iten]=pick(PACK_ITEMS),M=pick(OL_NAMES);
+  if(L==='easy'){const a=rnd(2,5),k=rnd(2,4);return {vi:`Mỗi hộp có <b>${a}</b> ${it}. ${M} mua <b>${k}</b> hộp. Hỏi ${M} có bao nhiêu ${it}?`,
+    en:`Each box contains ${a} ${iten}. ${M} buys ${k} boxes. How many ${iten} does ${M} have?`,ans:a*k,explain:`${sumStr(Array(k).fill(a))} = <b>${a*k}</b> ${it}.`}}
+  const p=rnd(6,12),q=rnd(3,6),hard=L==='hard',x=rnd(hard?3:1,hard?6:4),y=rnd(1,hard?6:4),base=p*x+q*y;
+  const ex=`${x} hộp to: ${sumStr(Array(x).fill(p))} = ${p*x}. ${y} hộp nhỏ: ${sumStr(Array(y).fill(q))} = ${q*y}.`;
+  if(!hard) return {vi:`Hộp to có <b>${p}</b> ${it}, hộp nhỏ có <b>${q}</b> ${it}. ${M} mua <b>${x}</b> hộp to và <b>${y}</b> hộp nhỏ. Hỏi ${M} có bao nhiêu ${it}?`,
+    en:`A large box contains ${p} ${iten}. A small box contains ${q} ${iten}. ${M} buys ${x} large and ${y} small boxes. How many ${iten} does ${M} have?`,
+    ans:base,explain:`${ex} Tổng: ${p*x} + ${q*y} = <b>${base}</b>.`};
+  const g=rnd(1,3),t=Math.min(Math.floor(x/2),y),ans=base+t*g;
+  return {vi:`Hộp to có <b>${p}</b> ${it}, hộp nhỏ có <b>${q}</b> ${it}. Cứ mua 2 hộp to và 1 hộp nhỏ thì được tặng thêm <b>${g}</b> ${it}. ${M} mua <b>${x}</b> hộp to và <b>${y}</b> hộp nhỏ. Hỏi ${M} có tất cả bao nhiêu ${it}?`,
+    en:`A large box contains ${p} ${iten}, a small box contains ${q}. Buying 2 large boxes and 1 small box gets ${g} extra every time. ${M} buys ${x} large and ${y} small boxes. How many ${iten} does ${M} have?`,
+    ans,explain:`${ex} Được tặng ${t} lần: ${sumStr(Array(t).fill(g))} = ${t*g}. Tổng: ${p*x} + ${q*y} + ${t*g} = <b>${ans}</b>.`};
+}
+function olSigns(L){
+  const k=L==='easy'?1:L==='mid'?2:3;
+  for(let tries=0;tries<300;tries++){
+    const nums=[...Array(k+1)].map(()=>rnd(L==='easy'?1:2,L==='easy'?9:15)),signs=[...Array(k)].map(()=>Math.random()<.5?'+':'−');
+    const run=s=>{let v=nums[0];const st=[];s.forEach((g,i)=>{v=g==='+'?v+nums[i+1]:v-nums[i+1];st.push(v)});return st};
+    const st=run(signs);if(st.some(v=>v<0))continue;
+    const target=st[st.length-1],combos=[];
+    for(let m=0;m<2**k;m++){const sg=[...Array(k)].map((_,i)=>(m>>i)&1?'−':'+');combos.push([sg.join(''),run(sg).pop()])}
+    if(combos.filter(c=>c[1]===target).length!==1)continue;
+    const ans=signs.join('');let prev=nums[0];
+    const steps=signs.map((g,i)=>{const t=`${prev} ${g} ${nums[i+1]} = ${st[i]}`;prev=st[i];return t}).join('; ');
+    return {vi:'Điền dấu + hoặc − vào các ô ? để phép tính đúng.',en:"Fill the blanks with '+' and '−' to make the equation correct.",
+      big:nums.map((n,i)=>i?`${olBlank} ${n}`:n).join(' ')+` = ${target}`,ans,choice:true,opts:olOpts(ans,combos.map(c=>c[0]),Math.min(4,2**k)),
+      label:v=>v.split('').join(' '),explain:`Thử dấu ${ans.split('').join(' ')}: ${steps} → <b>đúng</b>.`};
+  }
+  return olSigns(L);
+}
+function olParity(L){
+  let big,val,explain;
+  if(L==='easy'){val=rnd(1,60);big=String(val);explain=`${val} có chữ số tận cùng là ${val%10} nên là <b>số ${val%2?'lẻ':'chẵn'}</b>.`}
+  else{const e=chainExpr(L==='mid'?4:7,2,40,rnd(50,120));big=e.txt;val=e.val;const odd=e.nums.filter(x=>x%2).length;
+    explain=`Kết quả bằng ${val}, tận cùng là ${val%10} → <b>số ${val%2?'lẻ':'chẵn'}</b>.`+(L==='hard'?` Mẹo không cần tính: có ${odd} số lẻ trong phép tính; số lẻ ${odd%2?'lẻ':'chẵn'} lần thì kết quả ${odd%2?'lẻ':'chẵn'}.`:'')}
+  return {vi:L==='easy'?'Số dưới đây là số chẵn hay số lẻ?':'Kết quả của phép tính dưới đây là số chẵn hay số lẻ?',
+    en:L==='easy'?'Is the number below odd or even?':'Determine whether the result below is an odd or even number.',
+    big,ans:val%2?'le':'chan',choice:true,txt:true,opts:['chan','le'],label:v=>v==='chan'?'Số chẵn':'Số lẻ',explain};
+}
+function olSeq(L){
+  let a,d,k,desc;
+  if(L==='easy'){d=rnd(1,2);a=rnd(1,10);desc=false;k=rnd(6,7)}
+  else if(L==='mid'){d=rnd(2,5);desc=Math.random()<.4;k=rnd(7,8);a=desc?d*k+rnd(5,40):rnd(1,20)}
+  else{d=pick([3,4,5,6,7,10]);desc=Math.random()<.6;k=rnd(9,12);a=desc?Math.max(d*k,rnd(60,100)):rnd(1,30)}
+  const t=i=>desc?a-i*d:a+i*d,shown=[0,1,2,3,4].map(t),ans=t(k-1),more=[];for(let i=5;i<k;i++)more.push(t(i));
+  return {vi:`Dãy số dưới đây cách đều nhau. Hỏi số thứ <b>${k}</b> của dãy là số nào?`,en:`The numbers below follow an arithmetic sequence. What is the ${ordEn(k)} number?`,
+    big:shown.join(', ')+', …',ans,explain:`Mỗi số ${desc?'kém':'hơn'} số đứng trước ${d}. Viết tiếp: ${more.join(', ')} → số thứ ${k} là <b>${ans}</b>.`};
+}
+function olMaxEven(L){
+  if(L==='easy'){let nums;
+    do{nums=[...new Set([...Array(5)].map(()=>rnd(10,49)))]}while(nums.length<5||nums.filter(n=>n%2===0).length<2||Math.max(...nums)%2===0);
+    const ev=nums.filter(n=>n%2===0),ans=Math.max(...ev);
+    return {vi:'Trong các số dưới đây, số chẵn nào lớn nhất?',en:'Which even number below is the greatest?',big:nums.join(';  '),ans,choice:true,opts:shuffle(nums),
+      explain:`Các số chẵn (tận cùng 0, 2, 4, 6, 8): ${ev.join(', ')}. Lớn nhất là <b>${ans}</b>.`}}
+  let ex,vals;
+  do{ex=[...Array(6)].map(()=>{const x=rnd(5,40),p=Math.random()<.5;return {t:`100 ${p?'+':'−'} ${x}`,v:p?100+x:100-x}});vals=ex.map(e=>e.v)}
+  while(new Set(vals).size<6||vals.filter(v=>v%2===0).length<2||Math.max(...vals)%2===0);
+  const ev=vals.filter(v=>v%2===0),ans=Math.max(...ev);
+  return {vi:'Tính kết quả các phép tính dưới đây. Số chẵn nào lớn nhất?',en:'By observing the numbers, which even number is the greatest?',
+    big:ex.slice(0,3).map(e=>e.t).join(';   ')+'<br>'+ex.slice(3).map(e=>e.t).join(';   '),ans,
+    explain:`Kết quả: ${vals.join(', ')}. Các số chẵn: ${ev.join(', ')}. Lớn nhất là <b>${ans}</b> (số ${Math.max(...vals)} lớn hơn nhưng là số lẻ).`};
+}
+
+/* ----- 4. Hình học ----- */
+function cubesSVG(H){ // H[0] = hàng trước, H[1] = hàng sau; mỗi số là chiều cao một cột
+  const s=40,rows=H.length,cols=H[0].length,maxh=Math.max(...H.flat());
+  const W=cols*s+rows*s*.5+12,Ht=maxh*s+rows*s*.5+12,ox=6,oy=Ht-6;let out='';
+  for(let d=rows-1;d>=0;d--)for(let x=0;x<cols;x++)for(let z=0;z<H[d][x];z++){
+    const sx=ox+x*s+d*s*.5,sy=oy-z*s-d*s*.5,P=a=>a.map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ');
+    out+=`<rect x="${sx}" y="${sy-s}" width="${s}" height="${s}" fill="#9ad8ff"/>`+
+      `<polygon points="${P([[sx,sy-s],[sx+s,sy-s],[sx+1.5*s,sy-1.5*s],[sx+.5*s,sy-1.5*s]])}" fill="#dff3ff"/>`+
+      `<polygon points="${P([[sx+s,sy],[sx+s,sy-s],[sx+1.5*s,sy-1.5*s],[sx+1.5*s,sy-.5*s]])}" fill="#62b6ee"/>`;
+  }
+  return `<svg viewBox="0 0 ${W} ${Ht}" width="${W*1.9}" stroke="#2b5c8a" stroke-width="2" stroke-linejoin="round">${out}</svg>`;
+}
+function olCubes(L){
+  let H;
+  do{if(L==='easy')H=[[...Array(rnd(3,4))].map(()=>rnd(1,2))];
+    else{const c=L==='mid'?3:4,back=[...Array(c)].map(()=>rnd(1,3));H=[back.map(b=>rnd(0,b)),back]}}
+  while(H.flat().reduce((p,c)=>p+c,0)<3);
+  const ans=H.flat().reduce((p,c)=>p+c,0);
+  const ex=H.length===1?`Đếm từng cột từ trái sang: ${sumStr(H[0])} = <b>${ans}</b> khối.`
+    :`Đếm từng cột (khối ở dưới bị che vẫn phải đếm): hàng sau ${sumStr(H[1])} = ${H[1].reduce((p,c)=>p+c,0)}, hàng trước ${sumStr(H[0])} = ${H[0].reduce((p,c)=>p+c,0)}. Tổng: <b>${ans}</b> khối.`;
+  return {vi:'Hình dưới đây được ghép bởi bao nhiêu khối lập phương?',en:'How many cubes are there in the figure below?',fig:cubesSVG(H),ans,explain:ex};
+}
+function olSquares(L){
+  const [n,m]=pick({easy:[[1,3],[1,4],[2,2]],mid:[[2,3],[2,4],[3,3]],hard:[[3,4],[4,4],[3,5],[2,5]]}[L]),c=46;
+  let ans=0;const parts=[];
+  for(let k=1;k<=Math.min(n,m);k++){const t=(n-k+1)*(m-k+1);ans+=t;parts.push(k===1?`${t} hình vuông nhỏ`:`${t} hình vuông ghép ${k*k} ô`)}
+  let g='';for(let i=0;i<=n;i++)g+=`<line x1="4" y1="${4+i*c}" x2="${4+m*c}" y2="${4+i*c}"/>`;for(let j=0;j<=m;j++)g+=`<line x1="${4+j*c}" y1="4" x2="${4+j*c}" y2="${4+n*c}"/>`;
+  return {vi:'Hình dưới đây có tất cả bao nhiêu hình vuông?',en:'How many squares are there in the figure below?',
+    fig:`<svg viewBox="0 0 ${m*c+8} ${n*c+8}" width="${(m*c+8)*1.4}" stroke="#6d4bd8" stroke-width="3" stroke-linecap="round"><rect x="4" y="4" width="${m*c}" height="${n*c}" fill="#f4f0ff" stroke="none"/>${g}</svg>`,
+    ans,explain:`Đừng quên các hình vuông lớn ghép từ nhiều ô: ${parts.join(', ')} → ${parts.length>1?parts.map(p=>p.split(' ')[0]).join(' + ')+' = ':''}<b>${ans}</b> hình vuông.`};
+}
+function polyPts(n,concave){
+  for(let t=0;t<400;t++){
+    const ang=[...Array(n)].map((_,i)=>(i+.2+Math.random()*.6)*2*Math.PI/n).sort((a,b)=>a-b);
+    const pts=ang.map((a,i)=>{const r=concave?(i%2?.45+Math.random()*.25:.85+Math.random()*.15):.75+Math.random()*.25;return [Math.cos(a)*r,Math.sin(a)*r]});
+    let ok=true;
+    for(let i=0;i<n&&ok;i++){const p0=pts[(i+n-1)%n],p1=pts[i],p2=pts[(i+1)%n];
+      const v1=[p1[0]-p0[0],p1[1]-p0[1]],v2=[p2[0]-p1[0],p2[1]-p1[1]];
+      const turn=Math.abs(Math.atan2(v1[0]*v2[1]-v1[1]*v2[0],v1[0]*v2[0]+v1[1]*v2[1]));
+      if(turn<.4||Math.hypot(...v2)<.28)ok=false}
+    if(ok)return pts;
+  }
+  return [...Array(n)].map((_,i)=>[Math.cos(i*2*Math.PI/n),Math.sin(i*2*Math.PI/n)]);
+}
+function olSides(L){
+  const n=L==='easy'?rnd(3,6):L==='mid'?rnd(5,8):rnd(7,11),concave=L==='hard'||(L==='mid'&&Math.random()<.5);
+  const pts=polyPts(n,concave).map(p=>[(110+p[0]*95).toFixed(1),(105+p[1]*95).toFixed(1)]);
+  const dots=L==='easy'?pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#6d4bd8"/>`).join(''):'';
+  return {vi:'Hình đa giác dưới đây có bao nhiêu cạnh?',en:'How many sides are there in the polygon below?',
+    fig:`<svg viewBox="0 0 220 210" width="260"><polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="#efe9ff" stroke="#6d4bd8" stroke-width="4" stroke-linejoin="round"/>${dots}</svg>`,
+    ans:n,explain:`Chọn một cạnh để bắt đầu, đếm lần lượt theo một chiều cho đến khi quay về cạnh đầu: <b>${n}</b> cạnh. (Số cạnh bằng số đỉnh.)`};
+}
+const PAT_SH={star:'#f5a623',circle:'#ff7a7a',triangle:'#3cbf5a',square:'#5aa9ff',heart:'#ff8fc8'};
+function olShapePat(L){
+  const ids=shuffle(Object.keys(PAT_SH)),code=pick({easy:['AB','ABC','AAB'],mid:['ABC','AABC','ABCD','ABB'],hard:['ABCAD','AABCC','ABCBD','ABBCD']}[L]);
+  const unit=code.split('').map(c=>ids['ABCD'.indexOf(c)]),len=Math.min(12,unit.length*3),seq=[...Array(len)].map((_,i)=>unit[i%unit.length]);
+  const idx=L==='easy'?len-1:rnd(unit.length,len-1),ans=seq[idx];
+  const draw=id=>shapeSVG(id,PAT_SH[id],0,'pat-sh');
+  return {vi:'Theo quy luật, hình nào điền vào chỗ trống?',en:'According to the pattern, what is the figure in the space provided?',
+    fig:`<div class="ol-shapes">${seq.map((id,i)=>i===idx?'<span class="ol-blank sq">?</span>':draw(id)).join('')}</div>`,
+    ans,choice:true,opts:olOpts(ans,[...new Set(unit),ids[4]]),label:draw,
+    explain:`Nhóm hình lặp lại: ${unit.map(draw).join('')} → chỗ trống là ${draw(ans)}.`};
+}
+function olSegments(L){
+  if(L==='hard'&&Math.random()<.5){
+    const k=rnd(3,4),ans=k+k*(k-1)/2,xs=[...Array(k)].map((_,i)=>30+i*(180/(k-1))+(i&&i<k-1?rnd(-12,12):0)),lab='ABCD';
+    const svg=`<svg viewBox="0 0 240 190" width="300" stroke="#6d4bd8" stroke-width="3" stroke-linecap="round">`+
+      xs.map(x=>`<line x1="120" y1="25" x2="${x}" y2="160"/>`).join('')+`<line x1="${xs[0]}" y1="160" x2="${xs[k-1]}" y2="160"/>`+
+      `<g stroke="none" fill="#2b3150" font-size="17" font-weight="800" text-anchor="middle"><circle cx="120" cy="25" r="5"/><text x="120" y="15">O</text>`+
+      xs.map((x,i)=>`<circle cx="${x}" cy="160" r="5"/><text x="${x}" y="184">${lab[i]}</text>`).join('')+`</g></svg>`;
+    return {vi:'Hình dưới đây có tất cả bao nhiêu đoạn thẳng?',en:'How many line segments are there in the figure below?',fig:svg,ans,
+      explain:`Đoạn nối O với các điểm dưới: ${k} đoạn. Trên đường nằm ngang có ${k} điểm: ${sumStr([...Array(k-1)].map((_,i)=>k-1-i))} = ${k*(k-1)/2} đoạn. Tổng: ${k} + ${k*(k-1)/2} = <b>${ans}</b> đoạn.`};
+  }
+  const n=L==='easy'?3:L==='mid'?rnd(4,5):rnd(5,6),ans=n*(n-1)/2,lab='ABCDEF';
+  const xs=[...Array(n)].map((_,i)=>20+i*(260/(n-1))+(i&&i<n-1?rnd(-14,14):0));
+  const parts=[...Array(n-1)].map((_,i)=>n-1-i);
+  return {vi:'Hình dưới đây có tất cả bao nhiêu đoạn thẳng?',en:'How many line segments are there in the figure below?',
+    fig:`<svg viewBox="0 0 300 70" width="380"><line x1="20" y1="28" x2="280" y2="28" stroke="#6d4bd8" stroke-width="4" stroke-linecap="round"/>`+
+      xs.map((x,i)=>`<circle cx="${x}" cy="28" r="6" fill="#2b3150"/><text x="${x}" y="60" font-size="18" font-weight="800" text-anchor="middle" fill="#2b3150">${lab[i]}</text>`).join('')+'</svg>',
+    ans,explain:`Từ A có ${n-1} đoạn, từ B có ${n-2} đoạn (không đếm lại BA)… Tổng: ${sumStr(parts)} = <b>${ans}</b> đoạn thẳng.`};
+}
+
+/* ----- 5. Tổ hợp ----- */
+function olCoins(L){
+  const N=pick(OL_NAMES);
+  if(L==='easy'){const a=rnd(6,24),ans=Math.floor(a/5);
+    return {vi:`${N} có <b>${a}</b> đồng xu loại 1 đồng. Hỏi ${N} đổi được nhiều nhất bao nhiêu đồng xu loại 5 đồng?`,
+      en:`${N} has ${a} $1 coins. At most how many $5 coins can ${N} exchange?`,ans,explain:`Cứ 5 đồng xu 1 đồng đổi được 1 đồng xu 5 đồng. ${a} gồm ${ans} lần 5${a%5?` và thừa ${a%5}`:''} → <b>${ans}</b> đồng xu.`}}
+  if(L==='mid'){const a=rnd(4,15),b=rnd(4,15),tot=a+2*b,ans=Math.floor(tot/5);
+    return {vi:`${N} có <b>${a}</b> đồng xu loại 1 đồng và <b>${b}</b> đồng xu loại 2 đồng. Hỏi ${N} đổi được nhiều nhất bao nhiêu đồng xu loại 5 đồng?`,
+      en:`${N} has ${a} $1 coins and ${b} $2 coins. At most how many $5 coins can ${N} exchange?`,ans,
+      explain:`${b} đồng xu 2 đồng là ${2*b} đồng. Tổng: ${a} + ${2*b} = ${tot} đồng. ${tot} gồm ${ans} lần 5${tot%5?` và thừa ${tot%5}`:''} → <b>${ans}</b> đồng xu.`}}
+  const a=rnd(5,15),b=rnd(5,15),c=rnd(2,8),tot=a+2*b+5*c,ans=Math.floor(tot/10);
+  return {vi:`${N} có <b>${a}</b> đồng xu 1 đồng, <b>${b}</b> đồng xu 2 đồng và <b>${c}</b> đồng xu 5 đồng. Hỏi ${N} đổi được nhiều nhất bao nhiêu tờ 10 đồng?`,
+    en:`${N} has ${a} $1 coins, ${b} $2 coins and ${c} $5 coins. At most how many $10 notes can ${N} exchange?`,ans,
+    explain:`Tổng số tiền: ${a} + ${2*b} + ${5*c} = ${tot} đồng. ${tot} gồm ${ans} lần 10${tot%10?` và thừa ${tot%10}`:''} → <b>${ans}</b> tờ.`};
+}
+function olSmallest(L){
+  const lens={easy:[2,2,2,2],mid:shuffle([4,4,4,3]),hard:shuffle([8,8,7,7])}[L],full=Math.max(...lens);
+  let nums;
+  do{const pre=String(rnd(1,9))+String(rnd(0,9))+(L==='hard'?String(rnd(0,9)):'');
+    nums=lens.map(l=>{if(l<full)return String(rnd(5,9))+[...Array(l-1)].map(()=>rnd(0,9)).join('');   // số ít chữ số nhưng chữ số đầu to, dễ nhầm
+      let s=(L==='easy'?pre.slice(0,1):pre);while(s.length<l)s+=rnd(0,9);return s.slice(0,l)})}
+  while(new Set(nums).size<4);
+  const ans=nums.reduce((m,x)=>(x.length<m.length||(x.length===m.length&&x<m))?x:m);
+  return {vi:'Số nào dưới đây nhỏ nhất?',en:'Which number below is the smallest?',big:nums.join(';  '),ans,choice:true,opts:shuffle(nums),
+    explain:(L==='easy'?'':'Số có ít chữ số hơn thì nhỏ hơn. ')+`Các số cùng số chữ số thì so từng chữ số từ trái sang phải. Số nhỏ nhất là <b>${ans}</b>.`};
+}
+function olBetween(L){
+  const [lo,hi]=L==='easy'?[5,15]:pick([[10,25],[20,40],[15,30]]),n=L==='easy'?5:7,inR=v=>v>lo&&v<hi;
+  let vals;do{vals=[...new Set([...Array(n)].map(()=>rnd(Math.max(1,lo-12),hi+15)))]}while(vals.length<n||vals.includes(lo)||vals.includes(hi)||vals.filter(inR).length<2||vals.filter(inR).length===n);
+  const items=L==='easy'?vals.map(String):vals.map(makeExpr),ans=vals.filter(inR).length;
+  return {vi:L==='easy'?`Trong các số dưới đây, có bao nhiêu số lớn hơn ${lo} và nhỏ hơn ${hi}?`:`Tính kết quả các phép tính dưới đây. Có bao nhiêu kết quả nằm giữa ${lo} và ${hi}?`,
+    en:L==='easy'?`How many numbers below are greater than ${lo} and less than ${hi}?`:`According to the answers below, how many numbers are between ${lo} and ${hi}?`,
+    big:items.slice(0,4).join(';   ')+(items.length>4?'<br>'+items.slice(4).join(';   '):''),ans,
+    explain:(L==='easy'?'':`Kết quả: ${vals.join(', ')}. `)+`Các số nằm giữa ${lo} và ${hi}: ${vals.filter(inR).join(', ')} → <b>${ans}</b> số.`};
+}
+function olOneDigit(L){
+  const n=L==='easy'?5:7,one=v=>v<10;
+  let vals;do{vals=[...new Set([...Array(n)].map(()=>Math.random()<.45?rnd(1,9):rnd(10,40)))]}while(vals.length<n||vals.filter(one).length<2||vals.filter(one).length===n);
+  const items=L==='easy'?vals.map(String):vals.map(makeExpr),ans=vals.filter(one).length;
+  return {vi:L==='easy'?'Trong các số dưới đây, có bao nhiêu số có một chữ số?':'Tính kết quả các phép tính dưới đây. Có bao nhiêu kết quả là số có một chữ số?',
+    en:L==='easy'?'How many 1-digit numbers are there below?':'According to the values of the expressions below, how many 1-digit numbers are there?',
+    big:items.slice(0,4).join(';   ')+(items.length>4?'<br>'+items.slice(4).join(';   '):''),ans,
+    explain:(L==='easy'?'':`Kết quả: ${vals.join(', ')}. `)+`Số có một chữ số (từ 0 đến 9): ${vals.filter(one).join(', ')} → <b>${ans}</b> số.`};
+}
+function olDigits(L){
+  if(L==='easy'){let D;do{D=[...new Set([...Array(3)].map(()=>rnd(1,9)))]}while(D.length<3);
+    const s=[...D].sort((a,b)=>b-a),ans=s[0]*10+s[1];
+    return {vi:`Từ ba chữ số <b>${D.join(', ')}</b>, hãy lập số lớn nhất có hai chữ số khác nhau.`,en:`Use two different digits from ${D.join(', ')} to form the greatest 2-digit number.`,
+      ans,explain:`Chữ số lớn nhất (${s[0]}) đứng hàng chục, lớn thứ hai (${s[1]}) đứng hàng đơn vị: <b>${ans}</b>.`}}
+  if(L==='mid'){let D;do{D=[...new Set([...Array(5)].map(()=>rnd(0,9)))]}while(D.length<4||D.filter(d=>d%2).length<1);
+    let best=-1;for(const a of D)for(const b of D)if(a&&a!==b&&b%2&&a*10+b>best)best=a*10+b;
+    return {vi:`Từ các chữ số <b>${D.join(', ')}</b>, hãy lập số lẻ lớn nhất có hai chữ số khác nhau.`,en:`Use two different digits from ${D.join(', ')} to form the greatest 2-digit odd number.`,
+      ans:best,explain:`Số lẻ phải có chữ số hàng đơn vị lẻ. Chọn hàng chục lớn nhất có thể (${Math.floor(best/10)}), rồi chữ số lẻ lớn nhất còn lại (${best%10}): <b>${best}</b>.`}}
+  let D;do{D=[...new Set([0,...[...Array(8)].map(()=>rnd(1,9))])]}while(D.length<7||D.filter(d=>d%2).length<3);
+  D.sort((a,b)=>a-b);let best=-1,pair;
+  for(const a of D)for(const b of D)for(const c of D)for(const d of D){
+    if(!a||!c||!(b%2)||!(d%2)||new Set([a,b,c,d]).size<4)continue;const s=a*10+b+c*10+d;if(s>best){best=s;pair=[a*10+b,c*10+d]}}
+  return {vi:`Chọn 4 chữ số khác nhau trong các chữ số <b>${D.join(', ')}</b> để lập hai số lẻ có hai chữ số rồi cộng lại. Tổng lớn nhất là bao nhiêu?`,
+    en:`Choose 4 digits, without repetition, from ${D.join(', ')} to form two 2-digit odd numbers and add them up. What is the maximum value of the sum?`,
+    ans:best,explain:`Hàng chục quan trọng hơn nên dùng 2 chữ số lớn nhất có thể cho hàng chục, hàng đơn vị dùng 2 chữ số lẻ lớn nhất còn lại: ${pair[0]} + ${pair[1]} = <b>${best}</b>.`};
+}
+
+const OL_TOPICS={
+  logic:{vi:'Tư duy logic',en:'Logical Thinking',gens:[olLine,olLetters,olDays,olAge,olGroups]},
+  arith:{vi:'Tính nhanh',en:'Arithmetic',gens:[olColumn,olSumPairs,olMissing,olRepeat,olOrder]},
+  numth:{vi:'Số học',en:'Number Theory',gens:[olPack,olSigns,olParity,olSeq,olMaxEven]},
+  geo:{vi:'Hình học',en:'Geometry',gens:[olCubes,olSquares,olSides,olShapePat,olSegments]},
+  combo:{vi:'Tổ hợp',en:'Combinatorics',gens:[olCoins,olSmallest,olBetween,olOneDigit,olDigits]}
+};
+const olStrip=h=>h.replace(/<br>/g,'. ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+const olSpeak=t=>t.replace(/−/g,' trừ ').replace(/\+/g,' cộng ').replace(/=/g,' bằng ').replace(/\?/g,' mấy ').replace(/;/g,',');
+function makeOlym(key){
+  const exam=key==='exam';
+  return {
+    rounds(){return this.list?this.list.length:isBaby()?5:8},
+    lv(){return S.level==='baby'?'easy':S.level},
+    init(stage){
+      stage.innerHTML=`<div class="ol-wrap"><div class="ol-left">
+        <div class="ol-q"><span class="ol-topic"></span><div class="ol-tools"><button class="ol-enb" aria-label="Hiện đề tiếng Anh">EN</button><button class="ol-spk" aria-label="Nghe lại">🔊</button></div>
+          <div class="ol-vi"></div><div class="ol-en" hidden></div></div>
+        <div class="ol-fig" hidden></div><div class="ol-explain" hidden></div></div>
+        <div class="ol-right"></div></div>`;
+      const q=s=>stage.querySelector(s);
+      Object.assign(this,{topicEl:q('.ol-topic'),viEl:q('.ol-vi'),enEl:q('.ol-en'),figEl:q('.ol-fig'),exEl:q('.ol-explain'),right:q('.ol-right'),enBtn:q('.ol-enb')});
+      this.showEn=CFG.olEn!=null?CFG.olEn:S.level==='hard';
+      this.enBtn.onclick=()=>{this.showEn=!this.showEn;CFG.olEn=this.showEn;save();this.paintEn();sfx.tap()};
+      q('.ol-spk').onclick=()=>this.say();
+      this.list=null;this.nRight=0;
+      if(exam){ // thi thử: mỗi chủ đề 5 câu (mức Dễ: 2 câu), theo thứ tự như đề thật
+        const per=this.lv()==='easy'?2:5;
+        this.list=Object.entries(OL_TOPICS).flatMap(([k,t])=>shuffle(t.gens).slice(0,per).map(g=>[k,g]));
+        this.t0=Date.now();clearInterval(this.tm);this.tm=setInterval(()=>this.paintTopic(),1000);
+      }else{const t=OL_TOPICS[key];this.deck=makeDeck(()=>t.gens.map(g=>[key,g]))}
+    },
+    stop(){clearInterval(this.tm)},
+    paintEn(){this.enBtn.classList.toggle('on',this.showEn);this.enEl.hidden=!this.showEn||!this.q||!this.q.en},
+    paintTopic(){
+      if(!this.q) return;const t=OL_TOPICS[this.q.topic];
+      if(!exam){this.topicEl.textContent=`${t.vi} · ${t.en}`;return}
+      const sec=Math.floor((Date.now()-this.t0)/1000);
+      this.topicEl.textContent=`Câu ${Math.min(R.i+1,this.list.length)}/${this.list.length} · ${t.vi} · ⏱ ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;
+    },
+    question(){
+      const [topic,gen]=this.list?this.list[R.i]:this.deck();
+      const q=this.q=Object.assign({topic},gen(this.lv()));
+      this.viEl.innerHTML=q.vi;this.enEl.textContent=q.en||'';this.paintEn();this.paintTopic();
+      const fig=(q.big?`<div class="ol-big">${q.big}</div>`:'')+(q.fig||'');
+      this.figEl.innerHTML=fig;this.figEl.hidden=!fig;
+      this.exEl.innerHTML=q.explain;this.exEl.hidden=true;
+      this.right.innerHTML='';
+      if(q.choice){const row=el('div','ans-row');this.right.appendChild(row);this.box=row;
+        ansButtons(row,q.opts,q.label||null,(b,v)=>this.check(v,b));
+        if(q.txt) row.querySelectorAll('.ans').forEach(b=>b.classList.add('txt'));}
+      else this.numpad();
+      setTimeout(()=>{if(G===this&&!R.locked)this.say()},250);
+    },
+    say(){const q=this.q;if(!q)return;speak(olSpeak(olStrip(q.vi)+(q.sayBig&&q.big?'. '+olStrip(q.big):'')))},
+    describe(){const q=this.q;return `[${OL_TOPICS[q.topic].vi}] ${olStrip(q.vi)}${q.big?' '+olStrip(q.big):''} → ${q.label?olStrip(q.label(q.ans)):q.ans}`},
+    numpad(){
+      this.val='';this.box=null;
+      this.right.innerHTML=`<div class="np-box">?</div><div class="np">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}
+        <button class="del" data-k="del" aria-label="Xoá">⌫</button><button data-k="0">0</button><button class="ok" data-k="ok" aria-label="Xong">✓</button></div>`;
+      this.npBox=this.right.querySelector('.np-box');
+      this.right.querySelectorAll('.np button').forEach(b=>b.onclick=()=>this.key(b.dataset.k,b));
+    },
+    key(k,b){
+      if(R.locked) return;
+      if(k==='ok'){if(this.val!=='')this.check(+this.val,this.npBox);return}
+      sfx.tap();this.npBox.classList.remove('bad');
+      if(k==='del')this.val=this.val.slice(0,-1);else if(this.val.length<4)this.val=(this.val==='0'?'':this.val)+k;
+      this.npBox.textContent=this.val||'?';
+    },
+    showRight(){
+      if(this.box){const c=this.box.querySelector(`.ans[data-v="${CSS.escape(String(this.q.ans))}"]`);c&&c.classList.add('glow')}
+      else{this.npBox.textContent=this.q.ans;this.npBox.classList.add('ok')}
+    },
+    check(v,b){
+      if(R.locked) return;
+      const ok=String(v)===String(this.q.ans);
+      if(exam) return this.examAnswer(ok,b);
+      if(ok){
+        if(this.box) ansRight(this.box,b);else this.npBox.classList.add('ok');
+        this.exEl.hidden=false;
+        win(2600,w=>[{text:w,lang:'vi'}]);
+      }else{
+        const m=miss(b);
+        if(!this.box){this.npBox.classList.add('bad');this.val=''}
+        if(m===1&&!isBaby()) speak('Chưa đúng rồi, con đọc lại đề và thử lại nhé');
+        if(m>=hintAt()){this.exEl.hidden=false;this.showRight();speak('Con xem cách giải rồi chọn lại đáp án nhé')}
+      }
+    },
+    examAnswer(ok,b){ // thi thử: mỗi câu chỉ trả lời một lần, sai thì xem cách giải rồi sang câu sau
+      R.locked=true;const st=gstat(R.name);
+      if(ok){st.q++;st.right++;this.nRight++;R.earned++;addStars(1);sfx.ok();praise(pick(PRAISE)+' ⭐');
+        if(this.box)ansRight(this.box,b);else this.npBox.classList.add('ok');
+        setTimeout(()=>{if(G===this)this.next()},1300);return}
+      st.q++;miss(b);this.showRight();this.exEl.hidden=false;
+      if(!this.box)this.npBox.classList.add('bad');
+      const nb=el('button','btn primary ol-next',R.i+1<this.list.length?'Câu tiếp ▶':'Xem kết quả ▶');nb.onclick=()=>this.next();this.right.appendChild(nb);
+    },
+    next(){R.i++;updateProgress();nextQ()},
+    rating(){if(!this.list)return null;const p=this.nRight/this.list.length;return p>=.9?3:p>=.6?2:1},
+    summary(){if(!this.list)return '';const sec=Math.floor((Date.now()-this.t0)/1000);
+      return `Đúng ${this.nRight}/${this.list.length} câu · ${Math.floor(sec/60)} phút ${sec%60} giây. `}
+  };
+}
+const OLYM={};['logic','arith','numth','geo','combo','exam'].forEach(k=>OLYM[k]=makeOlym(k));
+
 /* ================= Wiring ================= */
 function renderLevels(){
   document.querySelectorAll('.levels .lv').forEach(b=>b.classList.toggle('on',b.dataset.level===S.level));
@@ -2627,7 +3141,14 @@ const ISLANDS={
     {id:'tone',icon:'🎵',name:()=>'Đặt dấu thanh'},
     {id:'read',icon:'📖',name:()=>'Đọc từ chọn hình'},
     {id:'fill',icon:'✍️',name:()=>'Điền chữ thiếu'},
-    {id:'sentence',icon:'🧱',name:()=>'Xếp câu'}]}
+    {id:'sentence',icon:'🧱',name:()=>'Xếp câu'}]},
+  olym:{title:'🏆 Đảo Tư Duy · Toán Olympic',games:[
+    {id:'logic',icon:'🧠',name:()=>'Tư duy logic'},
+    {id:'arith',icon:'➗',name:()=>'Tính nhanh'},
+    {id:'numth',icon:'🔢',name:()=>'Số học'},
+    {id:'geo',icon:'📐',name:()=>'Hình học'},
+    {id:'combo',icon:'🎲',name:()=>'Tổ hợp'},
+    {id:'exam',icon:'📝',name:()=>S.level==='baby'||S.level==='easy'?'Thi thử 10 câu':'Thi thử 25 câu'}]}
 };
 document.querySelectorAll('.island[data-island]').forEach(b=>{const s=b.querySelector('small');if(s)s.textContent=ISLANDS[b.dataset.island].games.length+' trò chơi'});
 
@@ -2669,6 +3190,18 @@ function islandArt(id){
       <path d="M98 6c-6 0-9 11-9 22 0 11 4 20 5 26h8c1-6 5-15 5-26 0-11-3-22-9-22z" fill="#ff7a7a"/>
       ${T(98,32,'ABC',11,'#3b3550')}<path d="M94 54l-2 7M102 54l2 7" stroke="#fff" stroke-width="1.4"/><rect x="90" y="60" width="16" height="9" rx="2" fill="#a8743f"/></g>
       <g class="isl-float" style="animation-delay:-1.5s"><path d="M158 14h30a6 6 0 0 1 6 6v13a6 6 0 0 1-6 6h-20l-7 7v-7h-3a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z" fill="#fff"/>${T(173,32,'Hi!',13,'#3b82f6')}</g>`;
+  }else if(id==='olym'){
+    top=`<path d="M78 98h44l-4-8H82z" fill="#b97a1d"/><rect x="88" y="80" width="24" height="10" rx="2" fill="#d99a2b"/><rect x="96" y="70" width="8" height="12" fill="#f0b43c"/>
+      <path d="M78 34h44v12c0 15-10 26-22 26S78 61 78 46z" fill="#ffd23f" stroke="#fff" stroke-width="2.5"/>
+      <path d="M78 40h-8c0 12 6 18 12 19M122 40h8c0 12-6 18-12 19" stroke="#ffd23f" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M100 41l3 6 6.5 1-4.7 4.6 1.1 6.4-5.9-3.1-5.9 3.1 1.1-6.4-4.7-4.6 6.5-1z" fill="#fff6c8"/>
+      <path d="M85 38v10" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+      <rect x="46" y="84" width="20" height="14" rx="3" fill="#5aa9ff" stroke="#fff" stroke-width="2"/>${T(56,95,'+',12)}
+      <rect x="134" y="86" width="20" height="14" rx="3" fill="#ff7a7a" stroke="#fff" stroke-width="2"/>${T(144,97,'?',12)}`;
+    behind=`<g class="isl-float"><circle cx="30" cy="34" r="13" fill="#fff6a8" stroke="#fff" stroke-width="2"/><rect x="25" y="46" width="10" height="7" rx="2" fill="#9aa6bd"/>
+      <path d="M26 32q4-6 8 0" stroke="#f5a623" stroke-width="2" fill="none"/></g>
+      <g class="isl-float" style="animation-delay:-2s"><path d="M168 16l3 7 7.5 1-5.5 5 1.5 7.5-6.5-3.7-6.5 3.7 1.5-7.5-5.5-5 7.5-1z" fill="#fff" opacity=".95"/></g>
+      <path d="M146 40l1.6 3.6 3.6 1.6-3.6 1.6-1.6 3.6-1.6-3.6-3.6-1.6 3.6-1.6z" fill="#fff" opacity=".9"/>`;
   }else{
     top=`<rect x="44" y="52" width="6" height="52" rx="3" fill="#7bc96f"/><rect x="54" y="64" width="6" height="40" rx="3" fill="#5fb85a"/>
       <path d="M44 66h6M44 80h6M44 93h6M54 78h6M54 91h6" stroke="#4e9e48" stroke-width="2"/>
