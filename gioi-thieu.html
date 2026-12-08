@@ -119,6 +119,15 @@
     section{padding:40px 0}
   }
 .mail-alt a{color:#2563eb;font-weight:800}
+.ref-box{background:#fff8ec;border:2px dashed #ffc978;border-radius:14px;padding:10px 12px;margin:10px 0 4px;font-size:15px;text-align:left}
+.ref-box label{display:block;font-weight:800;margin-bottom:6px}
+.ref-row{display:flex;gap:8px}
+.ref-row input{flex:1;min-width:0;font:inherit;font-size:16px;padding:8px 10px;border:2px solid #e3e7f0;border-radius:10px;text-transform:uppercase}
+.ref-row .btn{padding:8px 14px;font-size:15px}
+.ref-msg{color:#b91c1c;font-weight:700;margin:6px 0 0;min-height:0}
+.ref-msg:empty{display:none}
+#refOn{margin:0;font-weight:700}
+#refOff{color:#2563eb;font-weight:800}
 .pro{display:inline-block;background:#fff3c4;color:#a16207;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:800;margin-left:4px;vertical-align:middle;white-space:nowrap}
 </style>
 </head>
@@ -282,6 +291,17 @@
         <h3>Bản đầy đủ</h3>
         <p class="pp"><s id="oldPrice" hidden></s> <span id="nowPrice"></span></p>
         <p class="pnote" id="saleNote">Mua một lần, dùng mãi</p>
+        <div class="ref-box" id="refBox">
+          <div id="refForm">
+            <label for="refCode">Có mã giới thiệu? Mua chỉ <b id="refPriceTxt"></b></label>
+            <div class="ref-row">
+              <input id="refCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ví dụ GT-LAN-7K2">
+              <button class="btn" id="refOk" type="button">Áp dụng</button>
+            </div>
+            <p class="ref-msg" id="refMsg"></p>
+          </div>
+          <p id="refOn" hidden>🎉 Mã giới thiệu <b id="refOnCode"></b> đã được ghi sẵn trong email mua. <a href="#" id="refOff">Bỏ mã</a></p>
+        </div>
         <ul>
           <li>✅ Đủ <b>29 trò chơi</b>, có Tàu tính nhẩm, Xếp câu</li>
           <li>✅ <b>TIMO mô phỏng</b> (6–8+ tuổi): 5 chủ đề Toán Olympic và thi thử 25 câu có lời giải</li>
@@ -321,23 +341,80 @@
   if (FEEDBACK_URL) { const a = document.getElementById('fbLink'); a.href = FEEDBACK_URL; a.hidden = false; }
 
   // Giá: nên giống APP_CONFIG trong index.html. CONTACT_URL = link Zalo/Facebook để phụ huynh xin mã ('' = mở app).
-  const PRICE = '59.000đ', SALE_PRICE = '', SALE_UNTIL = '',
-    CONTACT_URL = 'mailto:daohocvui@gmail.com?subject=' + encodeURIComponent('Mua Bản đầy đủ Đảo Học Vui') +
-      '&body=' + encodeURIComponent('Xin chào Đảo Học Vui,\n\nMình muốn mua Bản đầy đủ.\nSố iPad cần mã: 1\n\nCảm ơn bạn!');
+  // REF_PRICE = giá khi có mã giới thiệu (giống refPrice trong index.html). '' = tắt mã giới thiệu.
+  const PRICE = '59.000đ', REF_PRICE = '49.000đ', SALE_PRICE = '', SALE_UNTIL = '';
+  const MAIL = 'daohocvui@gmail.com', SUBJECT = 'Mua Bản đầy đủ Đảo Học Vui';
+  // Google Form ghi lại mỗi lần bấm nút mua: giống buyForm trong index.html. url '' = tắt.
+  const BUY_FORM = { url: 'https://docs.google.com/forms/d/e/1FAIpQLSd9fYuYpA6V2pKB4Lo3poOpPv9FlrSIlNLdqH1RPtfy4Zbd8Q/formResponse',
+    ref: 'entry.30383251', price: 'entry.596578583', from: 'entry.1140301436' };
   const d = new Date(), todayStr = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const onSale = SALE_PRICE && SALE_UNTIL && todayStr <= SALE_UNTIL;
   const $id = id => document.getElementById(id);
-  $id('nowPrice').textContent = onSale ? SALE_PRICE : PRICE;
-  if (onSale) {
-    $id('oldPrice').textContent = PRICE; $id('oldPrice').hidden = false; $id('saleTag').hidden = false;
-    $id('saleNote').textContent = 'Ưu đãi đến hết ' + SALE_UNTIL.split('-').reverse().join('/') + ' · mua một lần, dùng mãi';
+
+  // Mã giới thiệu GT-TEN-XXX: phải giống validRef trong index.html và tao-ma.html
+  const SALT = 'dao-hoc-vui-2026', AB = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  function check3(body) {
+    let h = 2166136261;
+    for (const c of body + SALT) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; }
+    let s = ''; for (let i = 0; i < 3; i++) { s += AB[h % 32]; h = Math.floor(h / 32); }
+    return s;
   }
-  if (CONTACT_URL) { $id('buyLink').href = CONTACT_URL; $id('buyLink').removeAttribute('target'); }
-  // Máy chưa cài ứng dụng thư thì link mailto: không chạy → mở Gmail trên web hoặc chép địa chỉ
-  const MAIL = 'daohocvui@gmail.com';
-  $id('gmailLink').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(MAIL) +
-    '&su=' + encodeURIComponent('Mua Bản đầy đủ Đảo Học Vui') +
-    '&body=' + encodeURIComponent('Xin chào Đảo Học Vui,\n\nMình muốn mua Bản đầy đủ.\nSố iPad cần mã: 1\n\nCảm ơn bạn!');
+  function validRef(raw) {
+    const s = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!s.startsWith('GT')) return '';
+    const name = s.slice(2, -3), chk = s.slice(-3);
+    return name.length >= 2 && name.length <= 12 && check3('GT~' + name) === chk ? `GT-${name}-${chk}` : '';
+  }
+  let ref = '';
+  try {
+    const u = new URL(location.href);
+    ref = validRef(u.searchParams.get('ref')) || validRef(localStorage.getItem('dhv-ref'));
+  } catch (_) {}
+  if (!REF_PRICE) ref = '';
+
+  function body() {
+    return 'Xin chào Đảo Học Vui,\n\nMình muốn mua Bản đầy đủ.\nSố iPad cần mã: 1\n' +
+      (ref ? `Mã giới thiệu: ${ref} (giá ${REF_PRICE})\n` : '') + '\nCảm ơn bạn!';
+  }
+  function paint() {
+    const price = ref ? REF_PRICE : onSale ? SALE_PRICE : PRICE;
+    $id('nowPrice').textContent = price;
+    $id('oldPrice').textContent = PRICE; $id('oldPrice').hidden = price === PRICE;
+    $id('saleTag').hidden = !(ref || onSale); $id('saleTag').textContent = ref ? 'Giá giới thiệu' : 'Giá ra mắt';
+    $id('saleNote').textContent = ref ? 'Có mã giới thiệu · mua một lần, dùng mãi'
+      : onSale ? 'Ưu đãi đến hết ' + SALE_UNTIL.split('-').reverse().join('/') + ' · mua một lần, dùng mãi' : 'Mua một lần, dùng mãi';
+    $id('refBox').hidden = !REF_PRICE; $id('refPriceTxt').textContent = REF_PRICE;
+    $id('refForm').hidden = !!ref; $id('refOn').hidden = !ref; $id('refOnCode').textContent = ref;
+    $id('buyLink').href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent(SUBJECT) + '&body=' + encodeURIComponent(body());
+    $id('buyLink').removeAttribute('target');
+    // Máy chưa cài ứng dụng thư thì link mailto: không chạy → mở Gmail trên web hoặc chép địa chỉ
+    $id('gmailLink').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(MAIL) +
+      '&su=' + encodeURIComponent(SUBJECT) + '&body=' + encodeURIComponent(body());
+    // Bấm "Chơi" thì mang mã sang app để app nhớ trên iPad này
+    document.querySelectorAll('a[href^="./"]').forEach(a => { a.href = './' + (ref ? '?ref=' + ref : ''); });
+    try { ref ? localStorage.setItem('dhv-ref', ref) : localStorage.removeItem('dhv-ref'); } catch (_) {}
+  }
+  function applyRef() {
+    const c = validRef($id('refCode').value);
+    if (!c) { $id('refMsg').textContent = 'Mã giới thiệu chưa đúng, bố mẹ kiểm tra lại giúp nhé.'; return; }
+    ref = c; $id('refMsg').textContent = ''; $id('refCode').value = ''; paint();
+  }
+  // Báo về Google Form khi bấm nút mua (chỉ mã giới thiệu, giá, nơi bấm; không có thông tin cá nhân)
+  function logBuy(from) {
+    if (!BUY_FORM.url) return;
+    const d = new URLSearchParams();
+    if (BUY_FORM.ref) d.set(BUY_FORM.ref, ref || '(không có)');
+    if (BUY_FORM.price) d.set(BUY_FORM.price, $id('nowPrice').textContent);
+    if (BUY_FORM.from) d.set(BUY_FORM.from, from);
+    try { if (!(navigator.sendBeacon && navigator.sendBeacon(BUY_FORM.url, d))) fetch(BUY_FORM.url, { method: 'POST', mode: 'no-cors', body: d }); } catch (_) {}
+  }
+  $id('buyLink').addEventListener('click', () => logBuy('Trang giới thiệu · gửi email'));
+  $id('gmailLink').addEventListener('click', () => logBuy('Trang giới thiệu · Gmail'));
+  $id('copyMail').addEventListener('click', () => logBuy('Trang giới thiệu · chép email'));
+  $id('refOk').onclick = applyRef;
+  $id('refCode').onkeydown = e => { if (e.key === 'Enter') applyRef(); };
+  $id('refOff').onclick = e => { e.preventDefault(); ref = ''; paint(); };
+  paint();
   $id('copyMail').onclick = e => {
     e.preventDefault();
     const ok = () => { e.target.textContent = 'Đã chép ✓'; setTimeout(() => e.target.textContent = 'Chép địa chỉ email', 2000); };

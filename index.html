@@ -672,6 +672,10 @@ svg.art{width:1.15em;height:1.15em;display:block;overflow:visible}
 .unlock-price .old{color:var(--muted);font-size:22px;font-weight:700;margin-right:6px}
 .unlock-price .sale-tag{display:inline-block;vertical-align:middle;background:#ff5f7e;color:#fff;font-size:15px;border-radius:999px;padding:3px 12px;margin-left:6px}
 .unlock-price small{display:block;font-size:16px;color:var(--muted);font-weight:700;margin-top:2px}
+.ref-box{background:#fff8ec;border:2px dashed #ffc978;border-radius:16px;padding:12px 14px;margin:0 0 14px}
+.ref-box label{display:block;font-weight:800;margin-bottom:8px}
+.ref-box .unlock-form{margin:0}
+.ref-on{margin:0;font-weight:700;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .unlock-form{display:flex;gap:10px;flex-wrap:wrap}
 #unlockCode{font:inherit;font-size:22px;padding:12px 14px;border-radius:14px;border:3px solid #dfe3ee;flex:1;min-width:220px;
   text-transform:uppercase;letter-spacing:1px;color:var(--ink)}
@@ -944,6 +948,17 @@ svg.art{width:1.15em;height:1.15em;display:block;overflow:visible}
       </ul>
       <p class="empty trial-note" style="text-align:center;margin-bottom:8px">Chưa mua vẫn được chơi thử mỗi trò nâng cao <b class="trial-n"></b> lượt (trò có nhãn 🎁).</p>
       <p class="unlock-price"></p>
+      <div class="ref-box">
+        <div class="ref-form">
+          <label for="refCode">Có mã giới thiệu? Nhập để mua giá <b class="ref-price"></b></label>
+          <div class="unlock-form">
+            <input id="refCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Ví dụ GT-LAN-7K2">
+            <button class="btn" id="refOk">Áp dụng</button>
+          </div>
+          <p class="vnote" id="refMsg"></p>
+        </div>
+        <p class="ref-on" hidden>🎉 Đang dùng mã giới thiệu <b></b>. Mã đã được ghi sẵn trong email mua. <button class="btn small" id="refOff">Bỏ mã</button></p>
+      </div>
       <h4 class="unlock-h">Cách nhận mã</h4>
       <ol class="unlock-steps">
         <li>Gửi email bằng nút bên dưới (đã soạn sẵn nội dung). Nút "Gửi email" không mở được thì bấm "Mở bằng Gmail" hoặc chép địa chỉ</li>
@@ -1114,6 +1129,9 @@ svg.art{width:1.15em;height:1.15em;display:block;overflow:visible}
    freeKids     : số hồ sơ bé tối đa ở bản miễn phí
    trialPlays   : số lượt chơi thử mỗi trò của Bản đầy đủ (tính theo iPad). Để 0 thì không cho chơi thử
    price        : giá gốc hiển thị ở màn hình mở khoá
+   refPrice     : giá khi phụ huynh nhập mã giới thiệu (GT-TEN-XXX, tạo trong tao-ma.html). Để '' thì tắt mã giới thiệu
+   buyForm      : Google Form nhận báo mỗi lần phụ huynh bấm nút gửi email mua. Chỉ gửi mã giới thiệu, giá và nơi bấm,
+                  không gửi tên, email hay dữ liệu của bé. url = link .../formResponse; ref/price/from = mã entry.xxx của từng câu hỏi
    salePrice    : giá ra mắt (giảm giá). Để '' thì không giảm
    saleUntil    : ngày cuối cùng của giá ra mắt (năm-tháng-ngày). Qua ngày này app tự hiện giá gốc
    contact      : cách liên hệ để lấy mã. Để '' mục nào thì ẩn mục đó
@@ -1132,6 +1150,8 @@ const APP_CONFIG={
   freeKids:2,
   trialPlays:5,
   price:'59.000đ',
+  refPrice:'49.000đ',
+  buyForm:{url:'https://docs.google.com/forms/d/e/1FAIpQLSd9fYuYpA6V2pKB4Lo3poOpPv9FlrSIlNLdqH1RPtfy4Zbd8Q/formResponse',ref:'entry.30383251',price:'entry.596578583',from:'entry.1140301436'},  // Google Form ghi lại mỗi lần bấm nút mua (xem HUONG-DAN-THU-NGHIEM.md). url '' = tắt
   salePrice:'',
   saleUntil:'',
   contact:{zalo:'',facebook:'',email:'daohocvui@gmail.com',
@@ -4256,9 +4276,21 @@ function codeCheck(body){
 }
 function validCode(raw){
   let c=String(raw).toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(!c.startsWith('DHV')&&validRef(c)) return false; // mã giới thiệu không bao giờ mở khoá
   if(c.length===11&&c.startsWith('DHV')) c=c.slice(3);
   return c.length===8&&[...c].every(ch=>CODE_AB.includes(ch))&&codeCheck(c.slice(0,5))===c.slice(5);
 }
+/* Mã giới thiệu: GT-<TÊN>-<3 ký tự kiểm tra>, tạo trong tao-ma.html cho từng người giới thiệu.
+   Nhập mã (hoặc mở link có ?ref=MÃ) thì giá hiện APP_CONFIG.refPrice và mã được ghi vào email mua.
+   Mã giới thiệu KHÔNG mở khoá trò chơi. */
+function validRef(raw){
+  const s=String(raw||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(!s.startsWith('GT')) return '';
+  const name=s.slice(2,-3),chk=s.slice(-3);
+  return name.length>=2&&name.length<=12&&codeCheck('GT~'+name)===chk?`GT-${name}-${chk}`:'';
+}
+const refCode=()=>APP_CONFIG.refPrice&&CFG.ref?validRef(CFG.ref):'';
+function setRef(raw){const c=validRef(raw);if(c){CFG.ref=c;save()}return c}
 const isUnlocked=()=>!APP_CONFIG.lock||!!CFG.unlock;
 const isPremiumGame=key=>APP_CONFIG.premiumGames.includes(key);
 const starPrice=key=>(APP_CONFIG.starGames||{})[key]||0;
@@ -4319,10 +4351,21 @@ function kidLimitTap(back){
 let unlockBack=()=>show('home');
 // Email mua mã: soạn sẵn tiêu đề và nội dung để bố mẹ chỉ cần bấm Gửi
 const BUY_SUBJECT='Mua Bản đầy đủ Đảo Học Vui';
-const BUY_BODY='Xin chào Đảo Học Vui,\n\nMình muốn mua Bản đầy đủ.\nSố iPad cần mã: 1\n\nCảm ơn bạn!';
-function buyMailto(email){return `mailto:${email}?subject=${encodeURIComponent(BUY_SUBJECT)}&body=${encodeURIComponent(BUY_BODY)}`}
+const BUY_BODY=()=>'Xin chào Đảo Học Vui,\n\nMình muốn mua Bản đầy đủ.\nSố iPad cần mã: 1\n'+
+  (refCode()?`Mã giới thiệu: ${refCode()} (giá ${APP_CONFIG.refPrice})\n`:'')+'\nCảm ơn bạn!';
+function buyMailto(email){return `mailto:${email}?subject=${encodeURIComponent(BUY_SUBJECT)}&body=${encodeURIComponent(BUY_BODY())}`}
 // Máy tính chưa cài ứng dụng thư thì bấm mailto: sẽ không có gì xảy ra → có thêm nút mở Gmail trên web và nút chép địa chỉ
-function buyGmail(email){return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent(BUY_SUBJECT)}&body=${encodeURIComponent(BUY_BODY)}`}
+function buyGmail(email){return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}&su=${encodeURIComponent(BUY_SUBJECT)}&body=${encodeURIComponent(BUY_BODY())}`}
+// Báo về Google Form khi bố mẹ bấm nút mua (chỉ mã giới thiệu, giá, nơi bấm; không có thông tin cá nhân)
+function logBuy(from){
+  const F=APP_CONFIG.buyForm;if(!F||!F.url) return;
+  const P=APP_CONFIG,ref=refCode(),onSale=P.salePrice&&P.saleUntil&&today()<=P.saleUntil;
+  const d=new URLSearchParams();
+  if(F.ref) d.set(F.ref,ref||'(không có)');
+  if(F.price) d.set(F.price,ref?P.refPrice:onSale?P.salePrice:P.price);
+  if(F.from) d.set(F.from,from);
+  try{ if(!(navigator.sendBeacon&&navigator.sendBeacon(F.url,d))) fetch(F.url,{method:'POST',mode:'no-cors',body:d}) }catch(e){}
+}
 function copyText(t){
   const done=()=>praiseBox('Đã chép: '+t);
   const old=()=>{const a=el('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();
@@ -4342,21 +4385,46 @@ function contactHTML(){
 }
 function openUnlock(back){
   if(back) unlockBack=back;
-  const P=APP_CONFIG,onSale=P.salePrice&&P.saleUntil&&today()<=P.saleUntil;
+  paintUnlock();
+  $('#unlockCode').value='';$('#unlockMsg').textContent='';$('#refMsg').textContent='';
+  show('unlock');
+}
+function paintUnlock(){
+  const P=APP_CONFIG,onSale=P.salePrice&&P.saleUntil&&today()<=P.saleUntil,ref=refCode();
   const until=onSale?P.saleUntil.split('-').reverse().join('/'):'';
-  $('.unlock-price').innerHTML=onSale
+  $('.unlock-price').innerHTML=ref
+    ?`<s class="old">${esc(P.price)}</s> ${esc(P.refPrice)} <span class="sale-tag">Giá giới thiệu</span>
+      <small>Mã ${esc(ref)} · mua một lần, dùng mãi</small>`
+    :onSale
     ?`<s class="old">${esc(P.price)}</s> ${esc(P.salePrice)} <span class="sale-tag">Giá ra mắt</span>
       <small>Ưu đãi đến hết ${until} · mua một lần, dùng mãi</small>`
     :`${esc(P.price)} <small>Mua một lần, dùng mãi</small>`;
+  $('.ref-box').hidden=!P.refPrice;
+  $('.ref-form').hidden=!!ref;$('.ref-on').hidden=!ref;
+  if(ref) $('.ref-on b').textContent=ref;
+  if(P.refPrice) $('.ref-price').textContent=P.refPrice;
   $('.free-kids').textContent=P.freeKids||2;
   $('.trial-note').hidden=!trialMax();$('.trial-n').textContent=trialMax();
   $('.contact-list').innerHTML=contactHTML();
-  $('.contact-list').querySelectorAll('.copy-mail').forEach(a=>a.onclick=e=>{e.preventDefault();copyText(a.dataset.mail)});
+  $('.contact-list').querySelectorAll('.copy-mail').forEach(a=>a.onclick=e=>{e.preventDefault();copyText(a.dataset.mail);logBuy('App · chép email')});
+  $('.contact-list').querySelectorAll('a.mail').forEach(a=>a.addEventListener('click',()=>logBuy('App · gửi email')));
+  $('.contact-list').querySelectorAll('a[href^="https://mail.google"]').forEach(a=>a.addEventListener('click',()=>logBuy('App · Gmail')));
+  $('.contact-list').querySelectorAll('.zalo,.fb').forEach(a=>a.addEventListener('click',()=>logBuy('App · '+a.className)));
   $('.contact-note').textContent=(P.contact&&P.contact.note)||'';
-  $('#unlockCode').value='';$('#unlockMsg').textContent='';
-  show('unlock');
 }
 $('#btnUnlockBack').onclick=()=>unlockBack();
+function tryRef(){
+  const c=setRef($('#refCode').value);
+  if(!c){sfx.bad();shakeEl($('#refCode'));$('#refMsg').textContent='Mã giới thiệu chưa đúng. Bố mẹ kiểm tra lại giúp nhé.';return}
+  sfx.win();$('#refMsg').textContent='';$('#refCode').value='';
+  paintUnlock();praiseBox(`🎉 Đã áp dụng mã giới thiệu: giá còn ${APP_CONFIG.refPrice}`);
+}
+$('#refOk').onclick=tryRef;
+$('#refCode').onkeydown=e=>{if(e.key==='Enter')tryRef()};
+$('#refOff').onclick=()=>{delete CFG.ref;save();paintUnlock()};
+// Link giới thiệu: ...?ref=GT-TEN-XXX → nhớ mã trên máy này rồi xoá khỏi thanh địa chỉ
+try{const u=new URL(location.href),r=u.searchParams.get('ref');
+  if(r){setRef(r);u.searchParams.delete('ref');history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch(e){}
 function tryUnlock(){
   const code=$('#unlockCode').value;
   if(!validCode(code)){sfx.bad();shakeEl($('#unlockCode'));$('#unlockMsg').textContent='Mã chưa đúng. Bố mẹ kiểm tra lại giúp nhé (không phân biệt chữ hoa, chữ thường).';return}
