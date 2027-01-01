@@ -4019,6 +4019,11 @@ const ctUp=s=>s[0].toUpperCase()+s.slice(1);
    Luật chơi chạy trên lưới ô vuông; hàm W uốn cong lưới đó khi vẽ nên đường phố lượn cong tự nhiên. */
 function ct3D(game,cv){
   const gl=cv.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});if(!gl)return null;
+  /* Chế độ nhẹ cho máy cũ. iPad không cho biết đời máy, nhưng máy Apple cảm ứng kẹt ở iOS 16 trở xuống (không có URL.canParse) đều là đời cũ.
+     Máy khác mà chạy chậm thì lần chơi sau trong cùng phiên cũng chuyển sang chế độ nhẹ. */
+  let lite=navigator.maxTouchPoints>1&&/Mac|iP/.test(navigator.platform)&&!(window.URL&&URL.canParse);
+  try{const q=sessionStorage.getItem('ct3lite');if(q)lite=q==='1'}catch(e){}
+  let LOD=lite?.62:1;const sg=(n,lo)=>LOD<1?Math.max(Math.min(n,lo),Math.round(n*LOD)):n;
   /* ma trận 4×4 xếp theo cột */
   const mul=(a,b)=>{const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)o[c*4+r]=a[r]*b[c*4]+a[4+r]*b[c*4+1]+a[8+r]*b[c*4+2]+a[12+r]*b[c*4+3];return o};
   const ID=new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);
@@ -4054,8 +4059,8 @@ function ct3D(game,cv){
   let solid,depth,spr;
   try{
     const SWAY='vec4 sway(vec4 w,float k){if(k>1.9&&k<3.){float s=w.y*.045;w.x+=sin(time*1.7+w.x*1.1+w.z*.7)*s;w.z+=cos(time*1.3+w.z*1.2)*s*.6;}return w;}';
-    solid=prog('in vec3 p,n,c;in float k;uniform mat4 VP,M,LP;uniform float time;out vec3 vn,vc,vw;out vec4 vs;out float vk;'+SWAY+'void main(){vec4 w=sway(M*vec4(p,1.),k);vw=w.xyz;vn=mat3(M)*n;vc=c;vk=k;vs=LP*(w+vec4(normalize(vn)*.04,0.));gl_Position=VP*w;}',
-      `in vec3 vn,vc,vw;in vec4 vs;in float vk;uniform vec4 T;uniform float unlit,time,night,fogK,rad;uniform vec2 res;uniform vec3 sun,sunC,skyC,gndC,fogC,eye,foc;uniform sampler2DShadow sm;uniform sampler2D nz;out vec4 o;
+    const DEF=lite?'#define LITE\n':'';solid=prog('in vec3 p,n,c;in float k;uniform mat4 VP,M,LP;uniform float time;out vec3 vn,vc,vw;out vec4 vs;out float vk;'+SWAY+'void main(){float K=k*10.2;vec4 w=sway(M*vec4(p,1.),K);vw=w.xyz;vn=mat3(M)*n;vc=c*c;vk=K;vs=LP*(w+vec4(normalize(vn)*.04,0.));gl_Position=VP*w;}',
+      DEF+`in vec3 vn,vc,vw;in vec4 vs;in float vk;uniform vec4 T;uniform float unlit,time,night,fogK,rad;uniform vec2 res;uniform vec3 sun,sunC,skyC,gndC,fogC,eye,foc;uniform sampler2DShadow sm;uniform sampler2D nz;out vec4 o;
       float ns(vec2 p){return texture(nz,p/32.).r;}
       vec3 tone(vec3 c){c*=.78;c=clamp(c*(2.51*c+.03)/(c*(2.43*c+.59)+.14),0.,1.);float g=dot(c,vec3(.3,.59,.11));return pow(clamp(mix(vec3(g),c,1.18),0.,1.),vec3(.4545));}
       void main(){vec3 a=mix(vc,T.rgb,T.a>1.5?1.:0.);float al=T.a>1.5?T.a-2.:T.a;if(unlit>.5){o=vec4(pow(a,vec3(.4545)),al);return;}
@@ -4069,15 +4074,25 @@ function ct3D(game,cv){
         else if(id==7.){ref=.16;spk=.75;shn=70.;}
         else if(id==8.){em=a*(.55+night);}
         float d=max(dot(N,sun),0.);if(id==2.)d=d*.75+.2;vec3 q=vs.xyz*.5+.5;float s=0.;
-        if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.&&q.z<1.){float e=.00055,z=q.z-.0012;s=(texture(sm,vec3(q.xy+vec2(-e,-e),z))+texture(sm,vec3(q.xy+vec2(e,-e),z))+texture(sm,vec3(q.xy+vec2(-e,e),z))+texture(sm,vec3(q.xy+vec2(e,e),z)))*.25;}else s=1.;
-        float cl=smoothstep(.42,.72,ns(g*.085+vec2(time*.035,time*.02)));s*=1.-.38*cl*fogK;
+        if(q.x>0.&&q.x<1.&&q.y>0.&&q.y<1.&&q.z<1.){
+#ifdef LITE
+s=texture(sm,vec3(q.xy,q.z-.0022));
+#else
+float e=.00055,z=q.z-.0012;s=(texture(sm,vec3(q.xy+vec2(-e,-e),z))+texture(sm,vec3(q.xy+vec2(e,-e),z))+texture(sm,vec3(q.xy+vec2(-e,e),z))+texture(sm,vec3(q.xy+vec2(e,e),z)))*.25;
+#endif
+}else s=1.;
+        
+#ifndef LITE
+float cl=smoothstep(.42,.72,ns(g*.085+vec2(time*.035,time*.02)));s*=1.-.38*cl*fogK;
+#endif
+
         float up=N.y*.5+.5,ao=.72+.28*smoothstep(0.,.55,vw.y+step(.9,N.y));
         vec3 sky=mix(fogC,skyC*1.25,clamp(reflect(-V,N).y,0.,1.)),col=a*(mix(gndC,skyC,up)*ao+sunC*d*s);
         float fres=pow(1.-max(dot(N,V),0.),4.);col=mix(col,sky,clamp(ref*(.45+fres),0.,1.));
         col+=sunC*pow(max(dot(N,normalize(V+sun)),0.),shn)*spk*s+skyC*fres*.10+em;
         float f=smoothstep(26.,62.,length(g-foc.xz))*fogK;col=mix(col,fogC*1.15,f);
         vec2 sc=gl_FragCoord.xy/res-.5;col*=1.-dot(sc,sc)*.38*fogK;o=vec4(tone(col),al);}`);
-    depth=prog('in vec3 p;in float k;uniform mat4 VP,M;uniform float time;'+SWAY+'void main(){gl_Position=VP*sway(M*vec4(p,1.),k);}','void main(){}');
+    depth=prog('in vec3 p;in float k;uniform mat4 VP,M;uniform float time;'+SWAY+'void main(){gl_Position=VP*sway(M*vec4(p,1.),k*10.2);}','void main(){}');
     spr=prog(`in vec3 p;uniform mat4 VP;uniform vec3 C,X,Y;out vec2 t;void main(){t=vec2(p.x+.5,.5-p.y);gl_Position=VP*vec4(C+X*p.x+Y*p.y,1.);}`,
       `in vec2 t;uniform sampler2D tx;uniform float al,cut;out vec4 o;void main(){vec4 c=texture(tx,t);if(c.a<cut)discard;o=c*al;}`);
   }catch(e){console.warn('3D',e);return null}
@@ -4089,7 +4104,7 @@ function ct3D(game,cv){
       P.push(...a,...b,...c);N.push(...na,...nb,...nc);if(k.length===3&&k[0].length)C.push(...k[0],...k[1],...k[2]);else C.push(...k,...k,...k);K.push(o.mt,o.mt,o.mt)};
     const quad=(a,b,c,d,n,k)=>{tri(a,b,c,n,n,n,k);tri(a,c,d,n,n,n,k)};
     const quad2=(a,b,c,d,n,m,k)=>{tri(a,b,c,n,n,m,k);tri(a,c,d,n,m,m,k)};
-    const rrPts=(x,z,w,d,r,seg=3)=>{r=Math.min(r,w/2,d/2);const o=[];[[1,1,0],[-1,1,1],[-1,-1,2],[1,-1,3]].forEach(([i,j,q])=>{for(let s=0;s<=seg;s++){const a=(q+s/seg)*Math.PI/2;o.push([x+i*(w/2-r)+Math.cos(a)*r,z+j*(d/2-r)+Math.sin(a)*r,Math.cos(a),Math.sin(a)])}});return o};
+    const rrPts=(x,z,w,d,r,seg=LOD<1?1:3)=>{r=Math.min(r,w/2,d/2);const o=[];[[1,1,0],[-1,1,1],[-1,-1,2],[1,-1,3]].forEach(([i,j,q])=>{for(let s=0;s<=seg;s++){const a=(q+s/seg)*Math.PI/2;o.push([x+i*(w/2-r)+Math.cos(a)*r,z+j*(d/2-r)+Math.sin(a)*r,Math.cos(a),Math.sin(a)])}});return o};
     const o={P,N,C,K,tri,quad,xf,mt:0,M(k){o.mt=k;return o},
       // mảng nền uốn theo phố: viền chia nhỏ, mặt trên toả từ tâm
       slab(x,z,w,d,r,y0,y1,top,side,ms=0,mt=0,wob=0){const c=rrPts(x,z,w,d,r,6),A=[];c.forEach((a,i)=>{const b=c[(i+1)%c.length],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.6));for(let q=0;q<n;q++){const t=q/n,X=a[0]+(b[0]-a[0])*t,Z=a[1]+(b[1]-a[1])*t,e=wob*(Math.sin(X*.7+Z*.5)+Math.sin(Z*.9-X*.3+2)),nx=a[2]+(b[2]-a[2])*t,nz=a[3]+(b[3]-a[3])*t;A.push([X+nx*e,Z+nz*e,nx,nz])}});
@@ -4101,13 +4116,13 @@ function ct3D(game,cv){
           tri([a[0],t-b,a[1]],[e[0],t,e[1]],[f[0],t,f[1]],ua,ua,uc,k);tri([a[0],t-b,a[1]],[f[0],t,f[1]],[c[0],t-b,c[1]],ua,uc,uc,k);
           tri([x,t,z],[f[0],t,f[1]],[e[0],t,e[1]],[0,1,0],[0,1,0],[0,1,0],k)}return o},
       flat(x,y,z,w,d,col){const k=rgb(col);quad([x-w/2,y,z-d/2],[x-w/2,y,z+d/2],[x+w/2,y,z+d/2],[x+w/2,y,z-d/2],[0,1,0],k);return o},
-      cyl(x,y,z,r0,r1,h,col,seg=12){const k=rgb(col),s=(r0-r1)/h;for(let i=0;i<seg;i++){const a=i/seg*6.2832,b=(i+1)/seg*6.2832,p=(t,r,yy)=>[x+Math.cos(t)*r,yy,z+Math.sin(t)*r],na=norm([Math.cos(a),s,Math.sin(a)]),nb=norm([Math.cos(b),s,Math.sin(b)]);
+      cyl(x,y,z,r0,r1,h,col,seg=12){seg=sg(seg,5);const k=rgb(col),s=(r0-r1)/h;for(let i=0;i<seg;i++){const a=i/seg*6.2832,b=(i+1)/seg*6.2832,p=(t,r,yy)=>[x+Math.cos(t)*r,yy,z+Math.sin(t)*r],na=norm([Math.cos(a),s,Math.sin(a)]),nb=norm([Math.cos(b),s,Math.sin(b)]);
           tri(p(a,r0,y),p(a,r1,y+h),p(b,r1,y+h),na,na,nb,k);tri(p(a,r0,y),p(b,r1,y+h),p(b,r0,y),na,nb,nb,k);
           if(r1>0)tri([x,y+h,z],p(b,r1,y+h),p(a,r1,y+h),[0,1,0],[0,1,0],[0,1,0],k)}return o},
-      wheel(x,y,z,r,w,col,seg=12){const k=rgb(col),h=rgb('#dfe5ee');for(let i=0;i<seg;i++){const a=i/seg*6.2832,b=(i+1)/seg*6.2832,p=(t,zz,q=r)=>[x+Math.cos(t)*q,y+Math.sin(t)*q,zz],na=[Math.cos(a),Math.sin(a),0],nb=[Math.cos(b),Math.sin(b),0];
+      wheel(x,y,z,r,w,col,seg=12){seg=sg(seg,8);const k=rgb(col),h=rgb('#dfe5ee');for(let i=0;i<seg;i++){const a=i/seg*6.2832,b=(i+1)/seg*6.2832,p=(t,zz,q=r)=>[x+Math.cos(t)*q,y+Math.sin(t)*q,zz],na=[Math.cos(a),Math.sin(a),0],nb=[Math.cos(b),Math.sin(b),0];
           tri(p(a,z-w/2),p(a,z+w/2),p(b,z+w/2),na,na,nb,k);tri(p(a,z-w/2),p(b,z+w/2),p(b,z-w/2),na,nb,nb,k);
           [[1,z+w/2],[-1,z-w/2]].forEach(([s,zz])=>{const n=[0,0,s];tri([x,y,zz],p(a,zz),p(b,zz),n,n,n,k);tri([x,y,zz+s*.004],p(a,zz+s*.004,r*.5),p(b,zz+s*.004,r*.5),n,n,n,h)})}return o},
-      sph(x,y,z,rx,ry,rz,col,su=12,sv=8,top=null){const k=rgb(col),k2=top?rgb(top):k,pt=(i,j)=>{const a=i/su*6.2832,b=j/sv*Math.PI,s=Math.sin(b);return [Math.cos(a)*s,Math.cos(b),Math.sin(a)*s]},
+      sph(x,y,z,rx,ry,rz,col,su=12,sv=8,top=null){su=sg(su,5);sv=sg(sv,4);const k=rgb(col),k2=top?rgb(top):k,pt=(i,j)=>{const a=i/su*6.2832,b=j/sv*Math.PI,s=Math.sin(b);return [Math.cos(a)*s,Math.cos(b),Math.sin(a)*s]},
           ps=q=>[x+q[0]*rx,y+q[1]*ry,z+q[2]*rz],ns=q=>norm([q[0]/rx,q[1]/ry,q[2]/rz]);
         for(let i=0;i<su;i++)for(let j=0;j<sv;j++){const a=pt(i,j),b=pt(i+1,j),c=pt(i+1,j+1),d=pt(i,j+1),K=j<sv*.4?k2:k;if(j>0)tri(ps(a),ps(b),ps(c),ns(a),ns(b),ns(c),K);if(j<sv-1)tri(ps(a),ps(c),ps(d),ns(a),ns(c),ns(d),K)}return o},
       // mái dốc hai bên, sống mái chạy theo chiều ngang
@@ -4118,7 +4133,16 @@ function ct3D(game,cv){
         const i=.08;tri([L+i,y,B+i],[L+i,y,F-i],[L+i,T-.06,z],[-1,0,0],[-1,0,0],[-1,0,0],t);tri([R-i,y,F-i],[R-i,y,B+i],[R-i,T-.06,z],[1,0,0],[1,0,0],[1,0,0],t);return o},
       ring(x,y,z,r0,r1,col,seg=28){const k=rgb(col),n=[0,1,0];for(let i=0;i<seg;i++){const a=i/seg*6.2832,b=(i+1)/seg*6.2832,p=(t,r)=>[x+Math.cos(t)*r,y,z+Math.sin(t)*r];if(r0>0)quad(p(a,r0),p(b,r0),p(b,r1),p(a,r1),n,k);else tri([x,y,z],p(b,r1),p(a,r1),n,n,n,k)}return o}};
     return o};
-  const mesh=m=>{const v=gl.createVertexArray();gl.bindVertexArray(v);[m.P,m.N,m.C,m.K].forEach((a,i)=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,i<3?3:1,gl.FLOAT,false,0,0)});gl.bindVertexArray(null);return {v,n:m.P.length/3}};
+  // mỗi đỉnh 20 byte (vị trí 12, hướng 4, màu 3, chất liệu 1); đỉnh trùng nhau chỉ lưu một lần
+  const mesh=m=>{const n=m.P.length/3,F=new Float32Array(n*5),B=new Int8Array(F.buffer),U=new Uint8Array(F.buffer),I=new Uint32Array(F.buffer),c8=v=>Math.round(Math.sqrt(Math.max(0,Math.min(1,v)))*255),i8=v=>Math.round(Math.max(-1,Math.min(1,v))*127);
+    let cap=16;while(cap<n*2)cap*=2;const tb=new Int32Array(cap).fill(-1),ix=new Uint32Array(n);let c=0;
+    for(let i=0;i<n;i++){const o=c*5,b=o*4,a=i*3;F[o]=m.P[a];F[o+1]=m.P[a+1];F[o+2]=m.P[a+2];const l=Math.hypot(m.N[a],m.N[a+1],m.N[a+2])||1;B[b+12]=i8(m.N[a]/l);B[b+13]=i8(m.N[a+1]/l);B[b+14]=i8(m.N[a+2]/l);B[b+15]=0;
+      U[b+16]=c8(m.C[a]);U[b+17]=c8(m.C[a+1]);U[b+18]=c8(m.C[a+2]);U[b+19]=Math.floor(m.K[i]*25+1e-4);
+      let q=Math.imul(I[o],73856093)^Math.imul(I[o+1],19349663)^Math.imul(I[o+2],83492791)^Math.imul(I[o+3],40503)^Math.imul(I[o+4],2654435);q=(q^q>>>15)&cap-1;
+      for(;;){const e=tb[q];if(e<0){tb[q]=c;ix[i]=c++;break}const s=e*5;if(I[s]===I[o]&&I[s+1]===I[o+1]&&I[s+2]===I[o+2]&&I[s+3]===I[o+3]&&I[s+4]===I[o+4]){ix[i]=e;break}q=q+1&cap-1}}
+    const v=gl.createVertexArray();gl.bindVertexArray(v);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,F.subarray(0,c*5),gl.STATIC_DRAW);
+    [[3,gl.FLOAT,false,0],[3,gl.BYTE,true,12],[3,gl.UNSIGNED_BYTE,true,16],[1,gl.UNSIGNED_BYTE,true,19]].forEach(([s,t,z,o],a)=>{gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,s,t,z,20,o)});
+    const big=c>65535;gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,big?ix:new Uint16Array(ix),gl.STATIC_DRAW);gl.bindVertexArray(null);return {v,n,t:big?gl.UNSIGNED_INT:gl.UNSIGNED_SHORT}};
 
   /* ----- thành phố đứng yên ----- */
   const rr=seeded(77+Math.floor(Math.random()*9999)),RD='#6b6f7c',GR='#82bd5e';
@@ -4235,7 +4259,7 @@ function ct3D(game,cv){
   for(const o of [bulb,zone])for(const k in o)o[k]=mesh(o[k]);
   for(const b of game.blocks){const w=W(7*b.bx+4,7*b.by+4);add(blk[b.bx+','+b.by],w[0],w[1],5)}
   // cây cối quanh đảo, cây dừa trên cát, thuyền và ngọn hải đăng
-  {const sec=[...Array(14)].map(()=>MB());const put0=(gx,gz,f)=>{const w=W(gx,gz),i=Math.floor((Math.atan2(w[1]-MY,w[0]-MX)/6.2832+.5)*13.99);f(sec[i],w[0],w[1])};
+  {const sec=[...Array(28)].map(()=>MB());const put0=(gx,gz,f)=>{const w=W(gx,gz),i=Math.floor((Math.atan2(w[1]-MY,w[0]-MX)/6.2832+.5)*27.99);f(sec[i],w[0],w[1])};
     const ring=(q,o)=>{const L=2*(CT_W+CT_H);let s=q*L;if(s<CT_W)return [s,-.5-o];s-=CT_W;if(s<CT_H)return [CT_W-.5+o,s];s-=CT_H;if(s<CT_W)return [s,CT_H-.5+o];return [-.5-o,s-CT_W]};
     for(const o of game.props){const i=Math.abs(o.x*7+o.y*13),j=()=>(rr()-.5)*.3;put0(o.x+j(),o.y+j(),(m,X,Z)=>{
       if(o.t==='tree'){const s=.62+rr()*.36;i%4===1?pine(m,X,-.03,Z,s*1.05):tree(m,X,-.03,Z,s,['#4fb357','#6cc35c','#3fa35a','#ffb04a','#ff9fc8'][i%5])}
@@ -4292,14 +4316,14 @@ function ct3D(game,cv){
   const ZOO={'🐣':{c:'#ffd93b',beak:1,egg:1},'🐼':{c:'#ffffff',ear:'round',ec:'#2b2f3d',ei:'#2b2f3d',patch:'#2b2f3d'},'🦊':{c:'#ff8b34',ear:'point'},'🐯':{c:'#ffad33',ear:'round',stripe:1},'🐸':{c:'#6cc95a',frog:1},'🐵':{c:'#9a643c',ear:'big',ei:'#f2c79c',face:'#f2c79c',m:'#f7d6b0'},'🐨':{c:'#a8b1bf',ear:'big',ei:'#e8d5dc',nose:.045,m:'#b9c1cd'},'🦁':{c:'#ffc04a',mane:1,ear:'round'},'🐰':{c:'#fbf7f4',ear:'long',nc:'#ff8fa6'},'🐻':{c:'#a9713f',ear:'round',ei:'#d9a877',m:'#e3bd92'},'🐷':{c:'#ffb3c4',ear:'point',ei:'#ff8fa6',snout:'#ff93aa'},'🐹':{c:'#f0b878',ear:'round',ei:'#ffc9c9',m:'#fff6ea'}};
   const headOf=e=>once('h'+e,()=>mesh(WHO[e]?human(WHO[e]):ZOO[e]?beast(ZOO[e]):human(WHO['🧒'])));
   const skinOf=e=>ZOO[e]?ZOO[e].c:WHO[e]&&WHO[e].skin||'#ffd3a8',torsoFor=e=>once('t'+e,()=>torso(e==='me'?'#ff8a3d':(WHO[e]||{sh:'#ffb02e'}).sh));
-  const who=WHO;
+  const who=WHO;if(lite)LOD=.8; // nhân vật giữ mịn hơn nhà cửa
   const duck=mesh(MB().sph(0,.15,0,.17,.13,.12,'#fff7e0',14,9).sph(-.15,.2,0,.07,.06,.04,'#fff7e0',8,6).sph(.14,.31,0,.085,.085,.08,'#4cae6a',10,8).cyl(.1,.2,0,.06,.055,.07,'#ffffff',10).sph(.235,.3,0,.055,.022,.045,'#ffa62b',8,5).sph(.185,.34,.06,.014,.016,.012,'#22283a',5,4).sph(.185,.34,-.06,.014,.016,.012,'#22283a',5,4).sph(-.02,.17,.1,.11,.07,.03,'#d9cfae',8,6).sph(-.02,.17,-.1,.11,.07,.03,'#d9cfae',8,6));
   const coin=(()=>{const m=MB().M(7);m.wheel(0,0,0,.18,.05,'#ffd23a',18);const k=m.C,h=rgb('#dfe5ee'),g=rgb('#fff0a0');for(let i=0;i<k.length;i+=3)if(Math.abs(k[i]-h[0])<1e-6&&Math.abs(k[i+2]-h[2])<1e-6){k[i]=g[0];k[i+1]=g[1];k[i+2]=g[2]}return mesh(m)})();
   const gift=mesh(MB().box(0,0,0,.4,.3,.4,'#ff5d8f',.04,.02).box(0,.28,0,.45,.09,.45,'#ff7aa6',.04,.02).box(0,.001,0,.09,.375,.455,'#ffe066',.01,.005).box(0,.001,0,.455,.375,.09,'#ffe066',.01,.005).sph(-.08,.42,0,.09,.055,.05,'#ffe066',9,6).sph(.08,.42,0,.09,.055,.05,'#ffe066',9,6));
   const cone=m=>{[-.3,.3].forEach(i=>{m.box(i,0,-.22,.17,.025,.17,'#ff7a2f',.02,.01);m.cyl(i,.02,-.22,.065,.02,.24,'#ff7a2f',10);m.cyl(i,.1,-.22,.049,.036,.06,'#ffffff',10)});return m};
   const hz={hole:mesh(cone(MB().ring(0,.012,0,.24,.34,'#8b95ab').ring(0,.008,0,0,.25,'#1b2133'))),puddle:mesh(cone(MB().sph(0,.004,0,.37,.016,.26,'#4fb3ec',18,6,'#8fd8ff').sph(.2,.004,.12,.17,.014,.12,'#4fb3ec',12,6,'#8fd8ff'))),
     banana:mesh(cone(MB().sph(0,.06,0,.05,.09,.05,'#f2c21a',8,6).sph(.13,.03,.02,.14,.028,.05,'#ffd93b',9,5).sph(-.1,.03,.1,.12,.028,.07,'#ffd93b',9,5).sph(-.06,.03,-.11,.08,.028,.12,'#ffd93b',9,5)))};
-  const ball=mesh(MB().sph(0,0,0,1,1,1,'#ffffff',10,8)),disc=mesh(MB().ring(0,0,0,0,1,'#ffffff')),hoop=mesh(MB().ring(0,0,0,.8,1,'#ffffff',36)),sq=mesh(MB().flat(0,0,0,1,1,'#ffffff')),beam=mesh(MB().cyl(0,0,0,1,1,1,'#ffffff',24)),post=mesh(MB().cyl(0,0,0,.28,.24,.1,'#6a49e0',18).cyl(0,.1,0,.05,.05,.25,'#6a49e0',8).sph(0,.56,0,.27,.27,.27,'#8f6bff',16,10,'#a586ff')),hat=mesh(MB().box(0,0,0,.34,.05,.34,'#ffffff',.16,.02));
+  const ball=mesh(MB().sph(0,0,0,1,1,1,'#ffffff',10,8)),disc=mesh(MB().ring(0,0,0,0,1,'#ffffff')),hoop=mesh(MB().ring(0,0,0,.8,1,'#ffffff',36)),carSh=mesh(MB().box(0,0,0,1.22,.006,.66,'#ffffff',.2,.002)),sq=mesh(MB().flat(0,0,0,1,1,'#ffffff')),beam=mesh(MB().cyl(0,0,0,1,1,1,'#ffffff',24)),post=mesh(MB().cyl(0,0,0,.28,.24,.1,'#6a49e0',18).cyl(0,.1,0,.05,.05,.25,'#6a49e0',8).sph(0,.56,0,.27,.27,.27,'#8f6bff',16,10,'#a586ff')),hat=mesh(MB().box(0,0,0,.34,.05,.34,'#ffffff',.16,.02));
   const sqv=gl.createVertexArray();gl.bindVertexArray(sqv);{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-.5,-.5,0,.5,-.5,0,.5,.5,0,-.5,-.5,0,.5,.5,0,-.5,.5,0]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0)}gl.bindVertexArray(null);
 
   /* ----- chữ và emoji thành ảnh ----- */
@@ -4321,7 +4345,7 @@ function ct3D(game,cv){
     gl.bindTexture(gl.TEXTURE_2D,nzT);gl.texImage2D(gl.TEXTURE_2D,0,gl.R8,s,s,0,gl.RED,gl.UNSIGNED_BYTE,d);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)}
 
   /* ----- bóng đổ ----- */
-  const SM=2048,sTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,sTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,SM,SM,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
+  const SM=lite?1024:2048,sTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,sTex);gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,SM,SM,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
   [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE],[gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL]].forEach(([a,b])=>gl.texParameteri(gl.TEXTURE_2D,a,b));
   const fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,sTex,0);gl.drawBuffers([gl.NONE]);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
 
@@ -4329,23 +4353,26 @@ function ct3D(game,cv){
   const dusk=Math.random()<.3,sun=norm(dusk?[-.72,.62,.42]:[-.5,.95,.42]);
   const LT=dusk?{sun:[2.1,1.25,.62],sky:[.56,.5,.68],gnd:[.36,.29,.3],fog:rgb('#ffd2a8'),night:.85}:{sun:[1.5,1.34,1.05],sky:[.6,.67,.76],gnd:[.38,.36,.3],fog:rgb('#bfe6fb'),night:0};
   const TAN=Math.tan(17*Math.PI/180),PITCH=54*Math.PI/180;
-  let E=[0,0,0],F=[0,0,-1],RT=[1,0,0],UP=[0,1,0],VP=ID,asp=1,Wd=1,Hd=1,zoom=0,slow=0,last=0,res=1,elev=S0,cur=null;
-  const put=(ms,M=ID,T=[0,0,0,1],unlit=0)=>{gl.uniformMatrix4fv(cur.u.M,false,M);if(cur===solid){gl.uniform4fv(cur.u.T,T);gl.uniform1f(cur.u.unlit,unlit)}gl.bindVertexArray(ms.v);gl.drawArrays(gl.TRIANGLES,0,ms.n)};
-  let mapping=false,pf=0;
-  const near=(o,r=21)=>mapping||Math.abs(o.x-game.cam.x)<r&&Math.abs(o.y-game.cam.y)<r;
+  let E=[0,0,0],F=[0,0,-1],RT=[1,0,0],UP=[0,1,0],VP=ID,asp=1,Wd=1,Hd=1,zoom=0,slow=0,warm=0,last=0,res=1,elev=S0,cur=null;
+  const put=(ms,M=ID,T=[0,0,0,1],unlit=0)=>{gl.uniformMatrix4fv(cur.u.M,false,M);if(cur===solid){gl.uniform4fv(cur.u.T,T);gl.uniform1f(cur.u.unlit,unlit)}gl.bindVertexArray(ms.v);gl.drawElements(gl.TRIANGLES,ms.n,ms.t,0)};
+  let mapping=false,pf=0,shC=null;const blobs=[],shade0=(ms,M)=>{if(lite&&cur===solid)blobs.push([ms,M])};
+  // khối cầu tâm (x,z) bán kính r có lọt vào màn hình không
+  let PL=[];const planes=m=>{PL=[];for(let i=0;i<3;i++)for(const s of [1,-1]){const a=m[3]+s*m[i],b=m[7]+s*m[4+i],c=m[11]+s*m[8+i],l=Math.hypot(a,b,c);PL.push([a/l,b/l,c/l,(m[15]+s*m[12+i])/l])}};
+  const seen=(x,z,r)=>{for(const q of PL)if(q[0]*x+q[1]*.5+q[2]*z+q[3]<-r)return false;return true};
+  const near=(o,r=21)=>{if(mapping)return true;if(Math.abs(o.x-game.cam.x)>r||Math.abs(o.y-game.cam.y)>r)return false;const w=W(o.x,o.y);return seen(w[0],w[1],lite?1.6:3.2)};
   const hy=(x,y)=>{const k=game.kind(Math.round(x),Math.round(y));return k==='s'||k==='i'?S0:k==='b'?-.16:k==='g'?-.03:0};
   // đặt vật theo toạ độ ô của trò chơi
   const AT=(x,y,z,ang=0,s=1,sy=s,rx=0)=>{const w=W(x,z);return TR(w[0],y,w[1],ang,s,sy,rx)};
-  const person=(e,x,y,z,ang,walk,k=1,me)=>{const w=W(x,z),X=w[0],Z=w[1],sw=walk?Math.sin(game.t*12):0,s=sw*.75,by=walk?Math.abs(sw)*.03:Math.sin(game.t*2.2+x)*.006;y+=by;put(torsoFor(me?'me':e),TR(X,y,Z,ang,k));put(headOf(e),TR(X,y+.6*k,Z,ang,k,k,-.4));
+  const person=(e,x,y,z,ang,walk,k=1,me)=>{const w=W(x,z),X=w[0],Z=w[1],sw=walk?Math.sin(game.t*12):0,s=sw*.75,by=walk?Math.abs(sw)*.03:Math.sin(game.t*2.2+x)*.006;shade0(disc,TR(X+.05,y+.03,Z-.03,0,.21*k));y+=by;put(torsoFor(me?'me':e),TR(X,y,Z,ang,k));put(headOf(e),TR(X,y+.6*k,Z,ang,k,k,-.4));
     const c=Math.cos(ang),n=Math.sin(ang),A=armOf(skinOf(e));[1,-1].forEach(q=>{put(leg,TR(X+c*.065*q*k,y+.19*k,Z-n*.065*q*k,ang,k,k,s*q));put(A,TR(X+c*.155*q*k,y+.38*k,Z-n*.155*q*k,ang,k,k,-s*q*.9))})};
   const turn=(a,b,k)=>a+(ctMod(b-a+Math.PI,6.28318)-Math.PI)*k;
   // người đi dạo quanh vỉa hè cho phố đông vui (chỉ để ngắm)
-  const folk=[...Array(26)].map((_,i)=>({b:game.blocks[Math.floor(rr()*game.blocks.length)],s:rr()*17.6,d:i%2?1:-1,e:['👩','👨','👵','👴','👧','👦'][i%6],v:.55+rr()*.35,o:2.2}));
+  const folk=[...Array(lite?14:26)].map((_,i)=>({b:game.blocks[Math.floor(rr()*game.blocks.length)],s:rr()*17.6,d:i%2?1:-1,e:['👩','👨','👵','👴','👧','👦'][i%6],v:.55+rr()*.35,o:2.2}));
   const folkAt=(f,t)=>{let s=ctMod(f.s+f.d*f.v*t,17.6);const q=Math.floor(s/4.4),u=s-q*4.4-2.2,x=7*f.b.bx+4,z=7*f.b.by+4;return q===0?[x+u,z-2.2]:q===1?[x+2.2,z+u]:q===2?[x-u,z+2.2]:[x-2.2,z-u]};
   const movers=()=>{ // mọi thứ có bóng
     const p=game.p,t=game.t;
-    for(const c of game.cars){const o=game.npcXY(c);if(near(o))put(cars[c.c],AT(o.x,0,o.y,-dirA(o.x,o.y,c.v?(c.dir>0?Math.PI/2:-Math.PI/2):(c.dir>0?0:Math.PI))))}
-    for(const d of game.ducks)if(near(d))put(duck,AT(d.x,(d.x<d.x0+.45||d.x>d.x1-.45?S0:0)+(d.go?Math.abs(Math.sin(t*9))*.05:0),d.y,-dirA(d.x,d.y,d.dir>0?0:Math.PI),1.25));
+    for(const c of game.cars){const o=game.npcXY(c);if(!near(o))continue;const a=-dirA(o.x,o.y,c.v?(c.dir>0?Math.PI/2:-Math.PI/2):(c.dir>0?0:Math.PI));put(cars[c.c],AT(o.x,0,o.y,a));shade0(carSh,AT(o.x+.04,.02,o.y-.04,a))}
+    for(const d of game.ducks)if(near(d))shade0(disc,AT(d.x,.07,d.y,0,.17)),put(duck,AT(d.x,(d.x<d.x0+.45||d.x>d.x1-.45?S0:0)+(d.go?Math.abs(Math.sin(t*9))*.05:0),d.y,-dirA(d.x,d.y,d.dir>0?0:Math.PI),1.25));
     for(const h of game.haz)if(near(h))put(hz[h.e],AT(h.x,S0,h.y));
     for(const c of game.coin)if(near(c))put(coin,AT(c.x,hy(c.x,c.y)+.3+Math.sin(t*3+c.x)*.04,c.y,t*2.4+c.x));
     for(const c of game.gifts)if(near(c))put(gift,AT(c.x,hy(c.x,c.y)+.08+Math.abs(Math.sin(t*3))*.1,c.y,t*.8));
@@ -4353,7 +4380,7 @@ function ct3D(game,cv){
     for(const f of folk){const a=folkAt(f,t);if(!near({x:a[0],y:a[1]},15)||Math.hypot(a[0]-p.x,a[1]-p.y)<.5)continue;const b=folkAt(f,t+.1),u=W(a[0],a[1]),v=W(b[0],b[1]);person(f.e,a[0],S0,a[1],f.a=turn(f.a||0,Math.atan2(v[0]-u[0],v[1]-u[1]),.15),true,1.02)}
     if(game.person&&near(game.person)){const q=game.person,u=W(q.x,q.y),v=W(p.x,p.y),d=Math.hypot(v[0]-u[0],v[1]-u[1]);person(q.e,q.x,S0,q.y,d<5&&v[1]>u[1]-.5?Math.atan2(v[0]-u[0],v[1]-u[1]):0,false,1.25)}
     const ha=dirA(p.x,p.y,p.ang);
-    if(p.mode==='car'){put(mine[game.skin]||mine[''],AT(p.x,0,p.y,-ha,1.2));const c=Math.cos(ha),s=Math.sin(ha),w=W(p.x,p.y),k=game.skin?.34:-.06,y=game.skin?.72:.58,fa=Math.PI/2-ha,lk=p.move?.55:1;put(headOf(S.avatar),TR(w[0]+c*k,y+.02,w[1]+s*k,turn(fa,0,lk>.9?.75:.3),1.1,1.1,-.35));if(!game.skin)put(torsoFor('me'),TR(w[0]+c*k,.17,w[1]+s*k,fa,.95,.7));
+    if(p.mode==='car'){shade0(carSh,AT(p.x+.04,.02,p.y-.04,-ha,1.25));put(mine[game.skin]||mine[''],AT(p.x,0,p.y,-ha,1.2));const c=Math.cos(ha),s=Math.sin(ha),w=W(p.x,p.y),k=game.skin?.34:-.06,y=game.skin?.72:.58,fa=Math.PI/2-ha,lk=p.move?.55:1;put(headOf(S.avatar),TR(w[0]+c*k,y+.02,w[1]+s*k,turn(fa,0,lk>.9?.75:.3),1.1,1.1,-.35));if(!game.skin)put(torsoFor('me'),TR(w[0]+c*k,.17,w[1]+s*k,fa,.95,.7));
       if(game.follow&&who[game.follow])put(headOf(game.follow),TR(w[0]-c*.34,.64,w[1]-s*.34,turn(fa,0,.4),.78,.78,-.35))}
     else if(!(p.inv>0&&Math.floor(t*10)%2)){const y=elev+(p.jump>0?Math.sin(Math.PI*(1-p.jump/.8))*.6:0);person(S.avatar,p.x,y,p.y,pf,p.move,1.45,true);put(bag,AT(p.x,y,p.y,pf,1.45))}
     if(game.follow&&p.mode==='walk'&&who[game.follow]){const q=mate(),u=W(q.x,q.y),v=W(p.x,p.y);person(game.follow,q.x,hy(q.x,q.y),q.y,p.move?Math.atan2(v[0]-u[0],v[1]-u[1]):0,p.move,1)}
@@ -4365,8 +4392,8 @@ function ct3D(game,cv){
   const firePos=f=>{const b=game.goalFire;const u=(f.x-b.x)*1.12,v=(b.y-f.y)*.84,w=W(b.x,b.y),o=[w[0],.85,w[1]+1.15];return [0,1,2].map(i=>o[i]+RT[i]*u+UP[i]*v)}; // ngọn lửa bám mặt trước nhà
 
   function draw(vw,vh){
-    Wd=vw;Hd=vh;const p=game.p,t=game.t,now=performance.now(),dt=now-last,dpr=Math.min(1.75,window.devicePixelRatio||1)*res,cw=Math.round(vw*dpr),ch=Math.round(vh*dpr);if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch}
-    last=now;if(dt<250){slow+=((dt>27?1:0)-slow)*.02;if(slow>.6&&res>.55){res*=.82;slow=0}} // máy yếu thì giảm độ nét cho mượt
+    Wd=vw;Hd=vh;const p=game.p,t=game.t,now=performance.now(),dt=now-last,dpr=Math.min(lite?1.2:1.75,window.devicePixelRatio||1)*res,cw=Math.round(vw*dpr),ch=Math.round(vh*dpr);if(cv.width!==cw||cv.height!==ch){cv.width=cw;cv.height=ch}
+    last=now;if(dt<250&&++warm>90){slow+=((dt>27?1:0)-slow)*.02;if(slow>.6&&res>(lite?.75:.6)){res*=.82;slow=0;if(!lite&&res<.6)try{sessionStorage.setItem('ct3lite','1')}catch(e){}}} // máy yếu thì giảm độ nét cho mượt
     asp=vw/vh;const on=game.fires&&game.fires.on;zoom+=((p.mode==='car'?1:0)-zoom)*.05;elev+=((p.mode==='walk'?hy(p.x,p.y):0)-elev)*.3;
     const c=game.cam,f=on?{x:game.fires.at.x,y:game.fires.at.y-.4}:{x:p.x,y:p.y-.5};c.x+=(f.x-c.x)*.1;c.y+=(f.y-c.y)*.1;
     {const a=dirA(p.x,p.y,p.ang);pf=turn(pf,p.move||p.jump>0?Math.PI/2-a:.15,p.move?.25:.06)}
@@ -4377,18 +4404,19 @@ function ct3D(game,cv){
   function scene(foc,D,hw,cw,ch){
     const p=game.p,t=game.t,on=game.fires&&game.fires.on,PT=hw?1.15:PITCH;
     E=[foc[0],foc[1]+Math.sin(PT)*D,foc[2]+Math.cos(PT)*D];F=norm([foc[0]-E[0],foc[1]-E[1],foc[2]-E[2]]);RT=norm(cross(F,[0,1,0]));UP=cross(RT,F);
-    const n=1,fr=hw?120:115,P=hw?new Float32Array([1/hw,0,0,0,0,asp/hw,0,0,0,0,-2/(fr-n),0,0,0,-(fr+n)/(fr-n),1]):new Float32Array([1/(TAN*asp),0,0,0,0,1/TAN,0,0,0,0,-(fr+n)/(fr-n),-1,0,0,-2*fr*n/(fr-n),0]);VP=mul(P,view(E,RT,UP,F));
+    const n=1,fr=hw?120:115,P=hw?new Float32Array([1/hw,0,0,0,0,asp/hw,0,0,0,0,-2/(fr-n),0,0,0,-(fr+n)/(fr-n),1]):new Float32Array([1/(TAN*asp),0,0,0,0,1/TAN,0,0,0,0,-(fr+n)/(fr-n),-1,0,0,-2*fr*n/(fr-n),0]);VP=mul(P,view(E,RT,UP,F));planes(VP);
     // bóng: nhìn từ mặt trời, bám theo lưới điểm ảnh để bóng không rung
-    const R0=hw?44:Math.max(11,D*.95),lf=sun.map(v=>-v),lr=norm(cross(lf,[0,0,-1])),lu=cross(lr,lf),q=2*R0/SM;let sx=Math.round(dot(lr,foc)/q)*q,sy=Math.round(dot(lu,foc)/q)*q;const sz=dot(lf,foc),zr=hw?60:30;
-    const le=[0,1,2].map(i=>lr[i]*sx+lu[i]*sy+lf[i]*(sz-zr));const LP=mul(new Float32Array([1/R0,0,0,0,0,1/R0,0,0,0,0,-1/zr,0,0,0,-1,1]),view(le,lr,lu,lf));
-    const city=(r,gr)=>{for(const k of parts)if((k.r>900)===!!gr&&(gr||hw||Math.hypot(k.x-foc[0],k.z-foc[2])<r+k.r))put(k)},seeR=Math.max(13,D*1.02*Math.max(1,asp*.85));
+    const R0=hw?44:Math.max(11,D*.95)+(lite?2.5:0),lf=sun.map(v=>-v),lr=norm(cross(lf,[0,0,-1])),lu=cross(lr,lf),q=2*R0/SM;let sx=Math.round(dot(lr,foc)/q)*q,sy=Math.round(dot(lu,foc)/q)*q;const sz=dot(lf,foc),zr=hw?60:30;
+    const le=[0,1,2].map(i=>lr[i]*sx+lu[i]*sy+lf[i]*(sz-zr));let LP=mul(new Float32Array([1/R0,0,0,0,0,1/R0,0,0,0,0,-1/zr,0,0,0,-1,1]),view(le,lr,lu,lf));
+    const city=r=>{for(const k of parts)if(k.r<900&&(hw||(r?Math.hypot(k.x-foc[0],k.z-foc[2])<r+k.r:seen(k.x,k.z,k.r+1.6))))put(k)},ground=()=>{for(const k of parts)if(k.r>900)put(k)};
+    const keep=lite&&!hw&&shC&&shC.R===R0&&Math.hypot(shC.x-foc[0],shC.z-foc[2])<2.2;if(keep)LP=shC.LP;else shC=hw?null:{R:R0,x:foc[0],z:foc[2],LP};blobs.length=0;
     gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.depthMask(true);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,null);
-    gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,SM,SM);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(depth.p);cur=depth;gl.uniform1f(depth.u.time,t);gl.uniformMatrix4fv(depth.u.VP,false,LP);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,2);city(R0);if(!hw)movers();gl.disable(gl.POLYGON_OFFSET_FILL);
+    if(!keep){gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.viewport(0,0,SM,SM);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(depth.p);cur=depth;gl.uniform1f(depth.u.time,t);gl.uniformMatrix4fv(depth.u.VP,false,LP);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.5,2);city(R0);if(!hw&&!lite)movers();gl.disable(gl.POLYGON_OFFSET_FILL)}
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cw,ch);const fg=LT.fog.map(v=>Math.pow(v,.4545));gl.clearColor(fg[0],fg[1],fg[2],1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.useProgram(solid.p);cur=solid;const u=solid.u;gl.bindTexture(gl.TEXTURE_2D,sTex);gl.uniform1i(u.sm,0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,nzT);gl.uniform1i(u.nz,1);gl.activeTexture(gl.TEXTURE0);gl.uniformMatrix4fv(u.VP,false,VP);gl.uniformMatrix4fv(u.LP,false,LP);
     gl.uniform1f(u.time,t);gl.uniform1f(u.night,LT.night);gl.uniform1f(u.fogK,hw?0:1);gl.uniform2f(u.res,cw,ch);
     gl.uniform3fv(u.sun,sun);gl.uniform3fv(u.sunC,LT.sun);gl.uniform3fv(u.skyC,LT.sky);gl.uniform3fv(u.gndC,LT.gnd);gl.uniform3fv(u.fogC,LT.fog);gl.uniform3fv(u.eye,E);gl.uniform3fv(u.foc,foc);
-    city(seeR);if(!hw)movers();city(0,1);
+    city(0);if(!hw)movers();ground();
     const tint=(hx,a)=>[...rgb(hx),2+a],G1='#2fe070',R1='#ff4242',gv=game.green(true),gh=game.green(false);
     // bóng đèn giao thông: trên đỏ, dưới xanh
     if(!hw){put(bulb.vr,ID,tint(gv?'#5a2b35':R1,1),1);put(bulb.vg,ID,tint(gv?G1:'#24503a',1),1);put(bulb.hr,ID,tint(gh?'#5a2b35':R1,1),1);put(bulb.hg,ID,tint(gh?G1:'#24503a',1),1)}
@@ -4398,6 +4426,7 @@ function ct3D(game,cv){
     if(on&&game.fires.jet&&t-game.fires.jet.t<.5){const j=firePos(game.fires.jet),k=(t-game.fires.jet.t)/.5;for(let i=0;i<14;i++){const a=i/13;if(a>k*1.8)break;put(ball,TR(pw[0]+(j[0]-pw[0])*a,.5+(j[1]-.5)*a+Math.sin(a*Math.PI)*.8,pw[1]+(j[2]-pw[1])*a,0,.06+a*.06),tint('#7fd0ff',1),1)}}
     /* lớp trong suốt sát mặt đất */
     gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+    for(const b of blobs)put(b[0],b[1],[0,0,.02,2.3],1);
     put(zone.v,ID,tint(gh?G1:R1,.26),1);put(zone.h,ID,tint(gv?G1:R1,.26),1);put(zone.bv,ID,tint(gv?G1:R1,.95),1);put(zone.bh,ID,tint(gh?G1:R1,.95),1);
     if(p.path.length&&!game.paused()){p.path.slice(0,16).forEach((n2,i)=>put(disc,AT(n2.x,hy(n2.x,n2.y)+.025,n2.y,0,.08),tint('#ffffff',.9-i*.045),1));const e=p.path[p.path.length-1];put(hoop,AT(e.x,hy(e.x,e.y)+.025,e.y,0,.3+.03*Math.sin(t*6)),tint('#ffffff',.9),1)}
     if(game.litter)for(const l of game.litter)if(!l.got)put(disc,AT(l.x,hy(l.x,l.y)+.055,l.y,0,.32+.04*Math.sin(t*4)),tint('#fff3a8',.75),1);
@@ -4443,7 +4472,7 @@ function ct3D(game,cv){
     return {w,h,paint:x=>x.drawImage(im,0,0),at:o=>{const q=W(o.x,o.y),a=(V[0]*q[0]+V[4]*.2+V[8]*q[1]+V[12])*hw/bw,b=(V[1]*q[0]+V[5]*.2+V[9]*q[1]+V[13])*(hw/asp)/bh;return {x:(a+1)/2*w,y:(1-b)/2*h}},
       pick:(x,y)=>{const a=(x/w*2-1)*bw,b=(1-y/h*2)*bh;return ray([0,1,2].map(i=>e[i]+r[i]*a+u[i]*b),f)}}}
   const fireAt=(px,py)=>{let f=null,bd=Math.max(46,Hd*.085);for(const o of game.fires.l)if(!o.out){const q=projW(...firePos(o)),d=Math.hypot(q.x-px,q.y-py);if(d<bd){bd=d;f=o}}return f};
-  return {dusk,draw,pick:pick3,proj,fireAt,map,W,free(){const e=gl.getExtension('WEBGL_lose_context');if(e)e.loseContext()}};
+  return {dusk,lite,draw,pick:pick3,proj,fireAt,map,W,free(){const e=gl.getExtension('WEBGL_lose_context');if(e)e.loseContext()}};
 }
 const CityGame={
   rounds(){return S.level==='mid'||S.level==='hard'?4:3},
